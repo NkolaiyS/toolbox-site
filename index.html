@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <script>
+        const savedTheme = localStorage.getItem('toolbox_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <title>Онлайн-инструменты: Водяной знак на фото, PDF, QR-коды, Калькуляторы и Проверка текста</title>
+    <meta name="description" content="Бесплатные онлайн-инструменты прямо в браузере без регистрации и загрузки на сервер: наложить и убрать водяной знак с фото, объединить и сжать PDF, генератор запоминающихся паролей, QR-кодов, колесо фортуны, денежные калькуляторы и проверка орфографии.">
+    <meta name="keywords" content="водяной знак на фото онлайн, убрать водяной знак, объединить pdf, сжать pdf, фото в pdf, генератор паролей по словам, генератор qr кодов, колесо фортуны онлайн, кредитный калькулятор, сколько дней до даты, проверка орфографии онлайн">
+
+    <meta property="og:title" content="Онлайн-инструменты на каждый день • Фото, PDF, Генераторы, Калькуляторы">
+    <meta property="og:description" content="Быстрые бесплатные сервисы в браузере: водяные знаки, конвертеры фото и PDF, генератор запоминающихся паролей и QR, денежные и бытовые калькуляторы.">
+    <meta property="og:type" content="website">
+
+    <!-- ЗАГОТОВКА ДЛЯ ЯНДЕКС МЕТРИКИ (вставите свой номер счетчика после создания) -->
+    <!--
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js', 'ym');
+        ym(XXXXXXXX, 'init', {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true});
+    </script>
+    -->
+
+    <!-- ЗАГОТОВКА ДЛЯ ЗАГРУЗЧИКА РСЯ -->
+    <script>window.yaContextCb = window.yaContextCb || [];</script>
+    <script src="https://yandex.ru/ads/system/context.js" async></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-main: #F4F6FA;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --primary: #2563EB;
+            --primary-hover: #1D4ED8;
+            --primary-soft: rgba(37, 99, 235, 0.10);
+            --accent-emerald: #059669;
+            --accent-orange: #EA580C;
+            --accent-purple: #7C3AED;
+            --border-color: #E2E8F0;
+            --card-bg: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.90);
+            --footer-bg: #0F172A;
+            --input-bg: #F8FAFC;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0F172A;
+            --text-main: #F1F5F9;
+            --text-muted: #94A3B8;
+            --primary: #3B82F6;
+            --primary-hover: #60A5FA;
+            --primary-soft: rgba(59, 130, 246, 0.16);
+            --accent-emerald: #10B981;
+            --accent-orange: #F97316;
+            --accent-purple: #A78BFA;
+            --border-color: #1E293B;
+            --card-bg: #1E293B;
+            --glass-bg: rgba(15, 23, 42, 0.90);
+            --footer-bg: #090D16;
+            --input-bg: #0F172A;
+        }
+
+        *, *:before, *:after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.55;
+            transition: background-color 0.25s, color 0.25s;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* ШАПКА */
+        .glass-header {
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            width: 100%;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .glass-header h1 {
+            color: var(--text-main);
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+        }
+
+        .header-seo-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: none;
+        }
+        @media (min-width: 992px) {
+            .header-seo-text { display: block; }
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+        .theme-toggle:hover {
+            border-color: var(--primary);
+        }
+
+        /* ГОРИЗОНТАЛЬНАЯ ПАНЕЛЬ БЫСТРОЙ НАВИГАЦИИ ПОД ШАПКОЙ */
+        .quick-nav {
+            display: flex;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+            padding: 10px 16px;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            gap: 10px;
+            position: sticky;
+            top: 61px;
+            z-index: 1999;
+            align-items: center;
+            width: 100%;
+            -webkit-overflow-scrolling: touch;
+        }
+        .quick-nav::-webkit-scrollbar { display: none; }
+
+        .quick-nav a, .quick-nav button {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+            background: transparent;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            flex-shrink: 0;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.15s;
+        }
+        .quick-nav a:hover, .quick-nav button:hover {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .quick-nav-catalog-btn {
+            background: var(--primary-soft) !important;
+            color: var(--primary) !important;
+            border-color: rgba(37, 99, 235, 0.25) !important;
+        }
+
+        /* ОСНОВНОЙ КОНТЕЙНЕР */
+        main {
+            flex: 1;
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto 40px;
+            padding: 0 16px;
+            width: 100%;
+        }
+
+        /* ПОИСК ПО ИНСТРУМЕНТАМ */
+        .quick-search-wrapper {
+            margin-bottom: 22px;
+            position: relative;
+        }
+
+        .quick-search-input {
+            width: 100%;
+            padding: 14px 16px 14px 44px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .quick-search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-soft);
+        }
+
+        .quick-search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 17px;
+            opacity: 0.65;
+            pointer-events: none;
+        }
+
+        /* РЕКЛАМНЫЙ БЛОК РСЯ */
+        .rsya-banner-box {
+            background: var(--card-bg);
+            border: 1px dashed var(--border-color);
+            border-radius: 12px;
+            min-height: 95px;
+            margin-bottom: 24px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 12px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* ЗАГОЛОВКИ РАЗДЕЛОВ */
+        h2.section-title {
+            color: var(--text-main);
+            font-size: 20px;
+            font-weight: 800;
+            margin: 28px 0 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: -0.2px;
+        }
+        h2.section-title:first-of-type {
+            margin-top: 6px;
+        }
+
+        /* BENTO-СЕТКА (6 КОЛОНОК) */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+            width: 100%;
+        }
+
+        .bento-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+            position: relative;
+            width: 100%;
+            min-width: 0;
+            transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+            grid-column: span 2;
+        }
+        .bento-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+            border-color: var(--primary);
+        }
+
+        .bento-card.bento-duo {
+            grid-column: span 3;
+        }
+
+        .bento-card.bento-hero {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(16, 185, 129, 0.06) 100%), var(--card-bg);
+            border: 2px solid var(--primary);
+        }
+
+        .bento-card.accent-emerald {
+            border-top: 3px solid var(--accent-emerald);
+        }
+        .bento-card.accent-orange {
+            border-top: 3px solid var(--accent-orange);
+        }
+        .bento-card.accent-purple {
+            border-top: 3px solid var(--accent-purple);
+        }
+
+        .card-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .bento-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.35;
+        }
+
+        .badge-status {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .badge-live {
+            background: rgba(5, 150, 105, 0.14);
+            color: var(--accent-emerald);
+        }
+        .badge-hot {
+            background: rgba(37, 99, 235, 0.14);
+            color: var(--primary);
+        }
+        .badge-soon {
+            background: rgba(100, 116, 139, 0.14);
+            color: var(--text-muted);
+        }
+
+        .bento-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        .bento-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 16px;
+            background-color: var(--primary);
+            color: #FFFFFF;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            text-decoration: none;
+            margin-top: auto;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            width: 100%;
+            transition: background-color 0.18s;
+        }
+        .bento-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .bento-btn.btn-emerald {
+            background-color: var(--accent-emerald);
+        }
+        .bento-btn.btn-emerald:hover {
+            opacity: 0.92;
+        }
+
+        .bento-btn.btn-purple {
+            background-color: var(--accent-purple);
+        }
+        .bento-btn.btn-purple:hover {
+            opacity: 0.92;
+        }
+
+        .bento-btn.btn-outline {
+            background-color: transparent;
+            border: 1.5px solid var(--border-color);
+            color: var(--text-main);
+        }
+        .bento-btn.btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        @media (max-width: 900px) {
+            .bento-grid { grid-template-columns: repeat(2, 1fr); }
+            .bento-card { grid-column: span 1; }
+            .bento-card.bento-duo { grid-column: span 1; }
+            .bento-card.bento-hero { grid-column: 1 / -1; }
+        }
+
+        @media (max-width: 640px) {
+            .bento-grid { grid-template-columns: 1fr; }
+            .bento-card, .bento-card.bento-duo, .bento-card.bento-hero { grid-column: 1 / -1; }
+        }
+
+        /* ВСТРОЕННЫЕ БЫСТРЫЕ КАЛЬКУЛЯТОРЫ НА ГЛАВНОЙ */
+        .form-group {
+            margin-bottom: 10px;
+            width: 100%;
+        }
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 9px 11px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--input-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary);
+        }
+
+        .calc-result {
+            margin-top: 12px;
+            padding: 10px 12px;
+            background-color: var(--primary-soft);
+            border: 1px dashed var(--primary);
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            display: none;
+            color: var(--text-main);
+            font-size: 13px;
+            line-height: 1.45;
+            word-break: break-word;
+        }
+
+        .pass-output-box {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--primary);
+            background: var(--card-bg);
+            padding: 6px 8px;
+            border-radius: 6px;
+            margin: 4px 0;
+            border: 1px solid var(--border-color);
+            user-select: all;
+        }
+
+        /* ИНФО-БЛОК О СЕРВИСЕ */
+        .info-banner-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 20px;
+            margin: 10px 0 28px;
+        }
+        .info-banner-card h3 {
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .info-banner-card p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        /* ПОДВАЛ */
+        footer {
+            background-color: var(--footer-bg);
+            color: #CBD5E1;
+            padding: 32px 16px 22px;
+            margin-top: auto;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto 24px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+        @media (min-width: 768px) {
+            .footer-content { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .footer-column h4 {
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 6px;
+        }
+
+        .footer-column a {
+            color: #93C5FD;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        .footer-column a:hover {
+            color: #FFFFFF;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 12px;
+            color: #64748B;
+        }
+
+        /* МОДАЛЬНОЕ ОКНО ПОЛНОГО КАТАЛОГА */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 680px;
+            padding: 22px 18px;
+            position: relative;
+            border-radius: 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            max-height: 88vh;
+            color: var(--text-main);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+            line-height: 1;
+        }
+
+        .pages-scroll-body {
+            overflow-y: auto;
+            flex-grow: 1;
+            padding-right: 4px;
+        }
+
+        .pages-cat-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--primary);
+            font-weight: 800;
+            margin: 16px 0 8px;
+            border-left: 3px solid var(--primary);
+            padding-left: 8px;
+        }
+        .pages-cat-title:first-child { margin-top: 0; }
+
+        .pages-link-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+        @media (min-width: 520px) {
+            .pages-link-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .pages-link-item {
+            padding: 10px 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+        .pages-link-item:hover {
+            border-color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        @media (max-width: 600px) {
+            .glass-header { padding: 10px 14px; }
+            .glass-header h1 { font-size: 17px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header class="glass-header">
+        <a href="index.html" class="logo-container">
+            <span class="logo-badge">PRO</span>
+            <h1>Онлайн-Инструменты</h1>
+        </a>
+
+        <div class="header-seo-text">Фото • PDF • Генераторы • Калькуляторы • Текст</div>
+
+        <div class="header-right">
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌓 Тема</button>
+        </div>
+    </header>
+
+    <!-- БЫСТРАЯ НАВИГАЦИЯ ПОД ШАПКОЙ -->
+    <nav class="quick-nav">
+        <a href="watermark.html">💧 Водяной знак на фото</a>
+        <a href="pdf-merge.html">📄 Объединить PDF</a>
+        <a href="img-to-pdf.html">🖼️ Фото в PDF</a>
+        <a href="qr-gen.html">📱 Генератор QR</a>
+        <a href="wheel.html">🎡 Колесо фортуны</a>
+        <a href="kubatura.html">🪵 Кубатура досок</a>
+        <a href="speller.html">✍️ Орфография</a>
+        <button onclick="openPagesModal()" class="quick-nav-catalog-btn">
+            🗂 Все инструменты (20) ▾
+        </button>
+    </nav>
+
+    <main class="container">
+
+        <!-- ПОИСК ПО ИНСТРУМЕНТАМ -->
+        <div class="quick-search-wrapper">
+            <span class="quick-search-icon">🔍</span>
+            <input type="text" id="tool-quick-search" class="quick-search-input" placeholder="Быстрый поиск: водяной знак, убрать знак, png в jpg, pdf, qr код, колесо фортуны, кубатура, орфография..." oninput="filterTools()">
+        </div>
+
+        <!-- ВЕРХНИЙ БЛОК РСЯ -->
+        <div class="rsya-banner-box" id="yandex_rtb_top">
+            Рекламный блок РСЯ (Горизонтальный / Адаптивный)
+        </div>
+
+        <!-- РАЗДЕЛ 1: ФОТО И КАРТИНКИ -->
+        <h2 class="section-title" id="sec-image">🖼️ Фото и изображения</h2>
+        <div class="bento-grid">
+
+            <!-- ФЛАГМАН: ВОДЯНОЙ ЗНАК НА ФОТО -->
+            <div class="bento-card bento-hero" data-search-keywords="водяной знак логотип фото защита copyright сетка watermark">
+                <div class="card-header-row">
+                    <h3 style="font-size: 18px; color: var(--primary);">💧 Поставить водяной знак на фото онлайн (текст или логотип)</h3>
+                    <span class="badge-status badge-live">Готов к работе</span>
+                </div>
+                <div class="bento-desc">
+                    Мгновенное наложение защитного текста или PNG-логотипа на фотографии для Авито, маркетплейсов и соцсетей. Поддержка диагональной сетки по всему кадру, настройка прозрачности, цвета и угла поворота. Работает локально в Google Chrome без загрузки ваших фото в интернет.
+                </div>
+                <a href="watermark.html" class="bento-btn">Открыть инструмент водяных знаков ➔</a>
+            </div>
+
+            <div class="bento-card" data-search-keywords="убрать водяной знак удалить ретушь очистить фото">
+                <div class="card-header-row">
+                    <h3>🧹 Убрать водяной знак с фото</h3>
+                    <span class="badge-status badge-hot">В плане №2</span>
+                </div>
+                <div class="bento-desc">
+                    Выделите кистью логотип, дату или лишний объект на снимке для аккуратного удаления и заполнения фона прямо в браузере.
+                </div>
+                <a href="watermark-remove.html" class="bento-btn btn-outline">Открыть (watermark-remove.html) →</a>
+            </div>
+
+            <div class="bento-card" data-search-keywords="конвертер png jpg webp перевести формат картинки">
+                <div class="card-header-row">
+                    <h3>🔄 Конвертер PNG ↔ JPG ↔ WEBP</h3>
+                    <span class="badge-status badge-hot">В плане №3</span>
+                </div>
+                <div class="bento-desc">
+                    Пакетный перевод картинок из PNG в JPG, из WEBP в PNG и обратно без потери четкости и без ограничений по количеству файлов.
+                </div>
+                <a href="image-convert.html" class="bento-btn btn-outline">Открыть (image-convert.html) →</a>
+            </div>
+
+            <div class="bento-card" data-search-keywords="сжать фото уменьшить вес размер обрезать кадрировать">
+                <div class="card-header-row">
+                    <h3>✂️ Сжатие и обрезка фото</h3>
+                    <span class="badge-status badge-soon">Скоро</span>
+                </div>
+                <div class="bento-desc">
+                    Уменьшение веса изображения в килобайтах для загрузки на сайты и госуслуги, а также точная обрезка под 16:9, 1:1 и 4:5.
+                </div>
+                <a href="image-resize.html" class="bento-btn btn-outline">Открыть (image-resize.html) →</a>
+            </div>
+
+        </div>
+
+        <!-- РАЗДЕЛ 2: РАБОТА С PDF -->
+        <h2 class="section-title" id="sec-pdf">📄 Работа с PDF-документами</h2>
+        <div class="bento-grid">
+
+            <div class="bento-card bento-duo accent-orange" data-search-keywords="фото в pdf jpg png сканы объединить документ">
+                <div class="card-header-row">
+                    <h3>📸 Фото (JPG / PNG) в один PDF</h3>
+                    <span class="badge-status badge-hot">В плане №4</span>
+                </div>
+                <div class="bento-desc">
+                    Сборка фотографий документов, чеков или сканов паспорта в единый многостраничный PDF-файл формата А4 с настройкой полей и ориентации.
+                </div>
+                <a href="img-to-pdf.html" class="bento-btn btn-outline">Открыть (img-to-pdf.html) →</a>
+            </div>
+
+            <div class="bento-card bento-duo accent-orange" data-search-keywords="объединить pdf разделить страницы склеить">
+                <div class="card-header-row">
+                    <h3>📑 Объединить и разделить PDF</h3>
+                    <span class="badge-status badge-hot">В плане №5</span>
+                </div>
+                <div class="bento-desc">
+                    Склейка нескольких PDF-файлов в один документ или извлечение отдельных страниц из большого договора без отправки файлов на сервер.
+                </div>
+                <a href="pdf-merge.html" class="bento-btn btn-outline">Открыть (pdf-merge.html) →</a>
+            </div>
+
+            <div class="bento-card bento-duo" data-search-keywords="сжать pdf уменьшить размер файла">
+                <div class="card-header-row">
+                    <h3>🗜️ Сжать PDF онлайн</h3>
+                    <span class="badge-status badge-soon">Скоро</span>
+                </div>
+                <div class="bento-desc">
+                    Оптимизация веса тяжелых PDF-документов и сканов для отправки по электронной почте или загрузки в личные кабинеты.
+                </div>
+                <a href="pdf-compress.html" class="bento-btn btn-outline">Открыть (pdf-compress.html) →</a>
+            </div>
+
+            <div class="bento-card bento-duo" data-search-keywords="водяной знак на pdf документ печать подложка">
+                <div class="card-header-row">
+                    <h3>🛡️ Водяной знак на PDF</h3>
+                    <span class="badge-status badge-soon">Скоро</span>
+                </div>
+                <div class="bento-desc">
+                    Наложение защитной надписи («КОПИЯ», «ОБРАЗЕЦ» или реквизитов компании) сразу на все страницы PDF-документа.
+                </div>
+                <a href="pdf-watermark.html" class="bento-btn btn-outline">Открыть (pdf-watermark.html) →</a>
+            </div>
+
+        </div>
+
+        <!-- РАЗДЕЛ 3: ГЕНЕРАТОРЫ И РАНДОМАЙЗЕРЫ -->
+        <h2 class="section-title" id="sec-gen">🎲 Генераторы и рандомайзеры</h2>
+        <div class="bento-grid">
+
+            <div class="bento-card bento-duo accent-purple" data-search-keywords="генератор qr кодов ссылка визитка wifi png svg">
+                <div class="card-header-row">
+                    <h3>📱 Генератор QR-кодов (PNG / SVG)</h3>
+                    <span class="badge-status badge-hot">В плане №6</span>
+                </div>
+                <div class="bento-desc">
+                    Создание четких QR-кодов для сайта, ВК, Telegram, Wi-Fi или реквизитов оплаты с выбором цвета и скачиванием в высоком разрешении для печати.
+                </div>
+                <a href="qr-gen.html" class="bento-btn btn-outline">Открыть (qr-gen.html) →</a>
+            </div>
+
+            <div class="bento-card bento-duo accent-purple" data-search-keywords="колесо фортуны онлайн розыгрыш рулетка победитель">
+                <div class="card-header-row">
+                    <h3>🎡 Колесо фортуны для розыгрышей</h3>
+                    <span class="badge-status badge-hot">В плане №7</span>
+                </div>
+                <div class="bento-desc">
+                    Интерактивная рулетка со списком участников и плавной анимацией вращения — идеально для записи видео при проведении честных конкурсов в соцсетях.
+                </div>
+                <a href="wheel.html" class="bento-btn btn-outline">Открыть (wheel.html) →</a>
+            </div>
+
+            <div class="bento-card bento-duo" data-search-keywords="генератор случайных чисел рандом розыгрыш диапазон">
+                <div class="card-header-row">
+                    <h3>🔢 Генератор случайных чисел</h3>
+                    <span class="badge-status badge-soon">Скоро</span>
+                </div>
+                <div class="bento-desc">
+                    Выбор одного или нескольких случайных чисел из заданного диапазона с исключением повторов и историей выпадений.
+                </div>
+                <a href="random.html" class="bento-btn btn-outline">Открыть (random.html) →</a>
+            </div>
+
+            <div class="bento-card bento-duo" data-search-keywords="генератор паролей сложный пароль запоминающийся по словам">
+                <div class="card-header-row">
+                    <h3>🔐 Генератор запоминающихся паролей</h3>
+                    <span class="badge-status badge-soon">Скоро</span>
+                </div>
+                <div class="bento-desc">
+                    Создание надежных паролей на основе ваших слов, имен, чисел и спецсимволов (₽, $, !, @), которые невозможно подобрать, но легко запомнить.
+                </div>
+                <a href="password.html" class="bento-btn btn-outline">Открыть (password.html) →</a>
+            </div>
+
+        </div>
+
+        <!-- РАЗДЕЛ 4: КАЛЬКУЛЯТОРЫ И ТЕКСТ -->
+        <h2 class="section-title" id="sec-calc">🧮 Калькуляторы и инструменты для текста</h2>
+        <div class="bento-grid">
+
+            <div class="bento-card accent-emerald" data-search-keywords="кредитный калькулятор ипотека переплата ежемесячный платеж деньги">
+                <div class="card-header-row">
+                    <h3>💰 Кредитный и финансовый калькулятор</h3>
+                    <span class="badge-status badge-hot">В плане №8</span>
+                </div>
+                <div class="bento-desc">
+                    Расчет ежемесячного платежа, общей переплаты по кредиту или вкладу и графика погашения в рублях.
+                </div>
+                <a href="percent.html" class="bento-btn btn-outline">Открыть (percent.html) →</a>
+            </div>
+
+            <div class="bento-card accent-emerald" data-search-keywords="кубатура досок бруса пиломатериалов сколько в кубе">
+                <div class="card-header-row">
+                    <h3>🪵 Калькулятор кубатуры пиломатериалов</h3>
+                    <span class="badge-status badge-soon">Скоро</span>
+                </div>
+                <div class="bento-desc">
+                    Точный расчет объема обрезной доски, бруса и рейки, количества штук в 1 м³ и общей стоимости партии по размерам.
+                </div>
+                <a href="kubatura.html" class="bento-btn btn-outline">Открыть (kubatura.html) →</a>
+            </div>
+
+            <div class="bento-card accent-emerald" data-search-keywords="имт индекс массы тела вес рост возраст норма">
+                <div class="card-header-row">
+                    <h3>⚖️ Калькулятор ИМТ с учетом возраста</h3>
+                    <span class="badge-status badge-soon">Скоро</span>
+                </div>
+                <div class="bento-desc">
+                    Расчет индекса массы тела, идеального веса и базового обмена веществ с учетом пола, роста и возрастной группы.
+                </div>
+                <a href="imt.html" class="bento-btn btn-outline">Открыть (imt.html) →</a>
+            </div>
+
+            <div class="bento-card" data-search-keywords="проверка орфографии онлайн ошибки опечатки текст спеллер">
+                <div class="card-header-row">
+                    <h3>✍️ Проверка орфографии онлайн</h3>
+                    <span class="badge-status badge-hot">В плане №9</span>
+                </div>
+                <div class="bento-desc">
+                    Быстрая проверка текстов, постов и писем на орфографические ошибки и опечатки с подсказками правильного написания.
+                </div>
+                <a href="speller.html" class="bento-btn btn-outline">Открыть (speller.html) →</a>
+            </div>
+
+            <div class="bento-card" data-search-keywords="подсчет символов знаков слов пробелов seo анализ">
+                <div class="card-header-row">
+                    <h3>📊 Подсчет символов и SEO-анализ</h3>
+                    <span class="badge-status badge-soon">Скоро</span>
+                </div>
+                <div class="bento-desc">
+                    Подсчет знаков с пробелами и без, количества слов, предложений, заспамленности и времени чтения текста.
+                </div>
+                <a href="text-count.html" class="bento-btn btn-outline">Открыть (text-count.html) →</a>
+            </div>
+
+            <div class="bento-card" data-search-keywords="алкогольный калькулятор промилле выведение алкоголя">
+                <div class="card-header-row">
+                    <h3>⏱️ Алкогольный калькулятор промилле</h3>
+                    <span class="badge-status badge-soon">Скоро</span>
+                </div>
+                <div class="bento-desc">
+                    Расчет концентрации алкоголя в крови и ориентировочного времени полного выведения по весу, полу и крепости напитков.
+                </div>
+                <a href="alco.html" class="bento-btn btn-outline">Открыть (alco.html) →</a>
+            </div>
+
+        </div>
+
+        <!-- РАЗДЕЛ 5: БЫСТРЫЕ УТИЛИТЫ ПРЯМО НА ГЛАВНОЙ -->
+        <h2 class="section-title">⚡ Быстрые расчеты прямо здесь (без перехода)</h2>
+        <div class="bento-grid">
+
+            <!-- МИНИ-ИНСТРУМЕНТ 1: УМНЫЙ ГЕНЕРАТОР ЗАПОМИНАЮЩИХСЯ ПАРОЛЕЙ -->
+            <div class="bento-card accent-purple">
+                <h3>🔐 Генератор пароля по своим словам</h3>
+                <div class="form-group">
+                    <label>Ваши слова или имя (на русском или латинице)</label>
+                    <input type="text" id="q-pass-words" placeholder="Например: Худяков Николай" value="Худяков Николай">
+                </div>
+                <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 8px;">
+                    <div class="form-group">
+                        <label>Свои числа</label>
+                        <input type="text" id="q-pass-nums" placeholder="13, 16" value="13, 16">
+                    </div>
+                    <div class="form-group">
+                        <label>Знак / валюта</label>
+                        <select id="q-pass-sym">
+                            <option value="₽" selected>₽ (Рубль)</option>
+                            <option value="$">$ (Доллар)</option>
+                            <option value="!">! (Воскл.)</option>
+                            <option value="@">@ (Собака)</option>
+                            <option value="#"># (Решетка)</option>
+                            <option value="_">_ (Подчерк.)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Стиль сборки пароля</label>
+                    <select id="q-pass-mode">
+                        <option value="clean" selected>Запоминающийся (только мои данные + транслит)</option>
+                        <option value="hard">Усиленный (+ случайный крипто-хвост)</option>
+                    </select>
+                </div>
+                <button class="bento-btn btn-purple" onclick="quickGenSmartPass()">Собрать и скопировать</button>
+                <div id="q-pass-res" class="calc-result"></div>
+            </div>
+
+            <!-- МИНИ-ИНСТРУМЕНТ 2: ДЕНЕЖНЫЙ КАЛЬКУЛЯТОР (КРЕДИТ / ПЕРЕПЛАТА) -->
+            <div class="bento-card accent-emerald">
+                <h3>💰 Калькулятор денег (Платеж и переплата)</h3>
+                <div class="form-group">
+                    <label>Сумма (₽)</label>
+                    <input type="number" id="q-loan-sum" placeholder="500000" value="500000" step="1000">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                    <div class="form-group">
+                        <label>Ставка (% год.)</label>
+                        <input type="number" id="q-loan-rate" placeholder="18" value="18" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label>Срок (месяцев)</label>
+                        <input type="number" id="q-loan-term" placeholder="36" value="36" step="1">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Тип расчета</label>
+                    <select id="q-loan-type">
+                        <option value="credit" selected>Кредит / Рассрочка (сколько платить)</option>
+                        <option value="deposit">Вклад / Накопление (сколько получу)</option>
+                    </select>
+                </div>
+                <button class="bento-btn btn-emerald" onclick="quickCalcMoney()">Рассчитать деньги</button>
+                <div id="q-loan-res" class="calc-result"></div>
+            </div>
+
+            <!-- МИНИ-ИНСТРУМЕНТ 3: КАЛЬКУЛЯТОР ДНЕЙ ДО СОБЫТИЯ -->
+            <div class="bento-card">
+                <h3>📅 Калькулятор дней до даты</h3>
+                <div class="form-group">
+                    <label>Начальная дата (по умолчанию сегодня)</label>
+                    <input type="date" id="q-date-start">
+                </div>
+                <div class="form-group">
+                    <label>Целевая дата (отпуск, Новый год, цель)</label>
+                    <input type="date" id="q-date-end">
+                </div>
+                <div class="form-group">
+                    <label>Что посчитать</label>
+                    <select id="q-date-mode">
+                        <option value="all" selected>Календарные + рабочие дни и недели</option>
+                        <option value="work">Только рабочие дни (без выходных)</option>
+                    </select>
+                </div>
+                <button class="bento-btn" onclick="quickCalcDates()">Посчитать срок</button>
+                <div id="q-date-res" class="calc-result"></div>
+            </div>
+
+        </div>
+
+        <!-- НИЖНИЙ БЛОК РСЯ -->
+        <div class="rsya-banner-box" id="yandex_rtb_bottom">
+            Рекламный блок РСЯ (Нижний / Лента)
+        </div>
+
+        <!-- ОПИСАНИЕ ПОРТАЛА -->
+        <div class="info-banner-card">
+            <h3>Почему наши онлайн-инструменты работают быстрее и безопаснее аналогов</h3>
+            <p>
+                Большинство сервисов в интернете загружают ваши фотографии и PDF-документы на чужие серверы, заставляют регистрироваться, ждать очередь или платить за скачивание без водяного знака. На этом портале обработка изображений, генерация паролей, QR-кодов и расчеты выполняются непосредственно в памяти вашего браузера Google Chrome.
+            </p>
+            <p style="margin-bottom: 0;">
+                Ваши файлы и введенные данные никуда не передаются, инструменты открываются мгновенно даже при слабом интернете и полностью бесплатны. Сохраните сайт в закладки, чтобы нужные утилиты всегда были под рукой.
+            </p>
+        </div>
+
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>О портале</h4>
+                <div style="font-size: 13px; line-height: 1.55; opacity: 0.85;">
+                    Бесплатный набор веб-утилит для повседневной работы: наложение и удаление водяных знаков, работа с PDF-документами, генераторы запоминающихся паролей, QR-кодов и случайных чисел, финансовые и бытовые калькуляторы.
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>Навигация и документы</h4>
+                <button class="bento-btn btn-outline" onclick="openPagesModal()" style="margin-bottom: 12px; color: #FFFFFF; border-color: rgba(255,255,255,0.25);">
+                    🗂 Открыть полный каталог (20) ▾
+                </button>
+                <a href="policy.html">Политика конфиденциальности</a>
+                <a href="sitemap.xml">Карта сайта (sitemap.xml)</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Популярные разделы</h4>
+                <a href="watermark.html">Водяной знак на фото онлайн</a>
+                <a href="img-to-pdf.html">Перевести фото в PDF</a>
+                <a href="qr-gen.html">Генератор QR-кодов</a>
+                <a href="kubatura.html">Калькулятор кубатуры досок</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; <script>document.write(new Date().getFullYear())</script> Онлайн-Инструменты PRO. Все вычисления выполняются локально в браузере.
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО: ПОЛНЫЙ КАТАЛОГ ВСЕХ ИНСТРУМЕНТОВ -->
+    <div class="modal" id="pagesModal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closePagesModal()">&times;</div>
+            <h3 style="font-size: 17px; font-weight: 800; margin-bottom: 12px;">Полный каталог онлайн-инструментов</h3>
+
+            <div class="pages-scroll-body">
+
+                <div class="pages-cat-title">Фото и изображения</div>
+                <div class="pages-link-grid">
+                    <a href="watermark.html" class="pages-link-item"><span>💧 Водяной знак на фото</span> ➔</a>
+                    <a href="watermark-remove.html" class="pages-link-item"><span>🧹 Убрать водяной знак</span> ➔</a>
+                    <a href="image-convert.html" class="pages-link-item"><span>🔄 Конвертер PNG ↔ JPG ↔ WEBP</span> ➔</a>
+                    <a href="image-resize.html" class="pages-link-item"><span>✂️ Сжатие и обрезка фото</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Работа с PDF</div>
+                <div class="pages-link-grid">
+                    <a href="img-to-pdf.html" class="pages-link-item"><span>📸 Фото в PDF</span> ➔</a>
+                    <a href="pdf-merge.html" class="pages-link-item"><span>📑 Объединить и разделить PDF</span> ➔</a>
+                    <a href="pdf-compress.html" class="pages-link-item"><span>🗜️ Сжать PDF онлайн</span> ➔</a>
+                    <a href="pdf-watermark.html" class="pages-link-item"><span>🛡️ Водяной знак на PDF</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Генераторы и розыгрыши</div>
+                <div class="pages-link-grid">
+                    <a href="qr-gen.html" class="pages-link-item"><span>📱 Генератор QR-кодов</span> ➔</a>
+                    <a href="wheel.html" class="pages-link-item"><span>🎡 Колесо фортуны</span> ➔</a>
+                    <a href="random.html" class="pages-link-item"><span>🔢 Генератор случайных чисел</span> ➔</a>
+                    <a href="password.html" class="pages-link-item"><span>🔐 Генератор паролей</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Калькуляторы и текст</div>
+                <div class="pages-link-grid">
+                    <a href="percent.html" class="pages-link-item"><span>💰 Кредитный и денежный расчет</span> ➔</a>
+                    <a href="kubatura.html" class="pages-link-item"><span>🪵 Кубатура пиломатериалов</span> ➔</a>
+                    <a href="imt.html" class="pages-link-item"><span>⚖️ Калькулятор ИМТ</span> ➔</a>
+                    <a href="alco.html" class="pages-link-item"><span>⏱️ Алкогольный калькулятор</span> ➔</a>
+                    <a href="speller.html" class="pages-link-item"><span>✍️ Проверка орфографии</span> ➔</a>
+                    <a href="text-count.html" class="pages-link-item"><span>📊 Подсчет символов и SEO</span> ➔</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Инициализация дат по умолчанию в калькуляторе дней
+        document.addEventListener('DOMContentLoaded', function() {
+            const startInput = document.getElementById('q-date-start');
+            const endInput = document.getElementById('q-date-end');
+            if (startInput && endInput) {
+                const today = new Date();
+                const future = new Date();
+                future.setDate(today.getDate() + 30);
+                startInput.value = today.toISOString().split('T')[0];
+                endInput.value = future.toISOString().split('T')[0];
+            }
+        });
+
+        // Переключение светлой и темной темы
+        function toggleTheme() {
+            const root = document.documentElement;
+            if (root.getAttribute('data-theme') === 'dark') {
+                root.setAttribute('data-theme', 'light');
+                localStorage.setItem('toolbox_theme', 'light');
+            } else {
+                root.setAttribute('data-theme', 'dark');
+                localStorage.setItem('toolbox_theme', 'dark');
+            }
+        }
+
+        // Живой поиск по карточкам инструментов
+        function filterTools() {
+            const query = (document.getElementById('tool-quick-search').value || '').toLowerCase().trim();
+            const cards = document.querySelectorAll('.bento-card[data-search-keywords]');
+            cards.forEach(card => {
+                const keywords = (card.getAttribute('data-search-keywords') || '').toLowerCase();
+                const title = card.querySelector('h3') ? card.querySelector('h3').innerText.toLowerCase() : '';
+                const desc = card.querySelector('.bento-desc') ? card.querySelector('.bento-desc').innerText.toLowerCase() : '';
+
+                if (query === '' || keywords.includes(query) || title.includes(query) || desc.includes(query)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Модальное окно каталога
+        function openPagesModal() {
+            document.getElementById('pagesModal').style.display = 'flex';
+        }
+        function closePagesModal() {
+            document.getElementById('pagesModal').style.display = 'none';
+        }
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('pagesModal')) {
+                closePagesModal();
+            }
+        });
+
+        // Автовыделение текста в полях ввода при клике
+        document.addEventListener('focusin', function(e) {
+            if (e.target && e.target.tagName === 'INPUT' && (e.target.type === 'number' || e.target.type === 'text')) {
+                e.target.select();
+            }
+        });
+
+        // Транслитерация кириллицы в латиницу с сохранением регистра
+        function transliterateText(str) {
+            const map = {
+                'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'yo','ж':'zh','з':'z','и':'i','й':'y',
+                'к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f',
+                'х':'kh','ц':'ts','ч':'ch','ш':'sh','щ':'shch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya',
+                'А':'A','Б':'B','В':'V','Г':'G','Д':'D','Е':'E','Ё':'Yo','Ж':'Zh','З':'Z','И':'I','Й':'Y',
+                'К':'K','Л':'L','М':'M','Н':'N','О':'O','П':'P','Р':'R','С':'S','Т':'T','У':'U','Ф':'F',
+                'Х':'Kh','Ц':'Ts','Ч':'Ch','Ш':'Sh','Щ':'Shch','Ъ':'','Ы':'Y','Ь':'','Э':'E','Ю':'Yu','Я':'Ya'
+            };
+            return str.split('').map(ch => map[ch] !== undefined ? map[ch] : ch).join('');
+        }
+
+        // 1. УМНЫЙ ГЕНЕРАТОР ПАРОЛЕЙ ПО СВОИМ ВВОДНЫМ
+        function quickGenSmartPass() {
+            const rawWords = (document.getElementById('q-pass-words').value || '').trim();
+            const rawNums = (document.getElementById('q-pass-nums').value || '').trim();
+            const sym = document.getElementById('q-pass-sym').value || '₽';
+            const mode = document.getElementById('q-pass-mode').value;
+            const res = document.getElementById('q-pass-res');
+
+            // Разбираем слова: транслитерируем, делаем первую букву каждого слова заглавной
+            let wordsList = rawWords.split(/[\s,._-]+/).filter(Boolean).map(w => {
+                const tr = transliterateText(w).replace(/[^a-zA-Z0-9]/g, '');
+                if (!tr) return '';
+                return tr.charAt(0).toUpperCase() + tr.slice(1).toLowerCase();
+            }).filter(Boolean);
+
+            // Разбираем числа
+            let numsList = rawNums.split(/[\s,.;-]+/).map(n => n.replace(/\D/g, '')).filter(Boolean);
+
+            // Если пользователь очистил поля — даем случайную базу
+            if (wordsList.length === 0) wordsList = ['User', 'Pro'];
+            if (numsList.length === 0) numsList = [String(Math.floor(10 + Math.random() * 89))];
+
+            // Перемешиваем порядок слов и чисел при повторных нажатиях для вариативности
+            const shuffledWords = [...wordsList].sort(() => Math.random() - 0.5);
+            const shuffledNums = [...numsList].sort(() => Math.random() - 0.5);
+
+            // Собираем разные шаблоны комбинаций (например: Khudyakov13₽Nikolay16 или 13Khudyakov₽16Nikolay)
+            const templates = [
+                () => `${shuffledWords.join(sym)}${sym}${shuffledNums.join('')}`,
+                () => `${shuffledWords[0]}${shuffledNums[0]}${sym}${shuffledWords.slice(1).join('')}${shuffledNums.slice(1).join('')}`,
+                () => `${shuffledNums[0]}${sym}${shuffledWords.join('')}${shuffledNums.slice(1).join('')}${sym}`,
+                () => `${shuffledWords.map((w, idx) => w + (shuffledNums[idx] || '')).join(sym)}`
+            ];
+
+            let password = templates[Math.floor(Math.random() * templates.length)]();
+
+            // Если выбран усиленный режим — добавляем случайный крипто-хвост
+            if (mode === 'hard') {
+                const extraChars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+                const arr = new Uint32Array(4);
+                window.crypto.getRandomValues(arr);
+                let tail = '';
+                for (let i = 0; i < 4; i++) tail += extraChars[arr[i] % extraChars.length];
+                password += sym + tail;
+            }
+
+            res.style.display = 'block';
+            res.innerHTML = `Готовый пароль (${password.length} симв.):<div class="pass-output-box">${password}</div><small style="color:var(--accent-emerald);">Скопировано в буфер обмена (нажмите кнопку еще раз для нового варианта)</small>`;
+
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(password).catch(() => {});
+            }
+        }
+
+        // 2. ДЕНЕЖНЫЙ КАЛЬКУЛЯТОР (КРЕДИТ / ВКЛАД)
+        function quickCalcMoney() {
+            const sum = parseFloat(document.getElementById('q-loan-sum').value);
+            const rate = parseFloat(document.getElementById('q-loan-rate').value);
+            const months = parseInt(document.getElementById('q-loan-term').value, 10);
+            const type = document.getElementById('q-loan-type').value;
+            const res = document.getElementById('q-loan-res');
+
+            if (!(sum > 0 && rate >= 0 && months > 0)) {
+                alert('Введите корректную сумму, ставку и срок в месяцах.');
+                return;
+            }
+
+            const monthlyRate = rate / 100 / 12;
+            res.style.display = 'block';
+
+            if (type === 'credit') {
+                let payment = 0;
+                if (monthlyRate === 0) {
+                    payment = sum / months;
+                } else {
+                    const factor = Math.pow(1 + monthlyRate, months);
+                    payment = (sum * monthlyRate * factor) / (factor - 1);
+                }
+                const total = payment * months;
+                const overpay = total - sum;
+
+                res.innerHTML = `Ежемесячный платеж: <b>${Math.round(payment).toLocaleString('ru-RU')} ₽</b><br>Переплата: <b>${Math.round(overpay).toLocaleString('ru-RU')} ₽</b> | Всего: <b>${Math.round(total).toLocaleString('ru-RU')} ₽</b>`;
+            } else {
+                // Расчет вклада с ежемесячной капитализацией
+                const finalSum = sum * Math.pow(1 + monthlyRate, months);
+                const profit = finalSum - sum;
+
+                res.innerHTML = `Итоговая сумма: <b>${Math.round(finalSum).toLocaleString('ru-RU')} ₽</b><br>Чистый доход (проценты): <b>+${Math.round(profit).toLocaleString('ru-RU')} ₽</b>`;
+            }
+        }
+
+        // 3. КАЛЬКУЛЯТОР ДНЕЙ ДО ДАТЫ
+        function quickCalcDates() {
+            const startVal = document.getElementById('q-date-start').value;
+            const endVal = document.getElementById('q-date-end').value;
+            const mode = document.getElementById('q-date-mode').value;
+            const res = document.getElementById('q-date-res');
+
+            if (!startVal || !endVal) {
+                alert('Выберите обе даты.');
+                return;
+            }
+
+            const d1 = new Date(startVal + 'T00:00:00');
+            const d2 = new Date(endVal + 'T00:00:00');
+            const diffMs = d2 - d1;
+            const totalDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
+            const absDays = Math.abs(totalDays);
+
+            // Подсчет рабочих дней (Пн-Пт)
+            let workDays = 0;
+            const step = totalDays >= 0 ? 1 : -1;
+            const cur = new Date(d1);
+            for (let i = 0; i < absDays; i++) {
+                cur.setDate(cur.getDate() + step);
+                const dayOfWeek = cur.getDay();
+                if (dayOfWeek !== 0 && dayOfWeek !== 6) {
+                    workDays++;
+                }
+            }
+
+            const weeks = (absDays / 7).toFixed(1);
+            const prefix = totalDays >= 0 ? 'Осталось' : 'Прошло';
+
+            res.style.display = 'block';
+            if (mode === 'work') {
+                res.innerHTML = `${prefix}: <b>${workDays} рабочих дней</b><br>(выходных дней: ${absDays - workDays})`;
+            } else {
+                res.innerHTML = `${prefix}: <b>${absDays} дн.</b> (~${weeks} нед.)<br>Рабочих дней (Пн–Пт): <b>${workDays} дн.</b>`;
+            }
+        }
+    </script>
+</body>
+</html>
