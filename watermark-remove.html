@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <script>
+        const savedTheme = localStorage.getItem('toolbox_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <title>Убрать водяной знак с фото онлайн бесплатно — очистить изображение</title>
+    <meta name="description" content="Бесплатный онлайн-инструмент для удаления водяного знака, надписи, даты или лишнего объекта с фотографии. Работает прямо в браузере без загрузки снимков на сервер.">
+    <meta name="keywords" content="убрать водяной знак с фото, удалить водяной знак онлайн, очистить фото от надписи, убрать текст с картинки бесплатно">
+
+    <meta property="og:title" content="Убрать водяной знак с фото онлайн бесплатно">
+    <meta property="og:description" content="Удаление надписей, логотипов и лишних деталей с фотографий прямо в браузере без регистрации.">
+    <meta property="og:type" content="website">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Удаление водяного знака с фото онлайн",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Web Browser",
+      "description": "Бесплатный браузерный инструмент для удаления надписей, логотипов и мелких дефектов с изображений.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "RUB"
+      }
+    }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-main: #F4F6FA;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --primary: #2563EB;
+            --primary-hover: #1D4ED8;
+            --primary-soft: rgba(37, 99, 235, 0.10);
+            --accent-emerald: #059669;
+            --accent-orange: #EA580C;
+            --border-color: #E2E8F0;
+            --card-bg: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.90);
+            --footer-bg: #0F172A;
+            --input-bg: #F8FAFC;
+            --canvas-bg: #E2E8F0;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0F172A;
+            --text-main: #F1F5F9;
+            --text-muted: #94A3B8;
+            --primary: #3B82F6;
+            --primary-hover: #60A5FA;
+            --primary-soft: rgba(59, 130, 246, 0.16);
+            --accent-emerald: #10B981;
+            --accent-orange: #F97316;
+            --border-color: #1E293B;
+            --card-bg: #1E293B;
+            --glass-bg: rgba(15, 23, 42, 0.90);
+            --footer-bg: #090D16;
+            --input-bg: #0F172A;
+            --canvas-bg: #0B1120;
+        }
+
+        *, *:before, *:after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.55;
+            transition: background-color 0.25s, color 0.25s;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* ШАПКА */
+        .glass-header {
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            width: 100%;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-title {
+            color: var(--text-main);
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+        }
+
+        .header-seo-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: none;
+        }
+        @media (min-width: 992px) {
+            .header-seo-text { display: block; }
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            transition: border-color 0.2s;
+        }
+        .theme-toggle:hover {
+            border-color: var(--primary);
+        }
+
+        /* БЫСТРАЯ НАВИГАЦИЯ */
+        .quick-nav {
+            display: flex;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+            padding: 10px 16px;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            gap: 10px;
+            position: sticky;
+            top: 61px;
+            z-index: 1999;
+            align-items: center;
+            width: 100%;
+            -webkit-overflow-scrolling: touch;
+        }
+        .quick-nav::-webkit-scrollbar { display: none; }
+
+        .quick-nav a, .quick-nav button {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+            background: transparent;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            flex-shrink: 0;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.15s;
+        }
+        .quick-nav a:hover, .quick-nav button:hover {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .quick-nav-catalog-btn {
+            background: var(--primary-soft) !important;
+            color: var(--primary) !important;
+            border-color: rgba(37, 99, 235, 0.25) !important;
+        }
+
+        /* ОСНОВНОЙ КОНТЕЙНЕР */
+        main {
+            flex: 1;
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 18px auto 40px;
+            padding: 0 16px;
+            width: 100%;
+        }
+
+        .breadcrumbs {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .breadcrumbs a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        .page-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            max-width: 780px;
+        }
+
+        /* РАБОЧАЯ ОБЛАСТЬ */
+        .workspace-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            margin-bottom: 28px;
+        }
+
+        .editor-grid {
+            display: grid;
+            grid-template-columns: 330px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 880px) {
+            .editor-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .controls-box {
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .control-group label {
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
+        }
+
+        .control-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 13.5px;
+            font-weight: 500;
+        }
+
+        .file-upload-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 14px;
+            background-color: var(--primary-soft);
+            border: 1.5px dashed var(--primary);
+            border-radius: 10px;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            text-align: center;
+            transition: background-color 0.15s;
+        }
+        .file-upload-btn:hover {
+            background-color: rgba(37, 99, 235, 0.18);
+        }
+
+        .range-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .range-value {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .hint-box {
+            background: var(--primary-soft);
+            border: 1px solid rgba(37, 99, 235, 0.25);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 12.5px;
+            color: var(--text-main);
+            line-height: 1.45;
+        }
+
+        /* ЗОНА ХОЛСТА */
+        .preview-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .canvas-stage {
+            background-color: var(--canvas-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            min-height: 460px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: auto;
+            touch-action: none;
+        }
+        .canvas-stage.drag-over {
+            border: 2px dashed var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        .empty-state {
+            text-align: center;
+            max-width: 340px;
+            color: var(--text-muted);
+        }
+        .empty-state-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        .empty-state p {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .canvas-container {
+            position: relative;
+            display: none;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+            border-radius: 8px;
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        canvas#mainCanvas {
+            max-width: 100%;
+            max-height: 600px;
+            display: block;
+            cursor: crosshair;
+        }
+
+        canvas#maskCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.55;
+        }
+
+        .action-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px 18px;
+            background-color: var(--primary);
+            color: #FFFFFF;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 12.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.18s;
+            flex: 1;
+            min-width: 165px;
+        }
+        .btn:hover:not(:disabled) {
+            background-color: var(--primary-hover);
+        }
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-emerald {
+            background-color: var(--accent-emerald);
+        }
+        .btn-emerald:hover:not(:disabled) {
+            opacity: 0.92;
+        }
+
+        .btn-orange {
+            background-color: var(--accent-orange);
+        }
+        .btn-orange:hover:not(:disabled) {
+            opacity: 0.92;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1.5px solid var(--border-color);
+            color: var(--text-main);
+        }
+        .btn-outline:hover:not(:disabled) {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        /* SEO-БЛОК */
+        .info-banner-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 28px;
+        }
+        .info-banner-card h2 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+        .info-banner-card h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin: 14px 0 6px;
+            color: var(--text-main);
+        }
+        .info-banner-card p, .info-banner-card li {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .info-banner-card ol {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* ПОДВАЛ */
+        footer {
+            background-color: var(--footer-bg);
+            color: #CBD5E1;
+            padding: 32px 16px 22px;
+            margin-top: auto;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto 24px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+        @media (min-width: 768px) {
+            .footer-content { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .footer-column h4 {
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 6px;
+        }
+
+        .footer-column a {
+            color: #93C5FD;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        .footer-column a:hover {
+            color: #FFFFFF;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 12px;
+            color: #64748B;
+        }
+
+        /* МОДАЛЬНОЕ ОКНО КАТАЛОГА */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 680px;
+            padding: 22px 18px;
+            position: relative;
+            border-radius: 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            max-height: 88vh;
+            color: var(--text-main);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+            line-height: 1;
+        }
+
+        .pages-scroll-body {
+            overflow-y: auto;
+            flex-grow: 1;
+            padding-right: 4px;
+        }
+
+        .pages-cat-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--primary);
+            font-weight: 800;
+            margin: 16px 0 8px;
+            border-left: 3px solid var(--primary);
+            padding-left: 8px;
+        }
+        .pages-cat-title:first-child { margin-top: 0; }
+
+        .pages-link-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+        @media (min-width: 520px) {
+            .pages-link-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .pages-link-item {
+            padding: 10px 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+        .pages-link-item:hover {
+            border-color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        @media (max-width: 600px) {
+            .glass-header { padding: 10px 14px; }
+            .logo-title { font-size: 17px; }
+            .page-title { font-size: 21px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header class="glass-header">
+        <a href="index.html" class="logo-container">
+            <span class="logo-badge">PRO</span>
+            <span class="logo-title">Онлайн-Инструменты</span>
+        </a>
+
+        <div class="header-seo-text">Фото • PDF • Генераторы • Калькуляторы • Текст</div>
+
+        <div class="header-right">
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌓 Тема</button>
+        </div>
+    </header>
+
+    <!-- БЫСТРАЯ НАВИГАЦИЯ -->
+    <nav class="quick-nav">
+        <a href="index.html">🏠 На главную</a>
+        <a href="watermark.html">💧 Поставить водяной знак</a>
+        <a href="watermark-remove.html" style="background: var(--primary-soft); color: var(--primary);">🧹 Убрать водяной знак</a>
+        <a href="index.html#sec-pdf">📄 Работа с PDF</a>
+        <a href="index.html#sec-fast">⚡ Быстрые расчеты</a>
+        <button onclick="openPagesModal()" class="quick-nav-catalog-btn">
+            🗂 Все инструменты ▾
+        </button>
+    </nav>
+
+    <main class="container">
+
+        <div class="breadcrumbs">
+            <a href="index.html">Главная</a>
+            <span>→</span>
+            <a href="index.html#sec-image">Фото и изображения</a>
+            <span>→</span>
+            <span>Убрать водяной знак с фото</span>
+        </div>
+
+        <h1 class="page-title">🧹 Убрать водяной знак с фото онлайн</h1>
+        <p class="page-subtitle">
+            Закрасьте кистью ненужную надпись, дату, логотип или мелкий дефект — алгоритм заполнит выделенную область окружающей текстурой фона прямо в браузере.
+        </p>
+
+        <!-- РАБОЧАЯ ОБЛАСТЬ -->
+        <div class="workspace-card">
+            <div class="editor-grid">
+
+                <!-- ПАНЕЛЬ ИНСТРУМЕНТОВ -->
+                <div class="controls-box">
+                    <div class="control-group">
+                        <label>1. Загрузите изображение</label>
+                        <label class="file-upload-btn" for="imageInput">
+                            📁 Выбрать фото (JPG, PNG, WEBP)
+                        </label>
+                        <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="toolMode">2. Режим очистки</label>
+                        <select id="toolMode">
+                            <option value="inpaint" selected>Умная кисть (заполнение фоном)</option>
+                            <option value="blur">Мягкое размытие области</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="range-header">
+                            <label>Размер кисти</label>
+                            <span class="range-value" id="brushSizeVal">28 px</span>
+                        </div>
+                        <input type="range" id="brushSize" min="6" max="120" value="28">
+                    </div>
+
+                    <div class="control-group">
+                        <div class="range-header">
+                            <label>Плавность краев</label>
+                            <span class="range-value" id="featherVal">Средняя</span>
+                        </div>
+                        <input type="range" id="featherRange" min="1" max="3" step="1" value="2">
+                    </div>
+
+                    <div class="hint-box">
+                        <strong>Как пользоваться:</strong> проведите кистью по надписи или логотипу (выделение подсветится красным) и нажмите кнопку <b>«Очистить выделенное»</b>. Для сложных участков можно нажать кнопку повторно.
+                    </div>
+
+                    <button class="btn btn-orange" id="processBtn" disabled>✨ Очистить выделенное</button>
+                    <button class="btn btn-outline" id="undoBtn" disabled>↩️ Отменить последний шаг</button>
+                </div>
+
+                <!-- ЗОНА ПРЕДПРОСМОТРА -->
+                <div class="preview-wrapper">
+                    <div class="canvas-stage" id="dropZone">
+                        <div class="empty-state" id="placeholderBox">
+                            <div class="empty-state-icon">🧹</div>
+                            <p>Выберите фотографию слева или перетащите файл мышкой в это окно</p>
+                        </div>
+                        <div class="canvas-container" id="canvasContainer">
+                            <canvas id="mainCanvas"></canvas>
+                            <canvas id="maskCanvas"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="action-bar">
+                        <button class="btn btn-emerald" id="downloadPngBtn" disabled>⬇️ Скачать PNG (макс. качество)</button>
+                        <button class="btn" id="downloadJpgBtn" disabled>⬇️ Скачать JPG (меньше вес)</button>
+                        <button class="btn btn-outline" id="resetBtn" disabled style="flex: 0 0 auto; min-width: 130px;">Сбросить всё</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SEO-БЛОК -->
+        <section class="info-banner-card">
+            <h2>Как удалить надпись, дату или водяной знак с фотографии</h2>
+            <ol>
+                <li><strong>Откройте снимок:</strong> загрузите файл формата JPG, PNG или WEBP с компьютера или телефона.</li>
+                <li><strong>Выделите лишний элемент:</strong> настройте диаметр кисти и закрасьте логотип, штамп даты или случайный объект в кадре.</li>
+                <li><strong>Запустите очистку:</strong> нажмите «Очистить выделенное» — программа проанализирует соседние пиксели вокруг контура и аккуратно восстановит фон. При необходимости повторите для мелких деталей и скачайте готовый файл.</li>
+            </ol>
+            <h3>Безопасность и конфиденциальность</h3>
+            <p style="margin-bottom: 0;">
+                Обработка изображений выполняется полностью локально в Google Chrome без отправки файлов на удаленные серверы. Исходное разрешение фотографии сохраняется без сжатия и потери четкости.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>О портале</h4>
+                <div style="font-size: 13px; line-height: 1.55; opacity: 0.85;">
+                    Бесплатный набор веб-утилит для повседневной работы: наложение и удаление водяных знаков, работа с PDF-документами, генераторы запоминающихся паролей, QR-кодов и случайных чисел, финансовые и бытовые калькуляторы.
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>Навигация и документы</h4>
+                <button class="btn btn-outline" onclick="openPagesModal()" style="margin-bottom: 12px; color: #FFFFFF; border-color: rgba(255,255,255,0.25); width: 100%;">
+                    🗂 Открыть полный каталог ▾
+                </button>
+                <a href="index.html">Главная страница портала</a>
+                <a href="policy.html">Политика конфиденциальности</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Разделы инструментов</h4>
+                <a href="watermark.html">Водяной знак на фото онлайн</a>
+                <a href="watermark-remove.html">Убрать водяной знак с фото</a>
+                <a href="index.html#sec-pdf">Работа с PDF-документами</a>
+                <a href="index.html#sec-fast">Быстрые калькуляторы</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; <script>document.write(new Date().getFullYear())</script> Онлайн-Инструменты PRO. Все вычисления выполняются локально в браузере.
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО КАТАЛОГА -->
+    <div class="modal" id="pagesModal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closePagesModal()">&times;</div>
+            <h3 style="font-size: 17px; font-weight: 800; margin-bottom: 12px;">Каталог онлайн-инструментов</h3>
+
+            <div class="pages-scroll-body">
+
+                <div class="pages-cat-title">Фото и изображения</div>
+                <div class="pages-link-grid">
+                    <a href="watermark.html" class="pages-link-item"><span>💧 Водяной знак на фото</span> ➔</a>
+                    <a href="watermark-remove.html" class="pages-link-item"><span>🧹 Убрать водяной знак</span> ➔</a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>🔄 Конвертер PNG ↔ JPG ↔ WEBP</span> <span>Скоро</span></a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>✂️ Сжатие и обрезка фото</span> <span>Скоро</span></a>
+                </div>
+
+                <div class="pages-cat-title">Работа с PDF</div>
+                <div class="pages-link-grid">
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>📸 Фото в PDF</span> <span>Скоро</span></a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>📑 Объединить и разделить PDF</span> <span>Скоро</span></a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>🗜️ Сжать PDF онлайн</span> <span>Скоро</span></a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>🛡️ Водяной знак на PDF</span> <span>Скоро</span></a>
+                </div>
+
+                <div class="pages-cat-title">Генераторы и розыгрыши</div>
+                <div class="pages-link-grid">
+                    <a href="index.html#sec-fast" class="pages-link-item"><span>🔐 Генератор паролей по словам</span> ➔</a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>📱 Генератор QR-кодов</span> <span>Скоро</span></a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>🎡 Колесо фортуны</span> <span>Скоро</span></a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>🔢 Генератор случайных чисел</span> <span>Скоро</span></a>
+                </div>
+
+                <div class="pages-cat-title">Калькуляторы и текст</div>
+                <div class="pages-link-grid">
+                    <a href="index.html#sec-fast" class="pages-link-item"><span>💰 Кредитный и денежный расчет</span> ➔</a>
+                    <a href="index.html#sec-fast" class="pages-link-item"><span>📅 Калькулятор дней до даты</span> ➔</a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>🪵 Кубатура пиломатериалов</span> <span>Скоро</span></a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>⚖️ Калькулятор ИМТ</span> <span>Скоро</span></a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>✍️ Проверка орфографии</span> <span>Скоро</span></a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>📊 Подсчет символов и SEO</span> <span>Скоро</span></a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const root = document.documentElement;
+            if (root.getAttribute('data-theme') === 'dark') {
+                root.setAttribute('data-theme', 'light');
+                localStorage.setItem('toolbox_theme', 'light');
+            } else {
+                root.setAttribute('data-theme', 'dark');
+                localStorage.setItem('toolbox_theme', 'dark');
+            }
+        }
+
+        function openPagesModal() {
+            document.getElementById('pagesModal').style.display = 'flex';
+        }
+        function closePagesModal() {
+            document.getElementById('pagesModal').style.display = 'none';
+        }
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('pagesModal')) {
+                closePagesModal();
+            }
+        });
+
+        const imageInput = document.getElementById('imageInput');
+        const dropZone = document.getElementById('dropZone');
+        const placeholderBox = document.getElementById('placeholderBox');
+        const canvasContainer = document.getElementById('canvasContainer');
+        const mainCanvas = document.getElementById('mainCanvas');
+        const maskCanvas = document.getElementById('maskCanvas');
+        const mainCtx = mainCanvas.getContext('2d', { willReadFrequently: true });
+        const maskCtx = maskCanvas.getContext('2d', { willReadFrequently: true });
+
+        const toolMode = document.getElementById('toolMode');
+        const brushSize = document.getElementById('brushSize');
+        const brushSizeVal = document.getElementById('brushSizeVal');
+        const featherRange = document.getElementById('featherRange');
+        const featherVal = document.getElementById('featherVal');
+
+        const processBtn = document.getElementById('processBtn');
+        const undoBtn = document.getElementById('undoBtn');
+        const downloadPngBtn = document.getElementById('downloadPngBtn');
+        const downloadJpgBtn = document.getElementById('downloadJpgBtn');
+        const resetBtn = document.getElementById('resetBtn');
+
+        let originalImg = null;
+        let isDrawing = false;
+        let hasMask = false;
+        let historyStack = [];
+
+        brushSize.addEventListener('input', function() {
+            brushSizeVal.textContent = brushSize.value + ' px';
+        });
+
+        featherRange.addEventListener('input', function() {
+            const labels = { '1': 'Резкая', '2': 'Средняя', '3': 'Мягкая' };
+            featherVal.textContent = labels[featherRange.value] || 'Средняя';
+        });
+
+        function loadImageFile(file) {
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    originalImg = img;
+                    mainCanvas.width = img.width;
+                    mainCanvas.height = img.height;
+                    maskCanvas.width = img.width;
+                    maskCanvas.height = img.height;
+
+                    mainCtx.clearRect(0, 0, mainCanvas.width, mainCanvas.height);
+                    mainCtx.drawImage(img, 0, 0);
+                    maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+
+                    historyStack = [];
+                    hasMask = false;
+                    placeholderBox.style.display = 'none';
+                    canvasContainer.style.display = 'inline-block';
+
+                    processBtn.disabled = true;
+                    undoBtn.disabled = true;
+                    downloadPngBtn.disabled = false;
+                    downloadJpgBtn.disabled = false;
+                    resetBtn.disabled = false;
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        imageInput.addEventListener('change', function(e) {
+            loadImageFile(e.target.files[0]);
+        });
+
+        dropZone.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            dropZone.classList.add('drag-over');
+        });
+        dropZone.addEventListener('dragleave', function() {
+            dropZone.classList.remove('drag-over');
+        });
+        dropZone.addEventListener('drop', function(e) {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                loadImageFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        // Координаты на реальном разрешении холста
+        function getCanvasCoords(e) {
+            const rect = mainCanvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            const scaleX = mainCanvas.width / rect.width;
+            const scaleY = mainCanvas.height / rect.height;
+            return {
+                x: (clientX - rect.left) * scaleX,
+                y: (clientY - rect.top) * scaleY,
+                scale: scaleX
+            };
+        }
+
+        function startDraw(e) {
+            if (!originalImg) return;
+            isDrawing = true;
+            const pos = getCanvasCoords(e);
+            maskCtx.lineCap = 'round';
+            maskCtx.lineJoin = 'round';
+            maskCtx.strokeStyle = '#ef4444';
+            maskCtx.lineWidth = parseInt(brushSize.value, 10) * pos.scale;
+            maskCtx.beginPath();
+            maskCtx.moveTo(pos.x, pos.y);
+            maskCtx.lineTo(pos.x + 0.1, pos.y + 0.1);
+            maskCtx.stroke();
+            hasMask = true;
+            processBtn.disabled = false;
+        }
+
+        function moveDraw(e) {
+            if (!isDrawing) return;
+            e.preventDefault();
+            const pos = getCanvasCoords(e);
+            maskCtx.lineTo(pos.x, pos.y);
+            maskCtx.stroke();
+        }
+
+        function endDraw() {
+            if (!isDrawing) return;
+            isDrawing = false;
+            maskCtx.closePath();
+        }
+
+        mainCanvas.addEventListener('mousedown', startDraw);
+        mainCanvas.addEventListener('mousemove', moveDraw);
+        window.addEventListener('mouseup', endDraw);
+
+        mainCanvas.addEventListener('touchstart', startDraw, { passive: false });
+        mainCanvas.addEventListener('touchmove', moveDraw, { passive: false });
+        window.addEventListener('touchend', endDraw);
+
+        // Алгоритм диффузионного заполнения выделенной области по границам (Inpainting)
+        processBtn.addEventListener('click', function() {
+            if (!originalImg || !hasMask) return;
+
+            const w = mainCanvas.width;
+            const h = mainCanvas.height;
+
+            // Сохраняем состояние для отмены
+            historyStack.push(mainCtx.getImageData(0, 0, w, h));
+            if (historyStack.length > 10) historyStack.shift();
+            undoBtn.disabled = false;
+
+            const imgData = mainCtx.getImageData(0, 0, w, h);
+            const maskData = maskCtx.getImageData(0, 0, w, h);
+            const pixels = imgData.data;
+            const mPixels = maskData.data;
+
+            // Находим ограничивающий прямоугольник выделения для быстрой обработки
+            let minX = w, minY = h, maxX = 0, maxY = 0;
+            const maskGrid = new Uint8Array(w * h);
+            let maskedCount = 0;
+
+            for (let y = 0; y < h; y++) {
+                for (let x = 0; x < w; x++) {
+                    const idx = (y * w + x) * 4;
+                    if (mPixels[idx + 3] > 20) {
+                        maskGrid[y * w + x] = 1;
+                        maskedCount++;
+                        if (x < minX) minX = x;
+                        if (x > maxX) maxX = x;
+                        if (y < minY) minY = y;
+                        if (y > maxY) maxY = y;
+                    }
+                }
+            }
+
+            if (maskedCount === 0) return;
+
+            const pad = 12;
+            minX = Math.max(1, minX - pad);
+            minY = Math.max(1, minY - pad);
+            maxX = Math.min(w - 2, maxX + pad);
+            maxY = Math.min(h - 2, maxY + pad);
+
+            if (toolMode.value === 'blur') {
+                // Многопроходное размытие выделенной области
+                const passes = 18;
+                for (let p = 0; p < passes; p++) {
+                    const copy = new Uint8ClampedArray(pixels);
+                    for (let y = minY; y <= maxY; y++) {
+                        for (let x = minX; x <= maxX; x++) {
+                            if (maskGrid[y * w + x] === 1) {
+                                let r = 0, g = 0, b = 0, c = 0;
+                                for (let dy = -2; dy <= 2; dy++) {
+                                    for (let dx = -2; dx <= 2; dx++) {
+                                        const nx = x + dx, ny = y + dy;
+                                        if (nx >= 0 && nx < w && ny >= 0 && ny < h) {
+                                            const nIdx = (ny * w + nx) * 4;
+                                            r += copy[nIdx];
+                                            g += copy[nIdx + 1];
+                                            b += copy[nIdx + 2];
+                                            c++;
+                                        }
+                                    }
+                                }
+                                const idx = (y * w + x) * 4;
+                                pixels[idx] = r / c;
+                                pixels[idx + 1] = g / c;
+                                pixels[idx + 2] = b / c;
+                            }
+                        }
+                    }
+                }
+            } else {
+                // Послойное стягивание соседних чистых пикселей внутрь маски
+                const remaining = new Uint8Array(maskGrid);
+                let active = true;
+                let safety = 0;
+
+                while (active && safety < 250) {
+                    active = false;
+                    safety++;
+                    const nextRemaining = new Uint8Array(remaining);
+                    const snapshot = new Uint8ClampedArray(pixels);
+
+                    for (let y = minY; y <= maxY; y++) {
+                        for (let x = minX; x <= maxX; x++) {
+                            const pos = y * w + x;
+                            if (remaining[pos] === 1) {
+                                active = true;
+                                let r = 0, g = 0, b = 0, weightSum = 0;
+
+                                for (let dy = -1; dy <= 1; dy++) {
+                                    for (let dx = -1; dx <= 1; dx++) {
+                                        if (dx === 0 && dy === 0) continue;
+                                        const nx = x + dx, ny = y + dy;
+                                        const nPos = ny * w + nx;
+                                        if (remaining[nPos] === 0) {
+                                            const weight = (dx === 0 || dy === 0) ? 2 : 1;
+                                            const nIdx = nPos * 4;
+                                            r += snapshot[nIdx] * weight;
+                                            g += snapshot[nIdx + 1] * weight;
+                                            b += snapshot[nIdx + 2] * weight;
+                                            weightSum += weight;
+                                        }
+                                    }
+                                }
+
+                                if (weightSum > 0) {
+                                    const idx = pos * 4;
+                                    pixels[idx] = r / weightSum;
+                                    pixels[idx + 1] = g / weightSum;
+                                    pixels[idx + 2] = b / weightSum;
+                                    nextRemaining[pos] = 0;
+                                }
+                            }
+                        }
+                    }
+                    remaining.set(nextRemaining);
+                }
+
+                // Мягкое сглаживание шва по краям
+                const smoothPasses = parseInt(featherRange.value, 10) * 2;
+                for (let sp = 0; sp < smoothPasses; sp++) {
+                    const copy = new Uint8ClampedArray(pixels);
+                    for (let y = minY; y <= maxY; y++) {
+                        for (let x = minX; x <= maxX; x++) {
+                            if (maskGrid[y * w + x] === 1) {
+                                let r = 0, g = 0, b = 0, cnt = 0;
+                                for (let dy = -1; dy <= 1; dy++) {
+                                    for (let dx = -1; dx <= 1; dx++) {
+                                        const nIdx = ((y + dy) * w + (x + dx)) * 4;
+                                        r += copy[nIdx];
+                                        g += copy[nIdx + 1];
+                                        b += copy[nIdx + 2];
+                                        cnt++;
+                                    }
+                                }
+                                const idx = (y * w + x) * 4;
+                                pixels[idx] = r / cnt;
+                                pixels[idx + 1] = g / cnt;
+                                pixels[idx + 2] = b / cnt;
+                            }
+                        }
+                    }
+                }
+            }
+
+            mainCtx.putImageData(imgData, 0, 0);
+            maskCtx.clearRect(0, 0, w, h);
+            hasMask = false;
+            processBtn.disabled = true;
+        });
+
+        // Отмена последнего шага
+        undoBtn.addEventListener('click', function() {
+            if (historyStack.length === 0) return;
+            const prevState = historyStack.pop();
+            mainCtx.putImageData(prevState, 0, 0);
+            maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+            hasMask = false;
+            processBtn.disabled = true;
+            if (historyStack.length === 0) undoBtn.disabled = true;
+        });
+
+        // Скачивание
+        function downloadResult(mimeType, ext) {
+            if (!originalImg) return;
+            const link = document.createElement('a');
+            link.download = `cleaned_${Date.now()}.${ext}`;
+            link.href = mainCanvas.toDataURL(mimeType, 0.92);
+            link.click();
+        }
+
+        downloadPngBtn.addEventListener('click', () => downloadResult('image/png', 'png'));
+        downloadJpgBtn.addEventListener('click', () => downloadResult('image/jpeg', 'jpg'));
+
+        // Полный сброс
+        resetBtn.addEventListener('click', function() {
+            if (!originalImg) return;
+            mainCtx.clearRect(0, 0, mainCanvas.width, mainCanvas.height);
+            mainCtx.drawImage(originalImg, 0, 0);
+            maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+            historyStack = [];
+            hasMask = false;
+            processBtn.disabled = true;
+            undoBtn.disabled = true;
+        });
+    </script>
+</body>
+</html>
