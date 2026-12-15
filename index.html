@@ -21,22 +21,15 @@
     <meta property="og:description" content="Быстрые бесплатные сервисы в браузере: водяные знаки, конвертеры фото и PDF, генератор запоминающихся паролей и QR, денежные и бытовые калькуляторы.">
     <meta property="og:type" content="website">
 
-    <!-- ЗАГОТОВКА ДЛЯ ЯНДЕКС МЕТРИКИ (вставите свой номер счетчика после создания) -->
-    <!--
-    <script type="text/javascript">
-        (function(m,e,t,r,i,k,a){
-            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-            m[i].l=1*new Date();
-            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js', 'ym');
-        ym(XXXXXXXX, 'init', {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true});
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Онлайн-Инструменты PRO",
+      "description": "Бесплатные браузерные утилиты для работы с фотографиями, PDF-документами, генерации паролей и QR-кодов, финансовых и бытовых расчетов.",
+      "inLanguage": "ru-RU"
+    }
     </script>
-    -->
-
-    <!-- ЗАГОТОВКА ДЛЯ ЗАГРУЗЧИКА РСЯ -->
-    <script>window.yaContextCb = window.yaContextCb || [];</script>
-    <script src="https://yandex.ru/ads/system/context.js" async></script>
 
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -275,23 +268,6 @@
             pointer-events: none;
         }
 
-        /* РЕКЛАМНЫЙ БЛОК РСЯ */
-        .rsya-banner-box {
-            background: var(--card-bg);
-            border: 1px dashed var(--border-color);
-            border-radius: 12px;
-            min-height: 95px;
-            margin-bottom: 24px;
-            padding: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-muted);
-            font-size: 12px;
-            text-align: center;
-            overflow: hidden;
-        }
-
         /* ЗАГОЛОВКИ РАЗДЕЛОВ */
         h2.section-title {
             color: var(--text-main);
@@ -385,10 +361,6 @@
             background: rgba(5, 150, 105, 0.14);
             color: var(--accent-emerald);
         }
-        .badge-hot {
-            background: rgba(37, 99, 235, 0.14);
-            color: var(--primary);
-        }
         .badge-soon {
             background: rgba(100, 116, 139, 0.14);
             color: var(--text-muted);
@@ -438,6 +410,13 @@
         }
         .bento-btn.btn-purple:hover {
             opacity: 0.92;
+        }
+
+        .bento-btn.btn-disabled {
+            background-color: transparent;
+            border: 1.5px solid var(--border-color);
+            color: var(--text-muted);
+            cursor: default;
         }
 
         .bento-btn.btn-outline {
@@ -519,22 +498,33 @@
             user-select: all;
         }
 
-        /* ИНФО-БЛОК О СЕРВИСЕ */
+        /* SEO И ИНФО-БЛОК О СЕРВИСЕ */
         .info-banner-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 14px;
-            padding: 20px;
+            padding: 22px;
             margin: 10px 0 28px;
         }
-        .info-banner-card h3 {
-            font-size: 17px;
+        .info-banner-card h2 {
+            font-size: 18px;
             font-weight: 800;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
+            color: var(--text-main);
         }
-        .info-banner-card p {
+        .info-banner-card h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin: 14px 0 6px;
+            color: var(--text-main);
+        }
+        .info-banner-card p, .info-banner-card li {
             font-size: 13.5px;
             color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .info-banner-card ul {
+            padding-left: 18px;
             margin-bottom: 10px;
         }
 
@@ -699,14 +689,12 @@
     <!-- БЫСТРАЯ НАВИГАЦИЯ ПОД ШАПКОЙ -->
     <nav class="quick-nav">
         <a href="watermark.html">💧 Водяной знак на фото</a>
-        <a href="pdf-merge.html">📄 Объединить PDF</a>
-        <a href="img-to-pdf.html">🖼️ Фото в PDF</a>
-        <a href="qr-gen.html">📱 Генератор QR</a>
-        <a href="wheel.html">🎡 Колесо фортуны</a>
-        <a href="kubatura.html">🪵 Кубатура досок</a>
-        <a href="speller.html">✍️ Орфография</a>
+        <a href="#sec-pdf">📄 Работа с PDF</a>
+        <a href="#sec-gen">🎲 Генераторы и розыгрыши</a>
+        <a href="#sec-calc">🧮 Калькуляторы и текст</a>
+        <a href="#sec-fast">⚡ Быстрые расчеты</a>
         <button onclick="openPagesModal()" class="quick-nav-catalog-btn">
-            🗂 Все инструменты (20) ▾
+            🗂 Все инструменты ▾
         </button>
     </nav>
 
@@ -716,11 +704,6 @@
         <div class="quick-search-wrapper">
             <span class="quick-search-icon">🔍</span>
             <input type="text" id="tool-quick-search" class="quick-search-input" placeholder="Быстрый поиск: водяной знак, убрать знак, png в jpg, pdf, qr код, колесо фортуны, кубатура, орфография..." oninput="filterTools()">
-        </div>
-
-        <!-- ВЕРХНИЙ БЛОК РСЯ -->
-        <div class="rsya-banner-box" id="yandex_rtb_top">
-            Рекламный блок РСЯ (Горизонтальный / Адаптивный)
         </div>
 
         <!-- РАЗДЕЛ 1: ФОТО И КАРТИНКИ -->
@@ -734,7 +717,7 @@
                     <span class="badge-status badge-live">Готов к работе</span>
                 </div>
                 <div class="bento-desc">
-                    Мгновенное наложение защитного текста или PNG-логотипа на фотографии для Авито, маркетплейсов и соцсетей. Поддержка диагональной сетки по всему кадру, настройка прозрачности, цвета и угла поворота. Работает локально в Google Chrome без загрузки ваших фото в интернет.
+                    Мгновенное наложение защитного текста или логотипа на фотографии для объявлений, каталогов и соцсетей. Поддержка диагональной сетки по всему кадру, настройка прозрачности, цвета и угла поворота. Обработка идет прямо в браузере без загрузки снимков в сеть.
                 </div>
                 <a href="watermark.html" class="bento-btn">Открыть инструмент водяных знаков ➔</a>
             </div>
@@ -742,23 +725,23 @@
             <div class="bento-card" data-search-keywords="убрать водяной знак удалить ретушь очистить фото">
                 <div class="card-header-row">
                     <h3>🧹 Убрать водяной знак с фото</h3>
-                    <span class="badge-status badge-hot">В плане №2</span>
+                    <span class="badge-status badge-soon">Скоро</span>
                 </div>
                 <div class="bento-desc">
-                    Выделите кистью логотип, дату или лишний объект на снимке для аккуратного удаления и заполнения фона прямо в браузере.
+                    Выделите кистью надпись, дату или лишний объект на снимке для аккуратного удаления и заполнения фона прямо в браузере.
                 </div>
-                <a href="watermark-remove.html" class="bento-btn btn-outline">Открыть (watermark-remove.html) →</a>
+                <a href="javascript:void(0)" class="bento-btn btn-disabled">В разработке</a>
             </div>
 
             <div class="bento-card" data-search-keywords="конвертер png jpg webp перевести формат картинки">
                 <div class="card-header-row">
                     <h3>🔄 Конвертер PNG ↔ JPG ↔ WEBP</h3>
-                    <span class="badge-status badge-hot">В плане №3</span>
+                    <span class="badge-status badge-soon">Скоро</span>
                 </div>
                 <div class="bento-desc">
                     Пакетный перевод картинок из PNG в JPG, из WEBP в PNG и обратно без потери четкости и без ограничений по количеству файлов.
                 </div>
-                <a href="image-convert.html" class="bento-btn btn-outline">Открыть (image-convert.html) →</a>
+                <a href="javascript:void(0)" class="bento-btn btn-disabled">В разработке</a>
             </div>
 
             <div class="bento-card" data-search-keywords="сжать фото уменьшить вес размер обрезать кадрировать">
@@ -767,9 +750,9 @@
                     <span class="badge-status badge-soon">Скоро</span>
                 </div>
                 <div class="bento-desc">
-                    Уменьшение веса изображения в килобайтах для загрузки на сайты и госуслуги, а также точная обрезка под 16:9, 1:1 и 4:5.
+                    Уменьшение веса изображения в килобайтах для загрузки на сайты и госуслуги, а также точная обрезка под нужные пропорции.
                 </div>
-                <a href="image-resize.html" class="bento-btn btn-outline">Открыть (image-resize.html) →</a>
+                <a href="javascript:void(0)" class="bento-btn btn-disabled">В разработке</a>
             </div>
 
         </div>
@@ -781,23 +764,23 @@
             <div class="bento-card bento-duo accent-orange" data-search-keywords="фото в pdf jpg png сканы объединить документ">
                 <div class="card-header-row">
                     <h3>📸 Фото (JPG / PNG) в один PDF</h3>
-                    <span class="badge-status badge-hot">В плане №4</span>
+                    <span class="badge-status badge-soon">Скоро</span>
                 </div>
                 <div class="bento-desc">
-                    Сборка фотографий документов, чеков или сканов паспорта в единый многостраничный PDF-файл формата А4 с настройкой полей и ориентации.
+                    Сборка фотографий документов, чеков или сканов в единый многостраничный PDF-файл формата А4 с настройкой полей и ориентации.
                 </div>
-                <a href="img-to-pdf.html" class="bento-btn btn-outline">Открыть (img-to-pdf.html) →</a>
+                <a href="javascript:void(0)" class="bento-btn btn-disabled">В разработке</a>
             </div>
 
             <div class="bento-card bento-duo accent-orange" data-search-keywords="объединить pdf разделить страницы склеить">
                 <div class="card-header-row">
                     <h3>📑 Объединить и разделить PDF</h3>
-                    <span class="badge-status badge-hot">В плане №5</span>
+                    <span class="badge-status badge-soon">Скоро</span>
                 </div>
                 <div class="bento-desc">
-                    Склейка нескольких PDF-файлов в один документ или извлечение отдельных страниц из большого договора без отправки файлов на сервер.
+                    Склейка нескольких PDF-файлов в один документ или извлечение отдельных страниц из большого файла без отправки документов на сервер.
                 </div>
-                <a href="pdf-merge.html" class="bento-btn btn-outline">Открыть (pdf-merge.html) →</a>
+                <a href="javascript:void(0)" class="bento-btn btn-disabled">В разработке</a>
             </div>
 
             <div class="bento-card bento-duo" data-search-keywords="сжать pdf уменьшить размер файла">
@@ -808,7 +791,7 @@
                 <div class="bento-desc">
                     Оптимизация веса тяжелых PDF-документов и сканов для отправки по электронной почте или загрузки в личные кабинеты.
                 </div>
-                <a href="pdf-compress.html" class="bento-btn btn-outline">Открыть (pdf-compress.html) →</a>
+                <a href="javascript:void(0)" class="bento-btn btn-disabled">В разработке</a>
             </div>
 
             <div class="bento-card bento-duo" data-search-keywords="водяной знак на pdf документ печать подложка">
@@ -817,9 +800,9 @@
                     <span class="badge-status badge-soon">Скоро</span>
                 </div>
                 <div class="bento-desc">
-                    Наложение защитной надписи («КОПИЯ», «ОБРАЗЕЦ» или реквизитов компании) сразу на все страницы PDF-документа.
+                    Наложение защитной надписи или реквизитов компании сразу на все страницы PDF-документа перед отправкой.
                 </div>
-                <a href="pdf-watermark.html" class="bento-btn btn-outline">Открыть (pdf-watermark.html) →</a>
+                <a href="javascript:void(0)" class="bento-btn btn-disabled">В разработке</a>
             </div>
 
         </div>
@@ -831,23 +814,23 @@
             <div class="bento-card bento-duo accent-purple" data-search-keywords="генератор qr кодов ссылка визитка wifi png svg">
                 <div class="card-header-row">
                     <h3>📱 Генератор QR-кодов (PNG / SVG)</h3>
-                    <span class="badge-status badge-hot">В плане №6</span>
+                    <span class="badge-status badge-soon">Скоро</span>
                 </div>
                 <div class="bento-desc">
-                    Создание четких QR-кодов для сайта, ВК, Telegram, Wi-Fi или реквизитов оплаты с выбором цвета и скачиванием в высоком разрешении для печати.
+                    Создание четких QR-кодов для сайта, соцсетей, мессенджеров, Wi-Fi или реквизитов оплаты с выбором цвета и скачиванием для печати.
                 </div>
-                <a href="qr-gen.html" class="bento-btn btn-outline">Открыть (qr-gen.html) →</a>
+                <a href="javascript:void(0)" class="bento-btn btn-disabled">В разработке</a>
             </div>
 
             <div class="bento-card bento-duo accent-purple" data-search-keywords="колесо фортуны онлайн розыгрыш рулетка победитель">
                 <div class="card-header-row">
                     <h3>🎡 Колесо фортуны для розыгрышей</h3>
-                    <span class="badge-status badge-hot">В плане №7</span>
+                    <span class="badge-status badge-soon">Скоро</span>
                 </div>
                 <div class="bento-desc">
-                    Интерактивная рулетка со списком участников и плавной анимацией вращения — идеально для записи видео при проведении честных конкурсов в соцсетях.
+                    Интерактивная рулетка со списком участников и плавной анимацией вращения — удобно для записи видео при проведении честных конкурсов.
                 </div>
-                <a href="wheel.html" class="bento-btn btn-outline">Открыть (wheel.html) →</a>
+                <a href="javascript:void(0)" class="bento-btn btn-disabled">В разработке</a>
             </div>
 
             <div class="bento-card bento-duo" data-search-keywords="генератор случайных чисел рандом розыгрыш диапазон">
@@ -858,18 +841,18 @@
                 <div class="bento-desc">
                     Выбор одного или нескольких случайных чисел из заданного диапазона с исключением повторов и историей выпадений.
                 </div>
-                <a href="random.html" class="bento-btn btn-outline">Открыть (random.html) →</a>
+                <a href="javascript:void(0)" class="bento-btn btn-disabled">В разработке</a>
             </div>
 
             <div class="bento-card bento-duo" data-search-keywords="генератор паролей сложный пароль запоминающийся по словам">
                 <div class="card-header-row">
                     <h3>🔐 Генератор запоминающихся паролей</h3>
-                    <span class="badge-status badge-soon">Скоро</span>
+                    <span class="badge-status badge-live">Доступен ниже</span>
                 </div>
                 <div class="bento-desc">
-                    Создание надежных паролей на основе ваших слов, имен, чисел и спецсимволов (₽, $, !, @), которые невозможно подобрать, но легко запомнить.
+                    Создание надежных паролей на основе ваших слов, имен, чисел и знаков валют, которые сложно подобрать, но легко запомнить.
                 </div>
-                <a href="password.html" class="bento-btn btn-outline">Открыть (password.html) →</a>
+                <a href="#sec-fast" class="bento-btn btn-outline">Перейти к генератору ↓</a>
             </div>
 
         </div>
@@ -881,12 +864,12 @@
             <div class="bento-card accent-emerald" data-search-keywords="кредитный калькулятор ипотека переплата ежемесячный платеж деньги">
                 <div class="card-header-row">
                     <h3>💰 Кредитный и финансовый калькулятор</h3>
-                    <span class="badge-status badge-hot">В плане №8</span>
+                    <span class="badge-status badge-live">Доступен ниже</span>
                 </div>
                 <div class="bento-desc">
-                    Расчет ежемесячного платежа, общей переплаты по кредиту или вкладу и графика погашения в рублях.
+                    Расчет ежемесячного платежа, общей переплаты по кредиту или доходности вклада в рублях.
                 </div>
-                <a href="percent.html" class="bento-btn btn-outline">Открыть (percent.html) →</a>
+                <a href="#sec-fast" class="bento-btn btn-outline">Перейти к расчету ↓</a>
             </div>
 
             <div class="bento-card accent-emerald" data-search-keywords="кубатура досок бруса пиломатериалов сколько в кубе">
@@ -895,9 +878,9 @@
                     <span class="badge-status badge-soon">Скоро</span>
                 </div>
                 <div class="bento-desc">
-                    Точный расчет объема обрезной доски, бруса и рейки, количества штук в 1 м³ и общей стоимости партии по размерам.
+                    Точный расчет объема обрезной доски, бруса и рейки, количества штук в одном кубометре и общей стоимости партии.
                 </div>
-                <a href="kubatura.html" class="bento-btn btn-outline">Открыть (kubatura.html) →</a>
+                <a href="javascript:void(0)" class="bento-btn btn-disabled">В разработке</a>
             </div>
 
             <div class="bento-card accent-emerald" data-search-keywords="имт индекс массы тела вес рост возраст норма">
@@ -906,20 +889,20 @@
                     <span class="badge-status badge-soon">Скоро</span>
                 </div>
                 <div class="bento-desc">
-                    Расчет индекса массы тела, идеального веса и базового обмена веществ с учетом пола, роста и возрастной группы.
+                    Расчет индекса массы тела, нормы веса и базового обмена веществ с учетом пола, роста и возрастной группы.
                 </div>
-                <a href="imt.html" class="bento-btn btn-outline">Открыть (imt.html) →</a>
+                <a href="javascript:void(0)" class="bento-btn btn-disabled">В разработке</a>
             </div>
 
             <div class="bento-card" data-search-keywords="проверка орфографии онлайн ошибки опечатки текст спеллер">
                 <div class="card-header-row">
                     <h3>✍️ Проверка орфографии онлайн</h3>
-                    <span class="badge-status badge-hot">В плане №9</span>
+                    <span class="badge-status badge-soon">Скоро</span>
                 </div>
                 <div class="bento-desc">
                     Быстрая проверка текстов, постов и писем на орфографические ошибки и опечатки с подсказками правильного написания.
                 </div>
-                <a href="speller.html" class="bento-btn btn-outline">Открыть (speller.html) →</a>
+                <a href="javascript:void(0)" class="bento-btn btn-disabled">В разработке</a>
             </div>
 
             <div class="bento-card" data-search-keywords="подсчет символов знаков слов пробелов seo анализ">
@@ -930,7 +913,7 @@
                 <div class="bento-desc">
                     Подсчет знаков с пробелами и без, количества слов, предложений, заспамленности и времени чтения текста.
                 </div>
-                <a href="text-count.html" class="bento-btn btn-outline">Открыть (text-count.html) →</a>
+                <a href="javascript:void(0)" class="bento-btn btn-disabled">В разработке</a>
             </div>
 
             <div class="bento-card" data-search-keywords="алкогольный калькулятор промилле выведение алкоголя">
@@ -941,26 +924,26 @@
                 <div class="bento-desc">
                     Расчет концентрации алкоголя в крови и ориентировочного времени полного выведения по весу, полу и крепости напитков.
                 </div>
-                <a href="alco.html" class="bento-btn btn-outline">Открыть (alco.html) →</a>
+                <a href="javascript:void(0)" class="bento-btn btn-disabled">В разработке</a>
             </div>
 
         </div>
 
         <!-- РАЗДЕЛ 5: БЫСТРЫЕ УТИЛИТЫ ПРЯМО НА ГЛАВНОЙ -->
-        <h2 class="section-title">⚡ Быстрые расчеты прямо здесь (без перехода)</h2>
+        <h2 class="section-title" id="sec-fast">⚡ Быстрые расчеты прямо здесь (без перехода)</h2>
         <div class="bento-grid">
 
             <!-- МИНИ-ИНСТРУМЕНТ 1: УМНЫЙ ГЕНЕРАТОР ЗАПОМИНАЮЩИХСЯ ПАРОЛЕЙ -->
             <div class="bento-card accent-purple">
                 <h3>🔐 Генератор пароля по своим словам</h3>
                 <div class="form-group">
-                    <label>Ваши слова или имя (на русском или латинице)</label>
-                    <input type="text" id="q-pass-words" placeholder="Например: Худяков Николай" value="Худяков Николай">
+                    <label>Ваши слова или ФИО (на русском или латинице)</label>
+                    <input type="text" id="q-pass-words" placeholder="Например: Иванов Иван Иванович">
                 </div>
                 <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 8px;">
                     <div class="form-group">
-                        <label>Свои числа</label>
-                        <input type="text" id="q-pass-nums" placeholder="13, 16" value="13, 16">
+                        <label>Свои числа или дата</label>
+                        <input type="text" id="q-pass-nums" placeholder="Например: 01.01.2000">
                     </div>
                     <div class="form-group">
                         <label>Знак / валюта</label>
@@ -990,16 +973,16 @@
                 <h3>💰 Калькулятор денег (Платеж и переплата)</h3>
                 <div class="form-group">
                     <label>Сумма (₽)</label>
-                    <input type="number" id="q-loan-sum" placeholder="500000" value="500000" step="1000">
+                    <input type="number" id="q-loan-sum" placeholder="Например: 100000" step="1000">
                 </div>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
                     <div class="form-group">
                         <label>Ставка (% год.)</label>
-                        <input type="number" id="q-loan-rate" placeholder="18" value="18" step="0.1">
+                        <input type="number" id="q-loan-rate" placeholder="Например: 15" step="0.1">
                     </div>
                     <div class="form-group">
                         <label>Срок (месяцев)</label>
-                        <input type="number" id="q-loan-term" placeholder="36" value="36" step="1">
+                        <input type="number" id="q-loan-term" placeholder="Например: 12" step="1">
                     </div>
                 </div>
                 <div class="form-group">
@@ -1017,11 +1000,11 @@
             <div class="bento-card">
                 <h3>📅 Калькулятор дней до даты</h3>
                 <div class="form-group">
-                    <label>Начальная дата (по умолчанию сегодня)</label>
+                    <label>Начальная дата</label>
                     <input type="date" id="q-date-start">
                 </div>
                 <div class="form-group">
-                    <label>Целевая дата (отпуск, Новый год, цель)</label>
+                    <label>Целевая дата (событие или срок)</label>
                     <input type="date" id="q-date-end">
                 </div>
                 <div class="form-group">
@@ -1037,21 +1020,23 @@
 
         </div>
 
-        <!-- НИЖНИЙ БЛОК РСЯ -->
-        <div class="rsya-banner-box" id="yandex_rtb_bottom">
-            Рекламный блок РСЯ (Нижний / Лента)
-        </div>
-
-        <!-- ОПИСАНИЕ ПОРТАЛА -->
-        <div class="info-banner-card">
-            <h3>Почему наши онлайн-инструменты работают быстрее и безопаснее аналогов</h3>
+        <!-- SEO И ОПИСАНИЕ ПОРТАЛА -->
+        <section class="info-banner-card">
+            <h2>Бесплатные онлайн-инструменты для фото, документов и повседневных расчетов</h2>
             <p>
-                Большинство сервисов в интернете загружают ваши фотографии и PDF-документы на чужие серверы, заставляют регистрироваться, ждать очередь или платить за скачивание без водяного знака. На этом портале обработка изображений, генерация паролей, QR-кодов и расчеты выполняются непосредственно в памяти вашего браузера Google Chrome.
+                Большинство сервисов в интернете загружают ваши фотографии и PDF-файлы на чужие серверы, требуют регистрацию, ставят ограничения по количеству попыток или просят оплату за скачивание результата. На нашем портале все вычисления и обработка графики выполняются непосредственно в памяти вашего браузера.
             </p>
+            <h3>Какие задачи решает портал:</h3>
+            <ul>
+                <li><strong>Защита и обработка изображений:</strong> быстрое наложение текстового или графического водяного знака сеткой или в угол снимка, конвертация форматов и сжатие без потери качества.</li>
+                <li><strong>Работа с PDF-документами:</strong> объединение фотографий и сканов в единый файл, разделение страниц и оптимизация размера.</li>
+                <li><strong>Генераторы и рандомайзеры:</strong> создание запоминающихся паролей на основе ваших слов и чисел, генерация QR-кодов и проведение честных розыгрышей.</li>
+                <li><strong>Финансовые и бытовые калькуляторы:</strong> расчет ежемесячного платежа и переплаты по кредиту, доходности вкладов и точного количества календарных и рабочих дней между датами.</li>
+            </ul>
             <p style="margin-bottom: 0;">
-                Ваши файлы и введенные данные никуда не передаются, инструменты открываются мгновенно даже при слабом интернете и полностью бесплатны. Сохраните сайт в закладки, чтобы нужные утилиты всегда были под рукой.
+                Все инструменты работают бесплатно, без регистрации и без передачи ваших личных данных и файлов в сеть.
             </p>
-        </div>
+        </section>
 
     </main>
 
@@ -1068,18 +1053,18 @@
             <div class="footer-column">
                 <h4>Навигация и документы</h4>
                 <button class="bento-btn btn-outline" onclick="openPagesModal()" style="margin-bottom: 12px; color: #FFFFFF; border-color: rgba(255,255,255,0.25);">
-                    🗂 Открыть полный каталог (20) ▾
+                    🗂 Открыть полный каталог ▾
                 </button>
                 <a href="policy.html">Политика конфиденциальности</a>
-                <a href="sitemap.xml">Карта сайта (sitemap.xml)</a>
+                <a href="#sec-image">Карта разделов сайта</a>
             </div>
 
             <div class="footer-column">
-                <h4>Популярные разделы</h4>
+                <h4>Разделы инструментов</h4>
                 <a href="watermark.html">Водяной знак на фото онлайн</a>
-                <a href="img-to-pdf.html">Перевести фото в PDF</a>
-                <a href="qr-gen.html">Генератор QR-кодов</a>
-                <a href="kubatura.html">Калькулятор кубатуры досок</a>
+                <a href="#sec-pdf">Работа с PDF-документами</a>
+                <a href="#sec-gen">Генераторы и розыгрыши</a>
+                <a href="#sec-fast">Быстрые калькуляторы</a>
             </div>
         </div>
 
@@ -1092,42 +1077,42 @@
     <div class="modal" id="pagesModal">
         <div class="modal-content">
             <div class="modal-close" onclick="closePagesModal()">&times;</div>
-            <h3 style="font-size: 17px; font-weight: 800; margin-bottom: 12px;">Полный каталог онлайн-инструментов</h3>
+            <h3 style="font-size: 17px; font-weight: 800; margin-bottom: 12px;">Каталог онлайн-инструментов</h3>
 
             <div class="pages-scroll-body">
 
                 <div class="pages-cat-title">Фото и изображения</div>
                 <div class="pages-link-grid">
                     <a href="watermark.html" class="pages-link-item"><span>💧 Водяной знак на фото</span> ➔</a>
-                    <a href="watermark-remove.html" class="pages-link-item"><span>🧹 Убрать водяной знак</span> ➔</a>
-                    <a href="image-convert.html" class="pages-link-item"><span>🔄 Конвертер PNG ↔ JPG ↔ WEBP</span> ➔</a>
-                    <a href="image-resize.html" class="pages-link-item"><span>✂️ Сжатие и обрезка фото</span> ➔</a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>🧹 Убрать водяной знак</span> <span>Скоро</span></a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>🔄 Конвертер PNG ↔ JPG ↔ WEBP</span> <span>Скоро</span></a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>✂️ Сжатие и обрезка фото</span> <span>Скоро</span></a>
                 </div>
 
                 <div class="pages-cat-title">Работа с PDF</div>
                 <div class="pages-link-grid">
-                    <a href="img-to-pdf.html" class="pages-link-item"><span>📸 Фото в PDF</span> ➔</a>
-                    <a href="pdf-merge.html" class="pages-link-item"><span>📑 Объединить и разделить PDF</span> ➔</a>
-                    <a href="pdf-compress.html" class="pages-link-item"><span>🗜️ Сжать PDF онлайн</span> ➔</a>
-                    <a href="pdf-watermark.html" class="pages-link-item"><span>🛡️ Водяной знак на PDF</span> ➔</a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>📸 Фото в PDF</span> <span>Скоро</span></a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>📑 Объединить и разделить PDF</span> <span>Скоро</span></a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>🗜️ Сжать PDF онлайн</span> <span>Скоро</span></a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>🛡️ Водяной знак на PDF</span> <span>Скоро</span></a>
                 </div>
 
                 <div class="pages-cat-title">Генераторы и розыгрыши</div>
                 <div class="pages-link-grid">
-                    <a href="qr-gen.html" class="pages-link-item"><span>📱 Генератор QR-кодов</span> ➔</a>
-                    <a href="wheel.html" class="pages-link-item"><span>🎡 Колесо фортуны</span> ➔</a>
-                    <a href="random.html" class="pages-link-item"><span>🔢 Генератор случайных чисел</span> ➔</a>
-                    <a href="password.html" class="pages-link-item"><span>🔐 Генератор паролей</span> ➔</a>
+                    <a href="#sec-fast" onclick="closePagesModal()" class="pages-link-item"><span>🔐 Генератор паролей по словам</span> ➔</a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>📱 Генератор QR-кодов</span> <span>Скоро</span></a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>🎡 Колесо фортуны</span> <span>Скоро</span></a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>🔢 Генератор случайных чисел</span> <span>Скоро</span></a>
                 </div>
 
                 <div class="pages-cat-title">Калькуляторы и текст</div>
                 <div class="pages-link-grid">
-                    <a href="percent.html" class="pages-link-item"><span>💰 Кредитный и денежный расчет</span> ➔</a>
-                    <a href="kubatura.html" class="pages-link-item"><span>🪵 Кубатура пиломатериалов</span> ➔</a>
-                    <a href="imt.html" class="pages-link-item"><span>⚖️ Калькулятор ИМТ</span> ➔</a>
-                    <a href="alco.html" class="pages-link-item"><span>⏱️ Алкогольный калькулятор</span> ➔</a>
-                    <a href="speller.html" class="pages-link-item"><span>✍️ Проверка орфографии</span> ➔</a>
-                    <a href="text-count.html" class="pages-link-item"><span>📊 Подсчет символов и SEO</span> ➔</a>
+                    <a href="#sec-fast" onclick="closePagesModal()" class="pages-link-item"><span>💰 Кредитный и денежный расчет</span> ➔</a>
+                    <a href="#sec-fast" onclick="closePagesModal()" class="pages-link-item"><span>📅 Калькулятор дней до даты</span> ➔</a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>🪵 Кубатура пиломатериалов</span> <span>Скоро</span></a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>⚖️ Калькулятор ИМТ</span> <span>Скоро</span></a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>✍️ Проверка орфографии</span> <span>Скоро</span></a>
+                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>📊 Подсчет символов и SEO</span> <span>Скоро</span></a>
                 </div>
 
             </div>
@@ -1135,19 +1120,6 @@
     </div>
 
     <script>
-        // Инициализация дат по умолчанию в калькуляторе дней
-        document.addEventListener('DOMContentLoaded', function() {
-            const startInput = document.getElementById('q-date-start');
-            const endInput = document.getElementById('q-date-end');
-            if (startInput && endInput) {
-                const today = new Date();
-                const future = new Date();
-                future.setDate(today.getDate() + 30);
-                startInput.value = today.toISOString().split('T')[0];
-                endInput.value = future.toISOString().split('T')[0];
-            }
-        });
-
         // Переключение светлой и темной темы
         function toggleTheme() {
             const root = document.documentElement;
@@ -1218,25 +1190,20 @@
             const mode = document.getElementById('q-pass-mode').value;
             const res = document.getElementById('q-pass-res');
 
-            // Разбираем слова: транслитерируем, делаем первую букву каждого слова заглавной
             let wordsList = rawWords.split(/[\s,._-]+/).filter(Boolean).map(w => {
                 const tr = transliterateText(w).replace(/[^a-zA-Z0-9]/g, '');
                 if (!tr) return '';
                 return tr.charAt(0).toUpperCase() + tr.slice(1).toLowerCase();
             }).filter(Boolean);
 
-            // Разбираем числа
             let numsList = rawNums.split(/[\s,.;-]+/).map(n => n.replace(/\D/g, '')).filter(Boolean);
 
-            // Если пользователь очистил поля — даем случайную базу
             if (wordsList.length === 0) wordsList = ['User', 'Pro'];
             if (numsList.length === 0) numsList = [String(Math.floor(10 + Math.random() * 89))];
 
-            // Перемешиваем порядок слов и чисел при повторных нажатиях для вариативности
             const shuffledWords = [...wordsList].sort(() => Math.random() - 0.5);
             const shuffledNums = [...numsList].sort(() => Math.random() - 0.5);
 
-            // Собираем разные шаблоны комбинаций (например: Khudyakov13₽Nikolay16 или 13Khudyakov₽16Nikolay)
             const templates = [
                 () => `${shuffledWords.join(sym)}${sym}${shuffledNums.join('')}`,
                 () => `${shuffledWords[0]}${shuffledNums[0]}${sym}${shuffledWords.slice(1).join('')}${shuffledNums.slice(1).join('')}`,
@@ -1246,7 +1213,6 @@
 
             let password = templates[Math.floor(Math.random() * templates.length)]();
 
-            // Если выбран усиленный режим — добавляем случайный крипто-хвост
             if (mode === 'hard') {
                 const extraChars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
                 const arr = new Uint32Array(4);
@@ -1273,7 +1239,7 @@
             const res = document.getElementById('q-loan-res');
 
             if (!(sum > 0 && rate >= 0 && months > 0)) {
-                alert('Введите корректную сумму, ставку и срок в месяцах.');
+                alert('Введите сумму, ставку и срок в месяцах.');
                 return;
             }
 
@@ -1293,7 +1259,6 @@
 
                 res.innerHTML = `Ежемесячный платеж: <b>${Math.round(payment).toLocaleString('ru-RU')} ₽</b><br>Переплата: <b>${Math.round(overpay).toLocaleString('ru-RU')} ₽</b> | Всего: <b>${Math.round(total).toLocaleString('ru-RU')} ₽</b>`;
             } else {
-                // Расчет вклада с ежемесячной капитализацией
                 const finalSum = sum * Math.pow(1 + monthlyRate, months);
                 const profit = finalSum - sum;
 
@@ -1309,7 +1274,7 @@
             const res = document.getElementById('q-date-res');
 
             if (!startVal || !endVal) {
-                alert('Выберите обе даты.');
+                alert('Выберите начальную и целевую дату.');
                 return;
             }
 
@@ -1319,7 +1284,6 @@
             const totalDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
             const absDays = Math.abs(totalDays);
 
-            // Подсчет рабочих дней (Пн-Пт)
             let workDays = 0;
             const step = totalDays >= 0 ? 1 : -1;
             const cur = new Date(d1);
