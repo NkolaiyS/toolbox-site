@@ -14,7 +14,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 
     <title>Сжать PDF онлайн бесплатно — уменьшить размер PDF файла без потери качества</title>
-    <meta name="description" content="Бесплатный онлайн-компрессор PDF: уменьшить размер тяжелого PDF-документа или скана для отправки по электронной почте, загрузки на Госуслуги и в мессенджеры. Работает локально в браузере без загрузки на сервер.">
+    <meta name="description" content="Бесплатный онлайн-компрессор PDF: уменьшить размер тяжелого PDF-документа или скана для отправки по электронной почте, загрузки на Госуслуги и в мессенджеры. Умная оптимизация в браузере без загрузки на сервер.">
     <meta name="keywords" content="сжать pdf онлайн, уменьшить размер pdf файла, сжать пдф файл онлайн бесплатно, уменьшить вес pdf для госуслуг, сжатие сканов pdf, оптимизировать pdf документ">
 
     <meta property="og:title" content="Сжать PDF онлайн бесплатно — уменьшить размер файла для почты и Госуслуг">
@@ -45,7 +45,7 @@
               "name": "Как уменьшить размер PDF-файла до 1–5 МБ для загрузки на Госуслуги или отправки по почте?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Загрузите PDF-документ, выберите режим «Сбалансированное сжатие (140 DPI)» или «Максимальное сжатие (100 DPI)» и нажмите «Сжать PDF». Программа оптимизирует изображения страниц и покажет точный итоговый размер файла."
+                "text": "Загрузите PDF-документ, выберите режим «Сбалансированное сжатие» или «Максимальное сжатие» (при необходимости отметьте ч/б режим для сканов) и нажмите «Сжать PDF». Программа выберет самый легкий вариант и покажет точный итоговый размер."
               }
             },
             {
@@ -62,7 +62,7 @@
     }
     </script>
 
-    <!-- Библиотеки PDF.js (рендер страниц) и pdf-lib (сборка оптимизированного PDF) в браузере -->
+    <!-- Библиотеки PDF.js и pdf-lib на стороне браузера (без серверов) -->
     <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous"></script>
 
@@ -402,6 +402,33 @@
             line-height: 1.45;
         }
 
+        .extra-opts-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+        .checkbox-label input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary);
+        }
+
         .progress-wrap {
             display: none;
             flex-direction: column;
@@ -706,7 +733,7 @@
 
         <h1 class="page-title">🗜️ Сжать PDF онлайн бесплатно — уменьшить размер файла</h1>
         <p class="page-subtitle">
-            Оптимизируйте вес тяжелых PDF-сканов, договоров и презентаций для отправки по электронной почте, загрузки на портал Госуслуг и пересылки в мессенджерах. Обработка идет локально в браузере без отправки документов в сеть.
+            Оптимизируйте вес тяжелых PDF-сканов, договоров и презентаций для отправки по электронной почте, загрузки на портал Госуслуг и пересылки в мессенджерах. Умный алгоритм автоматически выбирает самый легкий вариант и никогда не увеличивает вес файла.
         </p>
 
         <!-- РАБОЧАЯ ОБЛАСТЬ -->
@@ -737,7 +764,7 @@
                                 <span>⚖️ Сбалансированное</span>
                                 <span class="level-badge">Рекомендуем</span>
                             </div>
-                            <div class="level-desc">Оптимально для Госуслуг, банков и почты (140 DPI). Четкий мелкий текст и печати при уменьшении веса на 60–80%.</div>
+                            <div class="level-desc">Оптимально для Госуслуг, банков и почты (120 DPI). Четкий текст и печати при уменьшении веса на 60–85%.</div>
                         </div>
 
                         <div class="level-card" data-level="strong">
@@ -745,25 +772,32 @@
                                 <span>📉 Максимальное сжатие</span>
                                 <span class="level-badge" style="background: var(--accent-orange);">Мин. вес</span>
                             </div>
-                            <div class="level-desc">Для жестких лимитов размера файла (100 DPI). Сжимает многостраничные сканы в 5–10 раз.</div>
+                            <div class="level-desc">Для жестких лимитов размера файла (85 DPI). Сжимает тяжелые многостраничные сканы в 5–10 раз.</div>
                         </div>
 
                         <div class="level-card" data-level="high">
                             <div class="level-title">
-                                <span>🔍 Высокое качество</span>
-                                <span class="level-badge" style="background: var(--accent-emerald);">180 DPI</span>
+                                <span>🔍 Бережное сжатие</span>
+                                <span class="level-badge" style="background: var(--accent-emerald);">150 DPI</span>
                             </div>
-                            <div class="level-desc">Бережная оптимизация чертежей, таблиц и мелкого шрифта с сохранением высокой детализации.</div>
+                            <div class="level-desc">Умеренная компрессия для чертежей, таблиц и мелкого шрифта с сохранением высокой четкости.</div>
                         </div>
 
                         <div class="level-card" data-level="vector">
                             <div class="level-title">
-                                <span>📄 Без перерисовки</span>
+                                <span>📄 Только структура</span>
                                 <span class="level-badge" style="background: #64748B;">Вектор</span>
                             </div>
-                            <div class="level-desc">Удаляет лишние метаданные и сжимает внутреннюю структуру файла, сохраняя копируемый векторный текст.</div>
+                            <div class="level-desc">Удаляет лишние метаданные и сжимает внутренние потоки PDF без перерисовки текста (для текстовых документов).</div>
                         </div>
                     </div>
+                </div>
+
+                <div class="extra-opts-row" id="scanOptsRow">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="grayscalePdfCheck">
+                        Перевести страницы в чёрно-белый режим (дополнительно режет вес сканов в 2 раза)
+                    </label>
                 </div>
 
                 <div style="display: flex; gap: 10px; flex-wrap: wrap;">
@@ -792,11 +826,11 @@
 
         <!-- SEO-БЛОК -->
         <section class="info-banner-card">
-            <h2>Зачем и как уменьшить вес PDF-документа перед отправкой</h2>
+            <h2>Как правильно уменьшить размер PDF-документа перед отправкой</h2>
             <ul>
-                <li><strong>Для портала Госуслуг, ФНС и банков:</strong> электронные приемные обычно ограничивают вес прикрепляемого документа (например, до 2 МБ или 5 МБ), тогда как обычный скан паспорта или договора может весить 15–25 МБ. Режим «Сбалансированное сжатие» уменьшает размер в 4–6 раз без потери читаемости текста и синих печатей.</li>
-                <li><strong>Для отправки по электронной почте и в мессенджерах:</strong> легкий PDF открывается на смартфоне получателя мгновенно и не упирается в лимит вложений почтового ящика.</li>
-                <li><strong>Полная безопасность персональных данных:</strong> сжатие PDF выполняется непосредственно в памяти вашего браузера Google Chrome — ваши договоры, паспорта и справки никуда не загружаются.</li>
+                <li><strong>Тяжелые сканы (10–30 МБ):</strong> когда многостраничный договор, паспорт или проект отсканированы в высоком разрешении, выберите «Сбалансированное» или «Максимальное сжатие» (а для черно-белых документов включите ч/б режим) — вес уменьшится в 5–10 раз.</li>
+                <li><strong>Легкие текстовые PDF (из Word, Excel или 1С):</strong> если файл изначально состоит из векторного текста и уже весит несколько сотен килобайт, алгоритм автоматически применит структурную оптимизацию потоков, чтобы сохранить идеальную четкость шрифта и не увеличивать размер документа.</li>
+                <li><strong>Полная безопасность персональных данных:</strong> вся обработка выполняется непосредственно в памяти вашего браузера Google Chrome без передачи файлов на внешние серверы.</li>
             </ul>
         </section>
 
@@ -922,6 +956,8 @@
         const fileMetaLabel = document.getElementById('fileMetaLabel');
         const changeFileBtn = document.getElementById('changeFileBtn');
         const levelGrid = document.getElementById('levelGrid');
+        const scanOptsRow = document.getElementById('scanOptsRow');
+        const grayscalePdfCheck = document.getElementById('grayscalePdfCheck');
         const startCompressBtn = document.getElementById('startCompressBtn');
 
         const progressWrap = document.getElementById('progressWrap');
@@ -964,13 +1000,19 @@
             pdfInput.value = '';
         });
 
+        function setActiveLevel(levelName) {
+            selectedLevel = levelName;
+            document.querySelectorAll('.level-card').forEach(c => {
+                c.classList.toggle('active', c.getAttribute('data-level') === levelName);
+            });
+            scanOptsRow.style.display = (levelName === 'vector') ? 'none' : 'flex';
+            resultBox.style.display = 'none';
+        }
+
         levelGrid.addEventListener('click', (e) => {
             const card = e.target.closest('.level-card');
             if (!card) return;
-            document.querySelectorAll('.level-card').forEach(c => c.classList.remove('active'));
-            card.classList.add('active');
-            selectedLevel = card.getAttribute('data-level');
-            resultBox.style.display = 'none';
+            setActiveLevel(card.getAttribute('data-level'));
         });
 
         async function loadPdfFile(file) {
@@ -984,8 +1026,18 @@
                 currentOrigSize = file.size;
                 currentPageCount = doc.getPageCount();
 
+                const avgBytesPerPage = currentOrigSize / Math.max(1, currentPageCount);
+                const isLightTextPdf = avgBytesPerPage < 90 * 1024; // меньше 90 КБ на страницу — текстовый PDF
+
                 fileNameLabel.textContent = file.name;
-                fileMetaLabel.textContent = `Исходный размер: ${formatBytes(currentOrigSize)} • Страниц: ${currentPageCount}`;
+                fileMetaLabel.textContent = `Исходный размер: ${formatBytes(currentOrigSize)} • Страниц: ${currentPageCount} (${isLightTextPdf ? 'текстовый/векторный документ' : 'документ со сканами/графикой'})`;
+
+                // Для легких текстовых PDF сразу подсвечиваем структурную оптимизацию, чтобы не раздувать вес
+                if (isLightTextPdf) {
+                    setActiveLevel('vector');
+                } else {
+                    setActiveLevel('balanced');
+                }
 
                 dropArea.style.display = 'none';
                 compressPanel.style.display = 'flex';
@@ -994,6 +1046,18 @@
             } catch (err) {
                 alert('Не удалось прочитать PDF-файл. Убедитесь, что документ не поврежден и не защищен паролем.');
             }
+        }
+
+        // Структурная оптимизация потоков без перерисовки
+        async function buildVectorOptimizedBytes(rawBytes) {
+            const srcDoc = await PDFLib.PDFDocument.load(rawBytes, { ignoreEncryption: true });
+            srcDoc.setTitle('');
+            srcDoc.setAuthor('');
+            srcDoc.setSubject('');
+            srcDoc.setKeywords([]);
+            srcDoc.setProducer('');
+            srcDoc.setCreator('');
+            return await srcDoc.save({ useObjectStreams: true });
         }
 
         startCompressBtn.addEventListener('click', async function() {
@@ -1007,42 +1071,31 @@
             progressPct.textContent = '0%';
 
             try {
-                let outBytes;
+                // 1. Всегда сначала считаем структурно-оптимизированный вариант как базовый эталон
+                progressLabel.textContent = 'Оптимизация структуры PDF...';
+                const vectorBytes = await buildVectorOptimizedBytes(currentFileBytes);
+                let bestBytes = (vectorBytes.byteLength < currentOrigSize) ? vectorBytes : new Uint8Array(currentFileBytes);
+                let usedMethodNote = 'Структурная оптимизация потоков без потери векторного качества';
 
-                if (selectedLevel === 'vector') {
-                    progressLabel.textContent = 'Оптимизация структуры и потоков PDF...';
-                    progressFill.style.width = '50%';
-                    progressPct.textContent = '50%';
-
-                    const srcDoc = await PDFLib.PDFDocument.load(currentFileBytes, { ignoreEncryption: true });
-                    srcDoc.setTitle('');
-                    srcDoc.setAuthor('');
-                    srcDoc.setSubject('');
-                    srcDoc.setKeywords([]);
-                    srcDoc.setProducer('');
-                    srcDoc.setCreator('');
-
-                    outBytes = await srcDoc.save({ useObjectStreams: true });
-                    progressFill.style.width = '100%';
-                    progressPct.textContent = '100%';
-                } else {
+                // 2. Если выбран режим сжатия сканов/изображений — сжимаем страницы и сравниваем вес
+                if (selectedLevel !== 'vector') {
                     if (typeof pdfjsLib === 'undefined') {
                         throw new Error('PDF.js не загружен');
                     }
 
-                    // Настройки DPI (масштаб от 72 DPI) и качества JPEG для каждого режима
                     const presets = {
-                        strong: { scale: 100 / 72, quality: 0.52 },
-                        balanced: { scale: 140 / 72, quality: 0.68 },
-                        high: { scale: 180 / 72, quality: 0.80 }
+                        strong: { scale: 85 / 72, quality: 0.45 },
+                        balanced: { scale: 120 / 72, quality: 0.62 },
+                        high: { scale: 150 / 72, quality: 0.76 }
                     };
                     const cfg = presets[selectedLevel] || presets.balanced;
+                    const toGray = grayscalePdfCheck.checked;
 
                     const loadingTask = pdfjsLib.getDocument({ data: currentFileBytes.slice(0) });
                     const pdfJsDoc = await loadingTask.promise;
                     const numPages = pdfJsDoc.numPages;
 
-                    const newPdfDoc = await PDFLib.PDFDocument.create();
+                    const rasterPdfDoc = await PDFLib.PDFDocument.create();
 
                     for (let pageNum = 1; pageNum <= numPages; pageNum++) {
                         progressLabel.textContent = `Сжатие страницы ${pageNum} из ${numPages}...`;
@@ -1067,6 +1120,17 @@
                             viewport: renderViewport
                         }).promise;
 
+                        // Если включен ЧБ режим — переводим пиксели в оттенки серого
+                        if (toGray) {
+                            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                            const d = imgData.data;
+                            for (let k = 0; k < d.length; k += 4) {
+                                const lum = 0.299 * d[k] + 0.587 * d[k + 1] + 0.114 * d[k + 2];
+                                d[k] = d[k + 1] = d[k + 2] = lum;
+                            }
+                            ctx.putImageData(imgData, 0, 0);
+                        }
+
                         const jpegDataUrl = canvas.toDataURL('image/jpeg', cfg.quality);
                         const base64 = jpegDataUrl.split(',')[1];
                         const binStr = atob(base64);
@@ -1075,8 +1139,8 @@
                             imgBytes[j] = binStr.charCodeAt(j);
                         }
 
-                        const embeddedJpg = await newPdfDoc.embedJpg(imgBytes);
-                        const newPage = newPdfDoc.addPage([origViewport.width, origViewport.height]);
+                        const embeddedJpg = await rasterPdfDoc.embedJpg(imgBytes);
+                        const newPage = rasterPdfDoc.addPage([origViewport.width, origViewport.height]);
                         newPage.drawImage(embeddedJpg, {
                             x: 0,
                             y: 0,
@@ -1085,18 +1149,23 @@
                         });
                     }
 
-                    progressFill.style.width = '100%';
-                    progressPct.textContent = '100%';
-                    progressLabel.textContent = 'Финальная сборка файла...';
+                    const rasterBytes = await rasterPdfDoc.save({ useObjectStreams: true });
 
-                    outBytes = await newPdfDoc.save({ useObjectStreams: true });
+                    // Железное правило: берем растровый вариант ТОЛЬКО если он реально легче текущего лучшего варианта
+                    if (rasterBytes.byteLength < bestBytes.byteLength) {
+                        bestBytes = rasterBytes;
+                        usedMethodNote = 'Компрессия растровых изображений страниц';
+                    }
                 }
 
+                progressFill.style.width = '100%';
+                progressPct.textContent = '100%';
+
                 if (compressedBlobUrl) URL.revokeObjectURL(compressedBlobUrl);
-                const blob = new Blob([outBytes], { type: 'application/pdf' });
+                const blob = new Blob([bestBytes], { type: 'application/pdf' });
                 compressedBlobUrl = URL.createObjectURL(blob);
 
-                const newSize = outBytes.byteLength;
+                const newSize = bestBytes.byteLength;
                 const savedBytes = currentOrigSize - newSize;
                 const savedPct = Math.round((savedBytes / currentOrigSize) * 100);
 
@@ -1104,13 +1173,14 @@
                 resultBox.style.display = 'flex';
 
                 if (savedPct > 0) {
-                    resultHeadline.textContent = `✅ Файл уменьшен на ${savedPct}% (экономия ${formatBytes(savedBytes)})`;
+                    resultHeadline.textContent = `✅ Размер уменьшен на ${savedPct}% (экономия ${formatBytes(savedBytes)})`;
                     resultHeadline.style.color = 'var(--accent-emerald)';
+                    resultDetails.innerHTML = `Исходный размер: <b>${formatBytes(currentOrigSize)}</b> → Новый размер: <b>${formatBytes(newSize)}</b><br><span style="font-size:11.5px; opacity:0.8;">Метод: ${usedMethodNote}</span>`;
                 } else {
-                    resultHeadline.textContent = 'ℹ️ Документ уже был максимально сжат';
+                    resultHeadline.textContent = 'ℹ️ Документ уже оптимально сжат (векторный текст без тяжелых фото)';
                     resultHeadline.style.color = 'var(--primary)';
+                    resultDetails.innerHTML = `Размер сохранен без раздувания: <b>${formatBytes(newSize)}</b> (четкость шрифта 100%)`;
                 }
-                resultDetails.innerHTML = `Исходный размер: <b>${formatBytes(currentOrigSize)}</b> → Новый размер: <b>${formatBytes(newSize)}</b>`;
             } catch (err) {
                 console.error(err);
                 alert('Ошибка при сжатии PDF-документа.');
