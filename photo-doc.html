@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <script>
+        const savedTheme = localStorage.getItem('toolbox_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <title>Фото на документы онлайн бесплатно — 3×4, 35×45 на паспорт, визу и лист 10×15</title>
+    <meta name="description" content="Бесплатный онлайн-конструктор фото на документы: сделать фото 35×45 мм на паспорт РФ и загранпаспорт, 3×4 см на права и медсправку, Госуслуги, а также скомпоновать лист 10×15 см для печати.">
+    <meta name="keywords" content="фото на документы онлайн, сделать фото 3 на 4 онлайн, фото 35 на 45 на паспорт онлайн бесплатно, фото на загранпаспорт госуслуги, лист 10 на 15 фото на документы">
+
+    <meta property="og:title" content="Фото на документы онлайн бесплатно — 3×4, 35×45 и лист 10×15">
+    <meta property="og:description" content="Подгонка фото по сетке лица под паспорт, права, визу и Госуслуги в 300 DPI. Скачивание одного фото или листа 10×15 для печати.">
+    <meta property="og:type" content="website">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Конструктор фото на документы онлайн",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Web Browser",
+      "description": "Бесплатный браузерный инструмент для подготовки фотографий на паспорт, водительское удостоверение, визу и Госуслуги с экспортом листа 10×15 см.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "RUB"
+      }
+    }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-main: #F4F6FA;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --primary: #2563EB;
+            --primary-hover: #1D4ED8;
+            --primary-soft: rgba(37, 99, 235, 0.10);
+            --accent-emerald: #059669;
+            --accent-orange: #EA580C;
+            --border-color: #E2E8F0;
+            --card-bg: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.90);
+            --footer-bg: #0F172A;
+            --input-bg: #F8FAFC;
+            --canvas-bg: #E2E8F0;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0F172A;
+            --text-main: #F1F5F9;
+            --text-muted: #94A3B8;
+            --primary: #3B82F6;
+            --primary-hover: #60A5FA;
+            --primary-soft: rgba(59, 130, 246, 0.16);
+            --accent-emerald: #10B981;
+            --accent-orange: #F97316;
+            --border-color: #1E293B;
+            --card-bg: #1E293B;
+            --glass-bg: rgba(15, 23, 42, 0.90);
+            --footer-bg: #090D16;
+            --input-bg: #0F172A;
+            --canvas-bg: #0B1120;
+        }
+
+        *, *:before, *:after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.55;
+            transition: background-color 0.25s, color 0.25s;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .glass-header {
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            width: 100%;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-title {
+            color: var(--text-main);
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+        }
+
+        .header-seo-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: none;
+        }
+        @media (min-width: 992px) {
+            .header-seo-text { display: block; }
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            transition: border-color 0.2s;
+        }
+        .theme-toggle:hover {
+            border-color: var(--primary);
+        }
+
+        .quick-nav {
+            display: flex;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+            padding: 10px 16px;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            gap: 10px;
+            position: sticky;
+            top: 61px;
+            z-index: 1999;
+            align-items: center;
+            width: 100%;
+            -webkit-overflow-scrolling: touch;
+        }
+        .quick-nav::-webkit-scrollbar { display: none; }
+
+        .quick-nav a, .quick-nav button {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+            background: transparent;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            flex-shrink: 0;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.15s;
+        }
+        .quick-nav a:hover, .quick-nav button:hover {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .quick-nav-catalog-btn {
+            background: var(--primary-soft) !important;
+            color: var(--primary) !important;
+            border-color: rgba(37, 99, 235, 0.25) !important;
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1220px;
+            margin: 18px auto 40px;
+            padding: 0 16px;
+            width: 100%;
+        }
+
+        .breadcrumbs {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .breadcrumbs a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        .page-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            max-width: 820px;
+        }
+
+        .workspace-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            margin-bottom: 28px;
+        }
+
+        .doc-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .doc-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .controls-box {
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .control-group label {
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
+        }
+
+        .control-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .file-upload-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 14px;
+            background-color: var(--primary-soft);
+            border: 1.5px dashed var(--primary);
+            border-radius: 10px;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            text-align: center;
+            transition: background-color 0.15s;
+        }
+        .file-upload-btn:hover {
+            background-color: rgba(37, 99, 235, 0.18);
+        }
+
+        .range-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .range-value {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+        .checkbox-label input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary);
+        }
+
+        .specs-badge {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+        .specs-badge b {
+            color: var(--text-main);
+        }
+
+        /* ЗОНА ХОЛСТА */
+        .preview-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .canvas-stage {
+            background-color: var(--canvas-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            min-height: 480px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            touch-action: none;
+        }
+        .canvas-stage.drag-over {
+            border: 2px dashed var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        .empty-state {
+            text-align: center;
+            max-width: 360px;
+            color: var(--text-muted);
+        }
+        .empty-state-icon {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+        .empty-state p {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .editor-frame-wrap {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        canvas#docCanvas {
+            background: #ffffff;
+            border-radius: 6px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+            cursor: grab;
+            max-width: 100%;
+            height: auto;
+        }
+        canvas#docCanvas:active {
+            cursor: grabbing;
+        }
+
+        .drag-tip {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: var(--card-bg);
+            padding: 5px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .action-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px 16px;
+            background-color: var(--primary);
+            color: #FFFFFF;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 12.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.18s;
+            flex: 1;
+            min-width: 185px;
+        }
+        .btn:hover:not(:disabled) {
+            background-color: var(--primary-hover);
+        }
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-emerald {
+            background-color: var(--accent-emerald);
+        }
+        .btn-emerald:hover:not(:disabled) {
+            opacity: 0.92;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1.5px solid var(--border-color);
+            color: var(--text-main);
+        }
+        .btn-outline:hover:not(:disabled) {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        .info-banner-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 28px;
+        }
+        .info-banner-card h2 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+        .info-banner-card h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin: 14px 0 6px;
+            color: var(--text-main);
+        }
+        .info-banner-card p, .info-banner-card li {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .info-banner-card ul, .info-banner-card ol {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            color: #CBD5E1;
+            padding: 32px 16px 22px;
+            margin-top: auto;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto 24px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+        @media (min-width: 768px) {
+            .footer-content { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .footer-column h4 {
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 6px;
+        }
+
+        .footer-column a {
+            color: #93C5FD;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        .footer-column a:hover {
+            color: #FFFFFF;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 12px;
+            color: #64748B;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 680px;
+            padding: 22px 18px;
+            position: relative;
+            border-radius: 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            max-height: 88vh;
+            color: var(--text-main);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+            line-height: 1;
+        }
+
+        .pages-scroll-body {
+            overflow-y: auto;
+            flex-grow: 1;
+            padding-right: 4px;
+        }
+
+        .pages-cat-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--primary);
+            font-weight: 800;
+            margin: 16px 0 8px;
+            border-left: 3px solid var(--primary);
+            padding-left: 8px;
+        }
+        .pages-cat-title:first-child { margin-top: 0; }
+
+        .pages-link-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+        @media (min-width: 520px) {
+            .pages-link-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .pages-link-item {
+            padding: 10px 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+        .pages-link-item:hover {
+            border-color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        @media (max-width: 600px) {
+            .glass-header { padding: 10px 14px; }
+            .logo-title { font-size: 17px; }
+            .page-title { font-size: 21px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header class="glass-header">
+        <a href="index.html" class="logo-container">
+            <span class="logo-badge">PRO</span>
+            <span class="logo-title">Онлайн-Инструменты</span>
+        </a>
+
+        <div class="header-seo-text">Фото • PDF • Генераторы • Калькуляторы • Текст</div>
+
+        <div class="header-right">
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌓 Тема</button>
+        </div>
+    </header>
+
+    <!-- БЫСТРАЯ НАВИГАЦИЯ -->
+    <nav class="quick-nav">
+        <a href="index.html">🏠 На главную</a>
+        <a href="watermark.html">💧 Водяной знак</a>
+        <a href="photo-doc.html" style="background: var(--primary-soft); color: var(--primary);">🪪 Фото на документы</a>
+        <a href="image-convert.html">🔄 Конвертер фото</a>
+        <a href="img-to-pdf.html">📸 Фото в PDF</a>
+        <a href="pdf-merge.html">📑 Объединить PDF</a>
+        <a href="qr-gen.html">📱 Генератор QR</a>
+        <a href="wheel.html">🎡 Колесо фортуны</a>
+        <a href="kubatura.html">🪵 Кубатура</a>
+        <a href="speller.html">✍️ Орфография</a>
+        <button onclick="openPagesModal()" class="quick-nav-catalog-btn">
+            🗂 Все инструменты ▾
+        </button>
+    </nav>
+
+    <main class="container">
+
+        <div class="breadcrumbs">
+            <a href="index.html">Главная</a>
+            <span>→</span>
+            <a href="index.html#sec-image">Фото и изображения</a>
+            <span>→</span>
+            <span>Фото на документы онлайн</span>
+        </div>
+
+        <h1 class="page-title">🪪 Фото на документы онлайн (3×4, 35×45 мм и лист 10×15)</h1>
+        <p class="page-subtitle">
+            Подготовьте фотографию на паспорт РФ, загранпаспорт, Госуслуги, водительское удостоверение или медсправку в точном размере 300 DPI. Можно скачать один кадр или готовый лист 10×15 см (4 или 6 фото) для печати.
+        </p>
+
+        <!-- РАБОЧАЯ ОБЛАСТЬ -->
+        <div class="workspace-card">
+            <div class="doc-grid">
+
+                <!-- ПАНЕЛЬ НАСТРОЕК -->
+                <div class="controls-box">
+                    <div class="control-group">
+                        <label>1. Выберите портрет или селфи</label>
+                        <label class="file-upload-btn" for="photoInput">
+                            📁 Загрузить фото (JPG, PNG, WEBP)
+                        </label>
+                        <input type="file" id="photoInput" accept="image/*" style="display: none;">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="docFormat">2. Стандарт документа</label>
+                        <select id="docFormat">
+                            <option value="35x45" selected>35 × 45 мм — Паспорт РФ / Загранпаспорт / Виза</option>
+                            <option value="30x40">30 × 40 мм (3×4) — Права / Медсправка / Пропуск</option>
+                            <option value="40x60">40 × 60 мм (4×6) — Личное дело / Анкета</option>
+                            <option value="35x35">35 × 35 мм — Госуслуги / Удостоверение</option>
+                        </select>
+                    </div>
+
+                    <div class="specs-badge" id="formatSpecs">
+                        <b>Размер:</b> 35 × 45 мм (413 × 531 px при 300 DPI)<br>
+                        <b>Требования:</b> голова занимает 70–80% высоты кадра, взгляд строго в камеру, нейтральный светлый фон.
+                    </div>
+
+                    <div class="control-group">
+                        <div class="range-header">
+                            <label>Масштаб (приближение)</label>
+                            <span class="range-value" id="zoomVal">100%</span>
+                        </div>
+                        <input type="range" id="zoomRange" min="20" max="300" value="100">
+                    </div>
+
+                    <div class="control-group">
+                        <div class="range-header">
+                            <label>Выравнивание наклона головы</label>
+                            <span class="range-value" id="rotateVal">0°</span>
+                        </div>
+                        <input type="range" id="rotateRange" min="-25" max="25" step="0.5" value="0">
+                    </div>
+
+                    <div class="control-group">
+                        <div class="range-header">
+                            <label>Яркость снимка</label>
+                            <span class="range-value" id="brightVal">100%</span>
+                        </div>
+                        <input type="range" id="brightRange" min="60" max="150" value="100">
+                    </div>
+
+                    <div class="control-group">
+                        <div class="range-header">
+                            <label>Контрастность</label>
+                            <span class="range-value" id="contrastVal">100%</span>
+                        </div>
+                        <input type="range" id="contrastRange" min="60" max="150" value="100">
+                    </div>
+
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="showGuideCheck" checked>
+                        Показывать разметку овала лица и глаз
+                    </label>
+
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="grayscaleCheck">
+                        Черно-белое фото (ч/б вариант)
+                    </label>
+
+                    <button class="btn btn-outline" id="centerBtn" disabled style="width: 100%; font-size: 11.5px;">
+                        🎯 Выровнять по центру
+                    </button>
+                </div>
+
+                <!-- ОБЛАСТЬ ПРЕДПРОСМОТРА И СКАЧИВАНИЯ -->
+                <div class="preview-wrapper">
+                    <div class="canvas-stage" id="dropZone">
+                        <div class="empty-state" id="placeholderBox">
+                            <div class="empty-state-icon">🪪</div>
+                            <p>Выберите портретное фото на светлом однотонном фоне слева или перетащите снимок сюда</p>
+                        </div>
+
+                        <div class="editor-frame-wrap" id="editorWrap">
+                            <canvas id="docCanvas"></canvas>
+                            <div class="drag-tip">✋ Перетаскивайте фото мышкой или пальцем, чтобы совместить лицо с контуром</div>
+                        </div>
+                    </div>
+
+                    <div class="action-bar">
+                        <button class="btn btn-emerald" id="downloadSingleBtn" disabled>⬇️ Скачать 1 фото (300 DPI)</button>
+                        <button class="btn" id="downloadSheetBtn" disabled>🖨️ Лист 10×15 см (для печати)</button>
+                        <button class="btn btn-outline" id="resetBtn" disabled style="flex: 0 0 auto; min-width: 120px;">Сбросить</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SEO-БЛОК -->
+        <section class="info-banner-card">
+            <h2>Как сделать фото на паспорт, права или Госуслуги своими руками</h2>
+            <ol>
+                <li><strong>Сделайте снимок при хорошем освещении:</strong> встаньте напротив окна у светлой стены, чтобы на лице не было резких теней, смотрите прямо в объектив камеры.</li>
+                <li><strong>Совместите лицо с разметкой:</strong> выберите нужный формат (35×45 мм для паспорта и визы или 30×40 мм для водительского удостоверения), перетащите снимок мышкой или пальцем так, чтобы подбородок и макушка попали в контрольные линии, а глаза находились на уровне зеленой оси.</li>
+                <li><strong>Выберите формат сохранения:</strong> скачайте одиночный файл в высоком разрешении (300 DPI) для отправки через портал Госуслуг или готовый макет 10×15 см с несколькими фотографиями и линиями реза для недорогой печати в любом фотоцентре.</li>
+            </ol>
+            <h3>Безопасность личных фотографий</h3>
+            <p style="margin-bottom: 0;">
+                Обработка и кадрирование снимков выполняются исключительно в памяти вашего браузера Google Chrome. Ваши фотографии не загружаются на внешние серверы и нигде не сохраняются.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>О портале</h4>
+                <div style="font-size: 13px; line-height: 1.55; opacity: 0.85;">
+                    Бесплатный набор веб-утилит для повседневной работы: наложение водяных знаков, фото на документы, конвертеры форматов, работа с PDF-документами, генераторы запоминающихся паролей, QR-кодов и случайных чисел, финансовые и бытовые калькуляторы.
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>Навигация и документы</h4>
+                <button class="btn btn-outline" onclick="openPagesModal()" style="margin-bottom: 12px; color: #FFFFFF; border-color: rgba(255,255,255,0.25); width: 100%;">
+                    🗂 Открыть полный каталог ▾
+                </button>
+                <a href="index.html">Главная страница портала</a>
+                <a href="policy.html">Политика конфиденциальности</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Разделы инструментов</h4>
+                <a href="watermark.html">Водяной знак на фото онлайн</a>
+                <a href="photo-doc.html">Фото на документы 3×4 / 35×45</a>
+                <a href="image-convert.html">Конвертер PNG ↔ JPG ↔ WEBP</a>
+                <a href="img-to-pdf.html">Перевести фото в PDF</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; <script>document.write(new Date().getFullYear())</script> Онлайн-Инструменты PRO. Все вычисления выполняются локально в браузере.
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО КАТАЛОГА -->
+    <div class="modal" id="pagesModal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closePagesModal()">&times;</div>
+            <h3 style="font-size: 17px; font-weight: 800; margin-bottom: 12px;">Каталог онлайн-инструментов</h3>
+
+            <div class="pages-scroll-body">
+
+                <div class="pages-cat-title">Фото и изображения</div>
+                <div class="pages-link-grid">
+                    <a href="watermark.html" class="pages-link-item"><span>💧 Водяной знак на фото</span> ➔</a>
+                    <a href="photo-doc.html" class="pages-link-item"><span>🪪 Фото на документы (3×4, 35×45)</span> ➔</a>
+                    <a href="image-convert.html" class="pages-link-item"><span>🔄 Конвертер PNG ↔ JPG ↔ WEBP</span> ➔</a>
+                    <a href="image-resize.html" class="pages-link-item"><span>✂️ Сжатие и обрезка фото</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Работа с PDF</div>
+                <div class="pages-link-grid">
+                    <a href="img-to-pdf.html" class="pages-link-item"><span>📸 Фото в PDF</span> ➔</a>
+                    <a href="pdf-merge.html" class="pages-link-item"><span>📑 Объединить и разделить PDF</span> ➔</a>
+                    <a href="pdf-compress.html" class="pages-link-item"><span>🗜️ Сжать PDF онлайн</span> ➔</a>
+                    <a href="pdf-watermark.html" class="pages-link-item"><span>🛡️ Водяной знак на PDF</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Генераторы и розыгрыши</div>
+                <div class="pages-link-grid">
+                    <a href="password.html" class="pages-link-item"><span>🔐 Генератор паролей по словам</span> ➔</a>
+                    <a href="qr-gen.html" class="pages-link-item"><span>📱 Генератор QR-кодов</span> ➔</a>
+                    <a href="wheel.html" class="pages-link-item"><span>🎡 Колесо фортуны</span> ➔</a>
+                    <a href="random.html" class="pages-link-item"><span>🔢 Генератор случайных чисел</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Калькуляторы и текст</div>
+                <div class="pages-link-grid">
+                    <a href="percent.html" class="pages-link-item"><span>💰 Кредитный и денежный расчет</span> ➔</a>
+                    <a href="kubatura.html" class="pages-link-item"><span>🪵 Кубатура пиломатериалов</span> ➔</a>
+                    <a href="imt.html" class="pages-link-item"><span>⚖️ Калькулятор ИМТ</span> ➔</a>
+                    <a href="alco.html" class="pages-link-item"><span>⏱️ Алкогольный калькулятор</span> ➔</a>
+                    <a href="speller.html" class="pages-link-item"><span>✍️ Проверка орфографии</span> ➔</a>
+                    <a href="text-count.html" class="pages-link-item"><span>📊 Подсчет символов и SEO</span> ➔</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const root = document.documentElement;
+            if (root.getAttribute('data-theme') === 'dark') {
+                root.setAttribute('data-theme', 'light');
+                localStorage.setItem('toolbox_theme', 'light');
+            } else {
+                root.setAttribute('data-theme', 'dark');
+                localStorage.setItem('toolbox_theme', 'dark');
+            }
+        }
+
+        function openPagesModal() {
+            document.getElementById('pagesModal').style.display = 'flex';
+        }
+        function closePagesModal() {
+            document.getElementById('pagesModal').style.display = 'none';
+        }
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('pagesModal')) {
+                closePagesModal();
+            }
+        });
+
+        const FORMATS = {
+            '35x45': {
+                wMm: 35, hMm: 45, wPx: 413, hPx: 531,
+                desc: '<b>Размер:</b> 35 × 45 мм (413 × 531 px при 300 DPI)<br><b>Требования:</b> голова занимает 70–80% высоты кадра, взгляд строго в камеру, нейтральный светлый фон.'
+            },
+            '30x40': {
+                wMm: 30, hMm: 40, wPx: 354, hPx: 472,
+                desc: '<b>Размер:</b> 30 × 40 мм (354 × 472 px при 300 DPI)<br><b>Применение:</b> водительское удостоверение, медицинская справка, студенческий билет, пропуск.'
+            },
+            '40x60': {
+                wMm: 40, hMm: 60, wPx: 472, hPx: 709,
+                desc: '<b>Размер:</b> 40 × 60 мм (472 × 709 px при 300 DPI)<br><b>Применение:</b> личные дела, кадровые анкеты и ведомственные удостоверения.'
+            },
+            '35x35': {
+                wMm: 35, hMm: 35, wPx: 413, hPx: 413,
+                desc: '<b>Размер:</b> 35 × 35 мм (413 × 413 px при 300 DPI)<br><b>Применение:</b> электронная подача заявлений через портал Госуслуг и профили.'
+            }
+        };
+
+        const photoInput = document.getElementById('photoInput');
+        const dropZone = document.getElementById('dropZone');
+        const placeholderBox = document.getElementById('placeholderBox');
+        const editorWrap = document.getElementById('editorWrap');
+        const docCanvas = document.getElementById('docCanvas');
+        const ctx = docCanvas.getContext('2d');
+
+        const docFormat = document.getElementById('docFormat');
+        const formatSpecs = document.getElementById('formatSpecs');
+        const zoomRange = document.getElementById('zoomRange');
+        const zoomVal = document.getElementById('zoomVal');
+        const rotateRange = document.getElementById('rotateRange');
+        const rotateVal = document.getElementById('rotateVal');
+        const brightRange = document.getElementById('brightRange');
+        const brightVal = document.getElementById('brightVal');
+        const contrastRange = document.getElementById('contrastRange');
+        const contrastVal = document.getElementById('contrastVal');
+        const showGuideCheck = document.getElementById('showGuideCheck');
+        const grayscaleCheck = document.getElementById('grayscaleCheck');
+
+        const centerBtn = document.getElementById('centerBtn');
+        const downloadSingleBtn = document.getElementById('downloadSingleBtn');
+        const downloadSheetBtn = document.getElementById('downloadSheetBtn');
+        const resetBtn = document.getElementById('resetBtn');
+
+        let userImg = null;
+        let offsetX = 0;
+        let offsetY = 0;
+        let baseScale = 1;
+        let isDragging = false;
+        let dragStartX = 0;
+        let dragStartY = 0;
+
+        function updateFormatSpec() {
+            const fmt = FORMATS[docFormat.value];
+            formatSpecs.innerHTML = fmt.desc;
+            docCanvas.width = fmt.wPx;
+            docCanvas.height = fmt.hPx;
+            if (userImg) {
+                fitImageToCanvas();
+                renderDocCanvas(true);
+            }
+        }
+
+        docFormat.addEventListener('change', updateFormatSpec);
+
+        function fitImageToCanvas() {
+            if (!userImg) return;
+            const scaleW = docCanvas.width / userImg.width;
+            const scaleH = docCanvas.height / userImg.height;
+            baseScale = Math.max(scaleW, scaleH);
+            zoomRange.value = 100;
+            zoomVal.textContent = '100%';
+            rotateRange.value = 0;
+            rotateVal.textContent = '0°';
+            offsetX = 0;
+            offsetY = 0;
+        }
+
+        function loadPhotoFile(file) {
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    userImg = img;
+                    const fmt = FORMATS[docFormat.value];
+                    docCanvas.width = fmt.wPx;
+                    docCanvas.height = fmt.hPx;
+
+                    brightRange.value = 100;
+                    brightVal.textContent = '100%';
+                    contrastRange.value = 100;
+                    contrastVal.textContent = '100%';
+                    grayscaleCheck.checked = false;
+
+                    fitImageToCanvas();
+                    placeholderBox.style.display = 'none';
+                    editorWrap.style.display = 'flex';
+
+                    centerBtn.disabled = false;
+                    downloadSingleBtn.disabled = false;
+                    downloadSheetBtn.disabled = false;
+                    resetBtn.disabled = false;
+
+                    renderDocCanvas(true);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        photoInput.addEventListener('change', (e) => loadPhotoFile(e.target.files[0]));
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('drag-over');
+        });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                loadPhotoFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        // Перетаскивание фото внутри рамки документа
+        function getPointerPos(e) {
+            const rect = docCanvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            const scaleFactor = docCanvas.width / rect.width;
+            return {
+                x: (clientX - rect.left) * scaleFactor,
+                y: (clientY - rect.top) * scaleFactor
+            };
+        }
+
+        docCanvas.addEventListener('mousedown', (e) => {
+            if (!userImg) return;
+            isDragging = true;
+            const pos = getPointerPos(e);
+            dragStartX = pos.x - offsetX;
+            dragStartY = pos.y - offsetY;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            const pos = getPointerPos(e);
+            offsetX = pos.x - dragStartX;
+            offsetY = pos.y - dragStartY;
+            renderDocCanvas(true);
+        });
+
+        window.addEventListener('mouseup', () => {
+            isDragging = false;
+        });
+
+        docCanvas.addEventListener('touchstart', (e) => {
+            if (!userImg) return;
+            isDragging = true;
+            const pos = getPointerPos(e);
+            dragStartX = pos.x - offsetX;
+            dragStartY = pos.y - dragStartY;
+        }, { passive: false });
+
+        docCanvas.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            e.preventDefault();
+            const pos = getPointerPos(e);
+            offsetX = pos.x - dragStartX;
+            offsetY = pos.y - dragStartY;
+            renderDocCanvas(true);
+        }, { passive: false });
+
+        window.addEventListener('touchend', () => {
+            isDragging = false;
+        });
+
+        // Регулировки ползунков
+        zoomRange.addEventListener('input', () => {
+            zoomVal.textContent = zoomRange.value + '%';
+            renderDocCanvas(true);
+        });
+
+        rotateRange.addEventListener('input', () => {
+            rotateVal.textContent = rotateRange.value + '°';
+            renderDocCanvas(true);
+        });
+
+        brightRange.addEventListener('input', () => {
+            brightVal.textContent = brightRange.value + '%';
+            renderDocCanvas(true);
+        });
+
+        contrastRange.addEventListener('input', () => {
+            contrastVal.textContent = contrastRange.value + '%';
+            renderDocCanvas(true);
+        });
+
+        showGuideCheck.addEventListener('change', () => renderDocCanvas(true));
+        grayscaleCheck.addEventListener('change', () => renderDocCanvas(true));
+
+        centerBtn.addEventListener('click', () => {
+            if (!userImg) return;
+            fitImageToCanvas();
+            renderDocCanvas(true);
+        });
+
+        // Отрисовка кадра с опциональной направляющей сеткой
+        function renderDocCanvas(withGuides) {
+            if (!userImg) return;
+            const w = docCanvas.width;
+            const h = docCanvas.height;
+
+            ctx.save();
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+
+            const zoomFactor = parseInt(zoomRange.value, 10) / 100;
+            const totalScale = baseScale * zoomFactor;
+            const angleRad = (parseFloat(rotateRange.value) * Math.PI) / 180;
+
+            const brightness = brightRange.value;
+            const contrast = contrastRange.value;
+            const gray = grayscaleCheck.checked ? 100 : 0;
+            ctx.filter = `brightness(${brightness}%) contrast(${contrast}%) grayscale(${gray}%)`;
+
+            ctx.translate(w / 2 + offsetX, h / 2 + offsetY);
+            ctx.rotate(angleRad);
+            ctx.scale(totalScale, totalScale);
+            ctx.drawImage(userImg, -userImg.width / 2, -userImg.height / 2);
+            ctx.restore();
+
+            if (withGuides && showGuideCheck.checked) {
+                drawBiometricGuides(w, h);
+            }
+        }
+
+        // Разметка овала лица, линии глаз и макушки по стандарту документов
+        function drawBiometricGuides(w, h) {
+            ctx.save();
+            // Ось симметрии по центру
+            ctx.strokeStyle = 'rgba(37, 99, 235, 0.55)';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([6, 4]);
+            ctx.beginPath();
+            ctx.moveTo(w / 2, 0);
+            ctx.lineTo(w / 2, h);
+            ctx.stroke();
+
+            // Линия уровня глаз (~45% сверху)
+            const eyeY = h * 0.44;
+            ctx.strokeStyle = 'rgba(16, 185, 129, 0.75)';
+            ctx.beginPath();
+            ctx.moveTo(w * 0.12, eyeY);
+            ctx.lineTo(w * 0.88, eyeY);
+            ctx.stroke();
+
+            // Овал головы
+            ctx.strokeStyle = 'rgba(234, 88, 12, 0.80)';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([8, 5]);
+            ctx.beginPath();
+            ctx.ellipse(w / 2, h * 0.45, w * 0.27, h * 0.34, 0, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Подписи подсказок
+            ctx.setLineDash([]);
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+            ctx.fillRect(8, 8, 115, 20);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 11px Inter, sans-serif';
+            ctx.fillText('Линия глаз: зеленая', 14, 22);
+
+            ctx.restore();
+        }
+
+        // Скачивание 1 чистого фото (без направляющих линий)
+        downloadSingleBtn.addEventListener('click', function() {
+            if (!userImg) return;
+            renderDocCanvas(false);
+            const link = document.createElement('a');
+            link.download = `photo_doc_${docFormat.value}_${Date.now()}.jpg`;
+            link.href = docCanvas.toDataURL('image/jpeg', 0.96);
+            link.click();
+            renderDocCanvas(true);
+        });
+
+        // Генерация листа 10 × 15 см (1772 × 1181 px при 300 DPI) с 4 или 6 фото и метками реза
+        downloadSheetBtn.addEventListener('click', function() {
+            if (!userImg) return;
+            renderDocCanvas(false);
+
+            const sheetW = 1772; // 15 см при 300 DPI
+            const sheetH = 1181; // 10 см при 300 DPI
+            const sheetCanvas = document.createElement('canvas');
+            sheetCanvas.width = sheetW;
+            sheetCanvas.height = sheetH;
+            const sCtx = sheetCanvas.getContext('2d');
+
+            sCtx.fillStyle = '#ffffff';
+            sCtx.fillRect(0, 0, sheetW, sheetH);
+
+            const photoW = docCanvas.width;
+            const photoH = docCanvas.height;
+            const gap = 28; // отступ между фото для удобной резки
+
+            // Вычисляем сколько фото поместится сеткой на лист 10x15 см
+            const cols = Math.floor((sheetW - gap) / (photoW + gap));
+            const rows = Math.floor((sheetH - gap) / (photoH + gap));
+
+            const totalGridW = cols * photoW + (cols - 1) * gap;
+            const totalGridH = rows * photoH + (rows - 1) * gap;
+            const startX = Math.floor((sheetW - totalGridW) / 2);
+            const startY = Math.floor((sheetH - totalGridH) / 2);
+
+            sCtx.strokeStyle = '#cbd5e1';
+            sCtx.lineWidth = 1;
+
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    const px = startX + c * (photoW + gap);
+                    const py = startY + r * (photoH + gap);
+                    sCtx.drawImage(docCanvas, px, py);
+                    // Тонкая рамка-линия реза вокруг каждого фото
+                    sCtx.strokeRect(px - 0.5, py - 0.5, photoW + 1, photoH + 1);
+                }
+            }
+
+            const link = document.createElement('a');
+            link.download = `sheet_10x15_${docFormat.value}_${cols * rows}pcs.jpg`;
+            link.href = sheetCanvas.toDataURL('image/jpeg', 0.96);
+            link.click();
+
+            renderDocCanvas(true);
+        });
+
+        resetBtn.addEventListener('click', function() {
+            userImg = null;
+            photoInput.value = '';
+            editorWrap.style.display = 'none';
+            placeholderBox.style.display = 'block';
+            centerBtn.disabled = true;
+            downloadSingleBtn.disabled = true;
+            downloadSheetBtn.disabled = true;
+            resetBtn.disabled = true;
+        });
+    </script>
+</body>
+</html>
