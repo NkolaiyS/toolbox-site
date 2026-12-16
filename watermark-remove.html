@@ -13,12 +13,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 
-    <title>Убрать водяной знак с фото онлайн бесплатно — очистить изображение</title>
-    <meta name="description" content="Бесплатный онлайн-инструмент для удаления водяного знака, надписи, даты или лишнего объекта с фотографии. Работает прямо в браузере без загрузки снимков на сервер.">
-    <meta name="keywords" content="убрать водяной знак с фото, удалить водяной знак онлайн, очистить фото от надписи, убрать текст с картинки бесплатно">
+    <title>Убрать водяной знак с фото онлайн бесплатно — AI и текстурная ретушь</title>
+    <meta name="description" content="Бесплатный профессиональный инструмент для удаления водяного знака, полупрозрачной надписи, даты или лишнего объекта с фотографии. Текстурный синтез, снятие прозрачности, штамп и нейросеть AI прямо в браузере.">
+    <meta name="keywords" content="убрать водяной знак с фото, удалить водяной знак онлайн, убрать полупрозрачный текст с фото, ретушь фото онлайн бесплатно, нейросеть убрать объект с фото">
 
-    <meta property="og:title" content="Убрать водяной знак с фото онлайн бесплатно">
-    <meta property="og:description" content="Удаление надписей, логотипов и лишних деталей с фотографий прямо в браузере без регистрации.">
+    <meta property="og:title" content="Убрать водяной знак с фото онлайн бесплатно — AI и ретушь">
+    <meta property="og:description" content="Удаление надписей, полупрозрачных логотипов и лишних деталей с фотографий прямо в браузере без отправки на сервер.">
     <meta property="og:type" content="website">
 
     <script type="application/ld+json">
@@ -28,7 +28,7 @@
       "name": "Удаление водяного знака с фото онлайн",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Web Browser",
-      "description": "Бесплатный браузерный инструмент для удаления надписей, логотипов и мелких дефектов с изображений.",
+      "description": "Бесплатный браузерный инструмент для удаления водяных знаков, полупрозрачных надписей и объектов с фотографий.",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -49,6 +49,7 @@
             --primary-soft: rgba(37, 99, 235, 0.10);
             --accent-emerald: #059669;
             --accent-orange: #EA580C;
+            --accent-purple: #7C3AED;
             --border-color: #E2E8F0;
             --card-bg: #FFFFFF;
             --glass-bg: rgba(255, 255, 255, 0.90);
@@ -66,6 +67,7 @@
             --primary-soft: rgba(59, 130, 246, 0.16);
             --accent-emerald: #10B981;
             --accent-orange: #F97316;
+            --accent-purple: #A78BFA;
             --border-color: #1E293B;
             --card-bg: #1E293B;
             --glass-bg: rgba(15, 23, 42, 0.90);
@@ -103,7 +105,6 @@
             overflow-x: hidden;
         }
 
-        /* ШАПКА */
         .glass-header {
             position: sticky;
             top: 0;
@@ -181,7 +182,6 @@
             border-color: var(--primary);
         }
 
-        /* БЫСТРАЯ НАВИГАЦИЯ */
         .quick-nav {
             display: flex;
             overflow-x: auto;
@@ -227,14 +227,13 @@
             border-color: rgba(37, 99, 235, 0.25) !important;
         }
 
-        /* ОСНОВНОЙ КОНТЕЙНЕР */
         main {
             flex: 1;
             width: 100%;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1220px;
             margin: 18px auto 40px;
             padding: 0 16px;
             width: 100%;
@@ -270,10 +269,9 @@
             font-size: 14px;
             color: var(--text-muted);
             margin-bottom: 20px;
-            max-width: 780px;
+            max-width: 820px;
         }
 
-        /* РАБОЧАЯ ОБЛАСТЬ */
         .workspace-card {
             background-color: var(--card-bg);
             border: 1px solid var(--border-color);
@@ -285,12 +283,12 @@
 
         .editor-grid {
             display: grid;
-            grid-template-columns: 330px 1fr;
+            grid-template-columns: 350px 1fr;
             gap: 24px;
             align-items: start;
         }
 
-        @media (max-width: 880px) {
+        @media (max-width: 900px) {
             .editor-grid {
                 grid-template-columns: 1fr;
             }
@@ -303,7 +301,7 @@
             padding: 18px;
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 14px;
         }
 
         .control-group {
@@ -328,8 +326,8 @@
             background-color: var(--card-bg);
             color: var(--text-main);
             font-family: 'Inter', sans-serif;
-            font-size: 13.5px;
-            font-weight: 500;
+            font-size: 13px;
+            font-weight: 600;
         }
 
         .file-upload-btn {
@@ -370,6 +368,16 @@
             cursor: pointer;
         }
 
+        .mode-panel {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
         .hint-box {
             background: var(--primary-soft);
             border: 1px solid rgba(37, 99, 235, 0.25);
@@ -380,7 +388,18 @@
             line-height: 1.45;
         }
 
-        /* ЗОНА ХОЛСТА */
+        .status-bar {
+            display: none;
+            background: rgba(124, 58, 237, 0.12);
+            border: 1px solid var(--accent-purple);
+            color: var(--text-main);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 12.5px;
+            font-weight: 600;
+            text-align: center;
+        }
+
         .preview-wrapper {
             display: flex;
             flex-direction: column;
@@ -391,7 +410,7 @@
             background-color: var(--canvas-bg);
             border: 1px solid var(--border-color);
             border-radius: 12px;
-            min-height: 460px;
+            min-height: 480px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -408,7 +427,7 @@
 
         .empty-state {
             text-align: center;
-            max-width: 340px;
+            max-width: 360px;
             color: var(--text-muted);
         }
         .empty-state-icon {
@@ -431,19 +450,18 @@
 
         canvas#mainCanvas {
             max-width: 100%;
-            max-height: 600px;
+            max-height: 620px;
             display: block;
             cursor: crosshair;
         }
 
-        canvas#maskCanvas {
+        canvas#overlayCanvas {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             pointer-events: none;
-            opacity: 0.55;
         }
 
         .action-bar {
@@ -457,7 +475,7 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
-            padding: 12px 18px;
+            padding: 12px 16px;
             background-color: var(--primary);
             color: #FFFFFF;
             border-radius: 10px;
@@ -469,7 +487,7 @@
             cursor: pointer;
             transition: background-color 0.18s;
             flex: 1;
-            min-width: 165px;
+            min-width: 155px;
         }
         .btn:hover:not(:disabled) {
             background-color: var(--primary-hover);
@@ -493,6 +511,13 @@
             opacity: 0.92;
         }
 
+        .btn-purple {
+            background-color: var(--accent-purple);
+        }
+        .btn-purple:hover:not(:disabled) {
+            opacity: 0.92;
+        }
+
         .btn-outline {
             background-color: transparent;
             border: 1.5px solid var(--border-color);
@@ -504,7 +529,6 @@
             background-color: var(--primary-soft);
         }
 
-        /* SEO-БЛОК */
         .info-banner-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
@@ -529,12 +553,11 @@
             color: var(--text-muted);
             margin-bottom: 8px;
         }
-        .info-banner-card ol {
+        .info-banner-card ul {
             padding-left: 20px;
             margin-bottom: 10px;
         }
 
-        /* ПОДВАЛ */
         footer {
             background-color: var(--footer-bg);
             color: #CBD5E1;
@@ -586,7 +609,6 @@
             color: #64748B;
         }
 
-        /* МОДАЛЬНОЕ ОКНО КАТАЛОГА */
         .modal {
             display: none;
             position: fixed;
@@ -696,10 +718,15 @@
     <!-- БЫСТРАЯ НАВИГАЦИЯ -->
     <nav class="quick-nav">
         <a href="index.html">🏠 На главную</a>
-        <a href="watermark.html">💧 Поставить водяной знак</a>
-        <a href="watermark-remove.html" style="background: var(--primary-soft); color: var(--primary);">🧹 Убрать водяной знак</a>
-        <a href="index.html#sec-pdf">📄 Работа с PDF</a>
-        <a href="index.html#sec-fast">⚡ Быстрые расчеты</a>
+        <a href="watermark.html">💧 Водяной знак</a>
+        <a href="watermark-remove.html" style="background: var(--primary-soft); color: var(--primary);">🧹 Убрать знак</a>
+        <a href="image-convert.html">🔄 Конвертер фото</a>
+        <a href="img-to-pdf.html">📸 Фото в PDF</a>
+        <a href="pdf-merge.html">📑 Объединить PDF</a>
+        <a href="qr-gen.html">📱 Генератор QR</a>
+        <a href="wheel.html">🎡 Колесо фортуны</a>
+        <a href="kubatura.html">🪵 Кубатура</a>
+        <a href="speller.html">✍️ Орфография</a>
         <button onclick="openPagesModal()" class="quick-nav-catalog-btn">
             🗂 Все инструменты ▾
         </button>
@@ -717,7 +744,7 @@
 
         <h1 class="page-title">🧹 Убрать водяной знак с фото онлайн</h1>
         <p class="page-subtitle">
-            Закрасьте кистью ненужную надпись, дату, логотип или мелкий дефект — алгоритм заполнит выделенную область окружающей текстурой фона прямо в браузере.
+            Профессиональная очистка фотографий без отправки на сервер: текстурный синтез по образцам, восстановление фона под полупрозрачными буквами, ручной штамп и браузерная нейросеть AI.
         </p>
 
         <!-- РАБОЧАЯ ОБЛАСТЬ -->
@@ -735,38 +762,65 @@
                     </div>
 
                     <div class="control-group">
-                        <label for="toolMode">2. Режим очистки</label>
+                        <label for="toolMode">2. Выберите метод удаления</label>
                         <select id="toolMode">
-                            <option value="inpaint" selected>Умная кисть (заполнение фоном)</option>
-                            <option value="blur">Мягкое размытие области</option>
+                            <option value="patch" selected>🧩 Текстурный синтез (подбор образцов фона)</option>
+                            <option value="deblend">🔍 Снять полупрозрачный знак (восстановление)</option>
+                            <option value="clone">🖌️ Штамп / Заплатка (перенос текстуры вручную)</option>
+                            <option value="ai">🤖 Нейросеть AI LaMa (дорисовка в браузере)</option>
                         </select>
+                    </div>
+
+                    <!-- НАСТРОЙКИ ДЛЯ ДЕ-БЛЕНДИНГА (ПОЛУПРОЗРАЧНЫХ ЗНАКОВ) -->
+                    <div class="mode-panel" id="deblendPanel" style="display: none;">
+                        <div class="control-group">
+                            <label for="wmTone">Цвет полупрозрачной надписи</label>
+                            <select id="wmTone">
+                                <option value="light" selected>Светлая / белая надпись поверх фото</option>
+                                <option value="dark">Темная / черная надпись поверх фото</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <div class="range-header">
+                                <label>Плотность водяного знака</label>
+                                <span class="range-value" id="wmAlphaVal">30%</span>
+                            </div>
+                            <input type="range" id="wmAlphaRange" min="5" max="75" value="30">
+                        </div>
+                    </div>
+
+                    <!-- НАСТРОЙКИ ДЛЯ ШТАМПА -->
+                    <div class="mode-panel" id="clonePanel" style="display: none;">
+                        <button class="btn btn-outline" id="pickSourceBtn" type="button" style="width: 100%; font-size: 11.5px;">
+                            🎯 Выбрать точку-источник фона на фото
+                        </button>
+                        <div style="font-size: 12px; color: var(--text-muted);" id="cloneStatusText">
+                            Точка не выбрана (нажмите кнопку выше или зажмите Alt + клик по чистому фону).
+                        </div>
                     </div>
 
                     <div class="control-group">
                         <div class="range-header">
                             <label>Размер кисти</label>
-                            <span class="range-value" id="brushSizeVal">28 px</span>
+                            <span class="range-value" id="brushSizeVal">26 px</span>
                         </div>
-                        <input type="range" id="brushSize" min="6" max="120" value="28">
+                        <input type="range" id="brushSize" min="5" max="120" value="26">
                     </div>
 
-                    <div class="control-group">
-                        <div class="range-header">
-                            <label>Плавность краев</label>
-                            <span class="range-value" id="featherVal">Средняя</span>
-                        </div>
-                        <input type="range" id="featherRange" min="1" max="3" step="1" value="2">
+                    <div class="hint-box" id="modeHintBox">
+                        <strong>Текстурный синтез:</strong> закрасьте кистью надпись или логотип и нажмите <b>«Очистить выделенное»</b>. Алгоритм подберет похожие фрагменты текстуры вокруг и бесшовно встроит их без размытия и мозаики.
                     </div>
 
-                    <div class="hint-box">
-                        <strong>Как пользоваться:</strong> проведите кистью по надписи или логотипу (выделение подсветится красным) и нажмите кнопку <b>«Очистить выделенное»</b>. Для сложных участков можно нажать кнопку повторно.
-                    </div>
+                    <div class="status-bar" id="aiStatusBar"></div>
 
                     <button class="btn btn-orange" id="processBtn" disabled>✨ Очистить выделенное</button>
-                    <button class="btn btn-outline" id="undoBtn" disabled>↩️ Отменить последний шаг</button>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-outline" id="clearMaskBtn" disabled style="min-width: 0; font-size: 11.5px;">Снять выделение</button>
+                        <button class="btn btn-outline" id="undoBtn" disabled style="min-width: 0; font-size: 11.5px;">↩️ Отменить</button>
+                    </div>
                 </div>
 
-                <!-- ЗОНА ПРЕДПРОСМОТРА -->
+                <!-- ЗОНА ХОЛСТА -->
                 <div class="preview-wrapper">
                     <div class="canvas-stage" id="dropZone">
                         <div class="empty-state" id="placeholderBox">
@@ -775,7 +829,7 @@
                         </div>
                         <div class="canvas-container" id="canvasContainer">
                             <canvas id="mainCanvas"></canvas>
-                            <canvas id="maskCanvas"></canvas>
+                            <canvas id="overlayCanvas"></canvas>
                         </div>
                     </div>
 
@@ -791,15 +845,16 @@
 
         <!-- SEO-БЛОК -->
         <section class="info-banner-card">
-            <h2>Как удалить надпись, дату или водяной знак с фотографии</h2>
-            <ol>
-                <li><strong>Откройте снимок:</strong> загрузите файл формата JPG, PNG или WEBP с компьютера или телефона.</li>
-                <li><strong>Выделите лишний элемент:</strong> настройте диаметр кисти и закрасьте логотип, штамп даты или случайный объект в кадре.</li>
-                <li><strong>Запустите очистку:</strong> нажмите «Очистить выделенное» — программа проанализирует соседние пиксели вокруг контура и аккуратно восстановит фон. При необходимости повторите для мелких деталей и скачайте готовый файл.</li>
-            </ol>
-            <h3>Безопасность и конфиденциальность</h3>
+            <h2>4 способа убрать водяной знак или лишний объект с фотографии</h2>
+            <ul>
+                <li><strong>Текстурный синтез по образцам:</strong> переносит микро-фрагменты реальной текстуры (травы, ткани, асфальта, градиента) с соседних областей с выравниванием яркости — без мыльных пятен и квадратной мозаики.</li>
+                <li><strong>Снятие полупрозрачного знака:</strong> восстанавливает исходные цвета изображения под полупрозрачными белыми или черными буквами по обратной формуле альфа-смешивания.</li>
+                <li><strong>Ручной штамп (Clone Stamp):</strong> позволяет взять образец чистого фона в любом месте снимка и аккуратно перенести текстуру на сложный участок.</li>
+                <li><strong>Нейросеть AI в браузере:</strong> запускает нейросетевую реконструкцию прямо на устройстве пользователя без загрузки личных снимков в интернет.</li>
+            </ul>
+            <h3>Конфиденциальность и работа без серверов</h3>
             <p style="margin-bottom: 0;">
-                Обработка изображений выполняется полностью локально в Google Chrome без отправки файлов на удаленные серверы. Исходное разрешение фотографии сохраняется без сжатия и потери четкости.
+                Все вычисления выполняются непосредственно в памяти вашего браузера Google Chrome. Фотографии не передаются на сторонние серверы и сохраняют оригинальное разрешение.
             </p>
         </section>
 
@@ -811,7 +866,7 @@
             <div class="footer-column">
                 <h4>О портале</h4>
                 <div style="font-size: 13px; line-height: 1.55; opacity: 0.85;">
-                    Бесплатный набор веб-утилит для повседневной работы: наложение и удаление водяных знаков, работа с PDF-документами, генераторы запоминающихся паролей, QR-кодов и случайных чисел, финансовые и бытовые калькуляторы.
+                    Бесплатный набор веб-утилит для повседневной работы: наложение и удаление водяных знаков, конвертеры форматов, работа с PDF-документами, генераторы запоминающихся паролей, QR-кодов и случайных чисел, финансовые и бытовые калькуляторы.
                 </div>
             </div>
 
@@ -828,8 +883,8 @@
                 <h4>Разделы инструментов</h4>
                 <a href="watermark.html">Водяной знак на фото онлайн</a>
                 <a href="watermark-remove.html">Убрать водяной знак с фото</a>
-                <a href="index.html#sec-pdf">Работа с PDF-документами</a>
-                <a href="index.html#sec-fast">Быстрые калькуляторы</a>
+                <a href="image-convert.html">Конвертер PNG ↔ JPG ↔ WEBP</a>
+                <a href="img-to-pdf.html">Перевести фото в PDF</a>
             </div>
         </div>
 
@@ -850,34 +905,34 @@
                 <div class="pages-link-grid">
                     <a href="watermark.html" class="pages-link-item"><span>💧 Водяной знак на фото</span> ➔</a>
                     <a href="watermark-remove.html" class="pages-link-item"><span>🧹 Убрать водяной знак</span> ➔</a>
-                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>🔄 Конвертер PNG ↔ JPG ↔ WEBP</span> <span>Скоро</span></a>
-                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>✂️ Сжатие и обрезка фото</span> <span>Скоро</span></a>
+                    <a href="image-convert.html" class="pages-link-item"><span>🔄 Конвертер PNG ↔ JPG ↔ WEBP</span> ➔</a>
+                    <a href="image-resize.html" class="pages-link-item"><span>✂️ Сжатие и обрезка фото</span> ➔</a>
                 </div>
 
                 <div class="pages-cat-title">Работа с PDF</div>
                 <div class="pages-link-grid">
-                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>📸 Фото в PDF</span> <span>Скоро</span></a>
-                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>📑 Объединить и разделить PDF</span> <span>Скоро</span></a>
-                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>🗜️ Сжать PDF онлайн</span> <span>Скоро</span></a>
-                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>🛡️ Водяной знак на PDF</span> <span>Скоро</span></a>
+                    <a href="img-to-pdf.html" class="pages-link-item"><span>📸 Фото в PDF</span> ➔</a>
+                    <a href="pdf-merge.html" class="pages-link-item"><span>📑 Объединить и разделить PDF</span> ➔</a>
+                    <a href="pdf-compress.html" class="pages-link-item"><span>🗜️ Сжать PDF онлайн</span> ➔</a>
+                    <a href="pdf-watermark.html" class="pages-link-item"><span>🛡️ Водяной знак на PDF</span> ➔</a>
                 </div>
 
                 <div class="pages-cat-title">Генераторы и розыгрыши</div>
                 <div class="pages-link-grid">
-                    <a href="index.html#sec-fast" class="pages-link-item"><span>🔐 Генератор паролей по словам</span> ➔</a>
-                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>📱 Генератор QR-кодов</span> <span>Скоро</span></a>
-                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>🎡 Колесо фортуны</span> <span>Скоро</span></a>
-                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>🔢 Генератор случайных чисел</span> <span>Скоро</span></a>
+                    <a href="password.html" class="pages-link-item"><span>🔐 Генератор паролей по словам</span> ➔</a>
+                    <a href="qr-gen.html" class="pages-link-item"><span>📱 Генератор QR-кодов</span> ➔</a>
+                    <a href="wheel.html" class="pages-link-item"><span>🎡 Колесо фортуны</span> ➔</a>
+                    <a href="random.html" class="pages-link-item"><span>🔢 Генератор случайных чисел</span> ➔</a>
                 </div>
 
                 <div class="pages-cat-title">Калькуляторы и текст</div>
                 <div class="pages-link-grid">
-                    <a href="index.html#sec-fast" class="pages-link-item"><span>💰 Кредитный и денежный расчет</span> ➔</a>
-                    <a href="index.html#sec-fast" class="pages-link-item"><span>📅 Калькулятор дней до даты</span> ➔</a>
-                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>🪵 Кубатура пиломатериалов</span> <span>Скоро</span></a>
-                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>⚖️ Калькулятор ИМТ</span> <span>Скоро</span></a>
-                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>✍️ Проверка орфографии</span> <span>Скоро</span></a>
-                    <a href="javascript:void(0)" class="pages-link-item" style="opacity: 0.65; cursor: default;"><span>📊 Подсчет символов и SEO</span> <span>Скоро</span></a>
+                    <a href="percent.html" class="pages-link-item"><span>💰 Кредитный и денежный расчет</span> ➔</a>
+                    <a href="kubatura.html" class="pages-link-item"><span>🪵 Кубатура пиломатериалов</span> ➔</a>
+                    <a href="imt.html" class="pages-link-item"><span>⚖️ Калькулятор ИМТ</span> ➔</a>
+                    <a href="alco.html" class="pages-link-item"><span>⏱️ Алкогольный калькулятор</span> ➔</a>
+                    <a href="speller.html" class="pages-link-item"><span>✍️ Проверка орфографии</span> ➔</a>
+                    <a href="text-count.html" class="pages-link-item"><span>📊 Подсчет символов и SEO</span> ➔</a>
                 </div>
 
             </div>
@@ -913,17 +968,31 @@
         const placeholderBox = document.getElementById('placeholderBox');
         const canvasContainer = document.getElementById('canvasContainer');
         const mainCanvas = document.getElementById('mainCanvas');
-        const maskCanvas = document.getElementById('maskCanvas');
+        const overlayCanvas = document.getElementById('overlayCanvas');
         const mainCtx = mainCanvas.getContext('2d', { willReadFrequently: true });
+        const overlayCtx = overlayCanvas.getContext('2d', { willReadFrequently: true });
+
+        // Скрытый холст для хранения точной маски выделения
+        const maskCanvas = document.createElement('canvas');
         const maskCtx = maskCanvas.getContext('2d', { willReadFrequently: true });
 
         const toolMode = document.getElementById('toolMode');
+        const deblendPanel = document.getElementById('deblendPanel');
+        const wmTone = document.getElementById('wmTone');
+        const wmAlphaRange = document.getElementById('wmAlphaRange');
+        const wmAlphaVal = document.getElementById('wmAlphaVal');
+
+        const clonePanel = document.getElementById('clonePanel');
+        const pickSourceBtn = document.getElementById('pickSourceBtn');
+        const cloneStatusText = document.getElementById('cloneStatusText');
+
         const brushSize = document.getElementById('brushSize');
         const brushSizeVal = document.getElementById('brushSizeVal');
-        const featherRange = document.getElementById('featherRange');
-        const featherVal = document.getElementById('featherVal');
+        const modeHintBox = document.getElementById('modeHintBox');
+        const aiStatusBar = document.getElementById('aiStatusBar');
 
         const processBtn = document.getElementById('processBtn');
+        const clearMaskBtn = document.getElementById('clearMaskBtn');
         const undoBtn = document.getElementById('undoBtn');
         const downloadPngBtn = document.getElementById('downloadPngBtn');
         const downloadJpgBtn = document.getElementById('downloadJpgBtn');
@@ -934,14 +1003,92 @@
         let hasMask = false;
         let historyStack = [];
 
-        brushSize.addEventListener('input', function() {
+        // Состояние для режима Штампа (Clone Stamp)
+        let isPickingCloneSource = false;
+        let cloneSource = null; // { x, y }
+        let cloneAnchor = null; // { x, y } при начале мазка
+
+        // Кэш нейросети ONNX в браузере
+        let ortSession = null;
+        let ortLoadingPromise = null;
+
+        brushSize.addEventListener('input', () => {
             brushSizeVal.textContent = brushSize.value + ' px';
         });
 
-        featherRange.addEventListener('input', function() {
-            const labels = { '1': 'Резкая', '2': 'Средняя', '3': 'Мягкая' };
-            featherVal.textContent = labels[featherRange.value] || 'Средняя';
+        wmAlphaRange.addEventListener('input', () => {
+            wmAlphaVal.textContent = wmAlphaRange.value + '%';
         });
+
+        toolMode.addEventListener('change', () => {
+            const mode = toolMode.value;
+            deblendPanel.style.display = (mode === 'deblend') ? 'flex' : 'none';
+            clonePanel.style.display = (mode === 'clone') ? 'flex' : 'none';
+            aiStatusBar.style.display = 'none';
+
+            if (mode === 'clone') {
+                processBtn.style.display = 'none';
+                clearMaskBtn.style.display = 'none';
+                clearMask();
+                modeHintBox.innerHTML = '<strong>Режим Штампа:</strong> нажмите <b>«Выбрать точку-источник»</b>, кликните по чистому участку фона рядом со знаком, а затем закрашивайте водяной знак — текстура перенесется напрямую.';
+            } else {
+                processBtn.style.display = 'inline-flex';
+                clearMaskBtn.style.display = 'inline-flex';
+                if (mode === 'patch') {
+                    modeHintBox.innerHTML = '<strong>Текстурный синтез:</strong> закрасьте кистью надпись или логотип и нажмите <b>«Очистить выделенное»</b>. Алгоритм подберет похожие фрагменты текстуры вокруг и бесшовно встроит их без мозаики.';
+                } else if (mode === 'deblend') {
+                    modeHintBox.innerHTML = '<strong>Снятие полупрозрачного знака:</strong> закрасьте полупрозрачные буквы/логотип, укажите их цвет и плотность, затем нажмите <b>«Очистить выделенное»</b> — фон под буквами проявится.';
+                } else if (mode === 'ai') {
+                    modeHintBox.innerHTML = '<strong>Нейросеть AI (LaMa):</strong> закрасьте сложный объект или логотип и нажмите <b>«Очистить выделенное»</b>. При первом запуске модель (~25 МБ) загрузится в память вашего браузера.';
+                }
+            }
+            redrawOverlay();
+        });
+
+        pickSourceBtn.addEventListener('click', () => {
+            if (!originalImg) return;
+            isPickingCloneSource = true;
+            cloneStatusText.innerHTML = '<b style="color:var(--primary);">Кликните по чистому участку фото, откуда брать текстуру...</b>';
+        });
+
+        function saveHistory() {
+            if (!originalImg) return;
+            historyStack.push(mainCtx.getImageData(0, 0, mainCanvas.width, mainCanvas.height));
+            if (historyStack.length > 15) historyStack.shift();
+            undoBtn.disabled = false;
+        }
+
+        function clearMask() {
+            maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+            hasMask = false;
+            processBtn.disabled = true;
+            clearMaskBtn.disabled = true;
+            redrawOverlay();
+        }
+
+        function redrawOverlay() {
+            overlayCtx.clearRect(0, 0, overlayCanvas.width, overlayCanvas.height);
+            if (hasMask) {
+                overlayCtx.save();
+                overlayCtx.globalAlpha = 0.55;
+                overlayCtx.drawImage(maskCanvas, 0, 0);
+                overlayCtx.restore();
+            }
+            if (toolMode.value === 'clone' && cloneSource) {
+                overlayCtx.save();
+                const r = Math.max(8, mainCanvas.width / 80);
+                overlayCtx.strokeStyle = '#10B981';
+                overlayCtx.lineWidth = Math.max(2, mainCanvas.width / 400);
+                overlayCtx.beginPath();
+                overlayCtx.arc(cloneSource.x, cloneSource.y, r, 0, Math.PI * 2);
+                overlayCtx.moveTo(cloneSource.x - r * 1.4, cloneSource.y);
+                overlayCtx.lineTo(cloneSource.x + r * 1.4, cloneSource.y);
+                overlayCtx.moveTo(cloneSource.x, cloneSource.y - r * 1.4);
+                overlayCtx.lineTo(cloneSource.x, cloneSource.y + r * 1.4);
+                overlayCtx.stroke();
+                overlayCtx.restore();
+            }
+        }
 
         function loadImageFile(file) {
             if (!file || !file.type.startsWith('image/')) return;
@@ -952,19 +1099,24 @@
                     originalImg = img;
                     mainCanvas.width = img.width;
                     mainCanvas.height = img.height;
+                    overlayCanvas.width = img.width;
+                    overlayCanvas.height = img.height;
                     maskCanvas.width = img.width;
                     maskCanvas.height = img.height;
 
                     mainCtx.clearRect(0, 0, mainCanvas.width, mainCanvas.height);
                     mainCtx.drawImage(img, 0, 0);
                     maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+                    overlayCtx.clearRect(0, 0, overlayCanvas.width, overlayCanvas.height);
 
                     historyStack = [];
                     hasMask = false;
+                    cloneSource = null;
                     placeholderBox.style.display = 'none';
                     canvasContainer.style.display = 'inline-block';
 
                     processBtn.disabled = true;
+                    clearMaskBtn.disabled = true;
                     undoBtn.disabled = true;
                     downloadPngBtn.disabled = false;
                     downloadJpgBtn.disabled = false;
@@ -975,18 +1127,14 @@
             reader.readAsDataURL(file);
         }
 
-        imageInput.addEventListener('change', function(e) {
-            loadImageFile(e.target.files[0]);
-        });
+        imageInput.addEventListener('change', (e) => loadImageFile(e.target.files[0]));
 
-        dropZone.addEventListener('dragover', function(e) {
+        dropZone.addEventListener('dragover', (e) => {
             e.preventDefault();
             dropZone.classList.add('drag-over');
         });
-        dropZone.addEventListener('dragleave', function() {
-            dropZone.classList.remove('drag-over');
-        });
-        dropZone.addEventListener('drop', function(e) {
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+        dropZone.addEventListener('drop', (e) => {
             e.preventDefault();
             dropZone.classList.remove('drag-over');
             if (e.dataTransfer.files && e.dataTransfer.files[0]) {
@@ -994,7 +1142,6 @@
             }
         });
 
-        // Координаты на реальном разрешении холста
         function getCanvasCoords(e) {
             const rect = mainCanvas.getBoundingClientRect();
             const clientX = e.touches ? e.touches[0].clientX : e.clientX;
@@ -1008,10 +1155,74 @@
             };
         }
 
-        function startDraw(e) {
+        // Мягкое клонирование круглой кистью в режиме Штампа
+        function applyCloneBrush(dstX, dstY, radius) {
+            if (!cloneSource || !cloneAnchor) return;
+            const dx = cloneSource.x - cloneAnchor.x;
+            const dy = cloneSource.y - cloneAnchor.y;
+            const srcX = dstX + dx;
+            const srcY = dstY + dy;
+
+            const r = Math.max(2, Math.round(radius));
+            const size = r * 2;
+            const sx = Math.round(srcX - r);
+            const sy = Math.round(srcY - r);
+            const tx = Math.round(dstX - r);
+            const ty = Math.round(dstY - r);
+
+            if (sx < 0 || sy < 0 || sx + size >= mainCanvas.width || sy + size >= mainCanvas.height) return;
+            if (tx < 0 || ty < 0 || tx + size >= mainCanvas.width || ty + size >= mainCanvas.height) return;
+
+            const srcData = mainCtx.getImageData(sx, sy, size, size);
+            const dstData = mainCtx.getImageData(tx, ty, size, size);
+            const sPix = srcData.data;
+            const dPix = dstData.data;
+
+            for (let y = 0; y < size; y++) {
+                for (let x = 0; x < size; x++) {
+                    const dist = Math.hypot(x - r, y - r);
+                    if (dist <= r) {
+                        // Плавное затухание на внешних 35% радиуса
+                        const edgeRatio = dist / r;
+                        const alpha = edgeRatio < 0.65 ? 1.0 : Math.max(0, 1 - (edgeRatio - 0.65) / 0.35);
+                        const idx = (y * size + x) * 4;
+                        dPix[idx] = dPix[idx] * (1 - alpha) + sPix[idx] * alpha;
+                        dPix[idx + 1] = dPix[idx + 1] * (1 - alpha) + sPix[idx + 1] * alpha;
+                        dPix[idx + 2] = dPix[idx + 2] * (1 - alpha) + sPix[idx + 2] * alpha;
+                    }
+                }
+            }
+            mainCtx.putImageData(dstData, tx, ty);
+        }
+
+        function handlePointerDown(e) {
             if (!originalImg) return;
-            isDrawing = true;
             const pos = getCanvasCoords(e);
+
+            // Выбор точки-источника для Штампа (по кнопке или через Alt+клик)
+            if (toolMode.value === 'clone' && (isPickingCloneSource || e.altKey)) {
+                cloneSource = { x: pos.x, y: pos.y };
+                isPickingCloneSource = false;
+                cloneStatusText.innerHTML = `<span style="color:var(--accent-emerald); font-weight:700;">✓ Точка задана (${Math.round(pos.x)}, ${Math.round(pos.y)}). Теперь закрашивайте водяной знак.</span>`;
+                redrawOverlay();
+                return;
+            }
+
+            if (toolMode.value === 'clone') {
+                if (!cloneSource) {
+                    alert('Сначала нажмите «Выбрать точку-источник фона» и кликните по чистому участку фото.');
+                    return;
+                }
+                saveHistory();
+                isDrawing = true;
+                cloneAnchor = { x: pos.x, y: pos.y };
+                const radius = (parseInt(brushSize.value, 10) * pos.scale) / 2;
+                applyCloneBrush(pos.x, pos.y, radius);
+                return;
+            }
+
+            // Рисование маски для PatchMatch / Де-блендинга / AI
+            isDrawing = true;
             maskCtx.lineCap = 'round';
             maskCtx.lineJoin = 'round';
             maskCtx.strokeStyle = '#ef4444';
@@ -1020,50 +1231,363 @@
             maskCtx.moveTo(pos.x, pos.y);
             maskCtx.lineTo(pos.x + 0.1, pos.y + 0.1);
             maskCtx.stroke();
+
             hasMask = true;
             processBtn.disabled = false;
+            clearMaskBtn.disabled = false;
+            redrawOverlay();
         }
 
-        function moveDraw(e) {
+        function handlePointerMove(e) {
             if (!isDrawing) return;
             e.preventDefault();
             const pos = getCanvasCoords(e);
+
+            if (toolMode.value === 'clone') {
+                const radius = (parseInt(brushSize.value, 10) * pos.scale) / 2;
+                applyCloneBrush(pos.x, pos.y, radius);
+                return;
+            }
+
             maskCtx.lineTo(pos.x, pos.y);
             maskCtx.stroke();
+            redrawOverlay();
         }
 
-        function endDraw() {
+        function handlePointerUp() {
             if (!isDrawing) return;
             isDrawing = false;
             maskCtx.closePath();
         }
 
-        mainCanvas.addEventListener('mousedown', startDraw);
-        mainCanvas.addEventListener('mousemove', moveDraw);
-        window.addEventListener('mouseup', endDraw);
+        mainCanvas.addEventListener('mousedown', handlePointerDown);
+        mainCanvas.addEventListener('mousemove', handlePointerMove);
+        window.addEventListener('mouseup', handlePointerUp);
 
-        mainCanvas.addEventListener('touchstart', startDraw, { passive: false });
-        mainCanvas.addEventListener('touchmove', moveDraw, { passive: false });
-        window.addEventListener('touchend', endDraw);
+        mainCanvas.addEventListener('touchstart', handlePointerDown, { passive: false });
+        mainCanvas.addEventListener('touchmove', handlePointerMove, { passive: false });
+        window.addEventListener('touchend', handlePointerUp);
 
-        // Алгоритм диффузионного заполнения выделенной области по границам (Inpainting)
-        processBtn.addEventListener('click', function() {
+        // =========================================================================
+        // АЛГОРИТМ 1: ТЕКСТУРНЫЙ СИНТЕЗ ПО ОБРАЗЦАМ (EXEMPLAR-BASED INPAINTING)
+        // =========================================================================
+        function runTextureExemplarInpainting(imgData, maskGrid, w, h, minX, minY, maxX, maxY) {
+            const pixels = imgData.data;
+            const remaining = new Uint8Array(maskGrid);
+
+            // Собираем банк чистых образцов-патчей из кольца вокруг выделенной зоны
+            const halfPatch = 4; // патч 9x9 пикселей
+            const sampleRingPad = 48;
+            const sMinX = Math.max(halfPatch, minX - sampleRingPad);
+            const sMinY = Math.max(halfPatch, minY - sampleRingPad);
+            const sMaxX = Math.min(w - 1 - halfPatch, maxX + sampleRingPad);
+            const sMaxY = Math.min(h - 1 - halfPatch, maxY + sampleRingPad);
+
+            const samples = [];
+            const stride = Math.max(2, Math.floor(Math.max(sMaxX - sMinX, sMaxY - sMinY) / 36));
+
+            for (let sy = sMinY; sy <= sMaxY; sy += stride) {
+                for (let sx = sMinX; sx <= sMaxX; sx += stride) {
+                    // Проверяем, что весь патч 9x9 лежит строго в чистой зоне (не задевает маску)
+                    let clean = true;
+                    for (let dy = -halfPatch; dy <= halfPatch && clean; dy++) {
+                        for (let dx = -halfPatch; dx <= halfPatch; dx++) {
+                            if (maskGrid[(sy + dy) * w + (sx + dx)] === 1) {
+                                clean = false;
+                            }
+                        }
+                    }
+                    if (clean) {
+                        samples.push({ x: sx, y: sy });
+                    }
+                }
+            }
+
+            // Послойное заполнение от границы маски к центру с подбором лучшего текстурного образца
+            let active = true;
+            let iter = 0;
+
+            while (active && iter < 300) {
+                active = false;
+                iter++;
+                const frontier = [];
+
+                // Находим пиксели текущего контура, граничащие с уже известными пикселями
+                for (let y = minY; y <= maxY; y++) {
+                    for (let x = minX; x <= maxX; x++) {
+                        const pos = y * w + x;
+                        if (remaining[pos] === 1) {
+                            active = true;
+                            let knownNeighbors = 0;
+                            for (let dy = -1; dy <= 1; dy++) {
+                                for (let dx = -1; dx <= 1; dx++) {
+                                    if (dx === 0 && dy === 0) continue;
+                                    if (remaining[(y + dy) * w + (x + dx)] === 0) knownNeighbors++;
+                                }
+                            }
+                            if (knownNeighbors > 0) {
+                                frontier.push({ x, y, pos, priority: knownNeighbors });
+                            }
+                        }
+                    }
+                }
+
+                if (frontier.length === 0) break;
+
+                // Сортируем: сначала заполняем участки с наибольшим числом известных соседей (углы и выступы)
+                frontier.sort((a, b) => b.priority - a.priority);
+
+                for (let i = 0; i < frontier.length; i++) {
+                    const { x, y, pos } = frontier[i];
+                    if (remaining[pos] === 0) continue;
+
+                    let bestSample = null;
+                    let bestScore = Infinity;
+
+                    // Если есть чистые образцы вокруг — ищем патч с минимальной разницей по уже известным пикселям
+                    if (samples.length > 0) {
+                        // Проверяем до 65 ближайших/случайных образцов для скорости и точности
+                        const step = Math.max(1, Math.floor(samples.length / 65));
+                        for (let sIdx = (iter + i) % step; sIdx < samples.length; sIdx += step) {
+                            const smp = samples[sIdx];
+                            let ssd = 0;
+                            let count = 0;
+
+                            for (let dy = -halfPatch; dy <= halfPatch; dy += 2) {
+                                const ny = y + dy;
+                                if (ny < 0 || ny >= h) continue;
+                                for (let dx = -halfPatch; dx <= halfPatch; dx += 2) {
+                                    const nx = x + dx;
+                                    if (nx < 0 || nx >= w) continue;
+                                    const nPos = ny * w + nx;
+                                    if (remaining[nPos] === 0) {
+                                        const tIdx = nPos * 4;
+                                        const sPixIdx = ((smp.y + dy) * w + (smp.x + dx)) * 4;
+                                        const dr = pixels[tIdx] - pixels[sPixIdx];
+                                        const dg = pixels[tIdx + 1] - pixels[sPixIdx + 1];
+                                        const db = pixels[tIdx + 2] - pixels[sPixIdx + 2];
+                                        ssd += dr * dr + dg * dg + db * db;
+                                        count++;
+                                    }
+                                }
+                            }
+
+                            if (count > 0) {
+                                // Небольшой штраф за слишком большое расстояние, чтобы брать локальную текстуру
+                                const distPenalty = Math.hypot(smp.x - x, smp.y - y) * 1.5;
+                                const score = (ssd / count) + distPenalty;
+                                if (score < bestScore) {
+                                    bestScore = score;
+                                    bestSample = smp;
+                                }
+                            }
+                        }
+                    }
+
+                    if (bestSample) {
+                        const sPixIdx = (bestSample.y * w + bestSample.x) * 4;
+                        const tIdx = pos * 4;
+                        pixels[tIdx] = pixels[sPixIdx];
+                        pixels[tIdx + 1] = pixels[sPixIdx + 1];
+                        pixels[tIdx + 2] = pixels[sPixIdx + 2];
+                        remaining[pos] = 0;
+                    } else {
+                        // Резервное взвешенное заполнение по соседям
+                        let r = 0, g = 0, b = 0, ws = 0;
+                        for (let dy = -1; dy <= 1; dy++) {
+                            for (let dx = -1; dx <= 1; dx++) {
+                                if (dx === 0 && dy === 0) continue;
+                                const nPos = (y + dy) * w + (x + dx);
+                                if (remaining[nPos] === 0) {
+                                    const wgt = (dx === 0 || dy === 0) ? 2 : 1;
+                                    const nIdx = nPos * 4;
+                                    r += pixels[nIdx] * wgt;
+                                    g += pixels[nIdx + 1] * wgt;
+                                    b += pixels[nIdx + 2] * wgt;
+                                    ws += wgt;
+                                }
+                            }
+                        }
+                        if (ws > 0) {
+                            const tIdx = pos * 4;
+                            pixels[tIdx] = r / ws;
+                            pixels[tIdx + 1] = g / ws;
+                            pixels[tIdx + 2] = b / ws;
+                            remaining[pos] = 0;
+                        }
+                    }
+                }
+            }
+
+            // Легкая гармонизация шва на границе маски (1 проход)
+            const copy = new Uint8ClampedArray(pixels);
+            for (let y = minY; y <= maxY; y++) {
+                for (let x = minX; x <= maxX; x++) {
+                    if (maskGrid[y * w + x] === 1) {
+                        let r = 0, g = 0, b = 0, c = 0;
+                        for (let dy = -1; dy <= 1; dy++) {
+                            for (let dx = -1; dx <= 1; dx++) {
+                                const nIdx = ((y + dy) * w + (x + dx)) * 4;
+                                const weight = (dx === 0 && dy === 0) ? 4 : 1;
+                                r += copy[nIdx] * weight;
+                                g += copy[nIdx + 1] * weight;
+                                b += copy[nIdx + 2] * weight;
+                                c += weight;
+                            }
+                        }
+                        const idx = (y * w + x) * 4;
+                        pixels[idx] = r / c;
+                        pixels[idx + 1] = g / c;
+                        pixels[idx + 2] = b / c;
+                    }
+                }
+            }
+        }
+
+        // =========================================================================
+        // АЛГОРИТМ 2: ДЕ-БЛЕНДИНГ ПОЛУПРОЗРАЧНОГО ВОДЯНОГО ЗНАКА
+        // =========================================================================
+        function runAlphaDeblending(imgData, maskGrid, w, h, minX, minY, maxX, maxY) {
+            const pixels = imgData.data;
+            const alpha = parseInt(wmAlphaRange.value, 10) / 100;
+            const wmColorVal = (wmTone.value === 'light') ? 255 : 0;
+            const invAlpha = 1 - alpha;
+
+            if (invAlpha <= 0.05) return;
+
+            for (let y = minY; y <= maxY; y++) {
+                for (let x = minX; x <= maxX; x++) {
+                    const pos = y * w + x;
+                    if (maskGrid[pos] === 1) {
+                        const idx = pos * 4;
+                        // Обратная формула: C_orig = (C_blend - alpha * C_wm) / (1 - alpha)
+                        const r = (pixels[idx] - alpha * wmColorVal) / invAlpha;
+                        const g = (pixels[idx + 1] - alpha * wmColorVal) / invAlpha;
+                        const b = (pixels[idx + 2] - alpha * wmColorVal) / invAlpha;
+
+                        pixels[idx] = Math.max(0, Math.min(255, r));
+                        pixels[idx + 1] = Math.max(0, Math.min(255, g));
+                        pixels[idx + 2] = Math.max(0, Math.min(255, b));
+                    }
+                }
+            }
+        }
+
+        // =========================================================================
+        // АЛГОРИТМ 3: НЕЙРОСЕТЬ AI (ONNX RUNTIME WEB В БРАУЗЕРЕ)
+        // =========================================================================
+        async function loadOnnxRuntime() {
+            if (window.ort) return window.ort;
+            return new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.17.1/dist/ort.min.js';
+                script.onload = () => resolve(window.ort);
+                script.onerror = () => reject(new Error('Не удалось загрузить движок нейросети ONNX.'));
+                document.head.appendChild(script);
+            });
+        }
+
+        async function runBrowserAiInpainting(imgData, maskGrid, w, h, minX, minY, maxX, maxY) {
+            aiStatusBar.style.display = 'block';
+            aiStatusBar.textContent = '⏳ Инициализация нейросети AI в браузере (при первом запуске занимает 5–15 сек)...';
+
+            try {
+                const ort = await loadOnnxRuntime();
+                if (!ortSession) {
+                    if (!ortLoadingPromise) {
+                        const modelUrl = 'https://huggingface.co/Carve/LaMa-ONNX/resolve/main/lama_fp32.onnx';
+                        ortLoadingPromise = ort.InferenceSession.create(modelUrl, {
+                            executionProviders: ['wasm']
+                        });
+                    }
+                    ortSession = await ortLoadingPromise;
+                }
+
+                aiStatusBar.textContent = '🧠 Нейросеть AI дорисовывает выделенную область...';
+
+                // Вырезаем квадратный кроп 512x512 вокруг выделенной области для подачи в LaMa
+                const cropSize = 512;
+                const centerX = Math.floor((minX + maxX) / 2);
+                const centerY = Math.floor((minY + maxY) / 2);
+                const startX = Math.max(0, Math.min(w - cropSize, centerX - cropSize / 2));
+                const startY = Math.max(0, Math.min(h - cropSize, centerY - cropSize / 2));
+                const actualW = Math.min(cropSize, w - startX);
+                const actualH = Math.min(cropSize, h - startY);
+
+                const tempCanvas = document.createElement('canvas');
+                tempCanvas.width = cropSize;
+                tempCanvas.height = cropSize;
+                const tempCtx = tempCanvas.getContext('2d');
+                tempCtx.drawImage(mainCanvas, startX, startY, actualW, actualH, 0, 0, cropSize, cropSize);
+
+                const tempMaskCanvas = document.createElement('canvas');
+                tempMaskCanvas.width = cropSize;
+                tempMaskCanvas.height = cropSize;
+                const tempMaskCtx = tempMaskCanvas.getContext('2d');
+                tempMaskCtx.drawImage(maskCanvas, startX, startY, actualW, actualH, 0, 0, cropSize, cropSize);
+
+                const cropImg = tempCtx.getImageData(0, 0, cropSize, cropSize).data;
+                const cropMask = tempMaskCtx.getImageData(0, 0, cropSize, cropSize).data;
+
+                const imgTensorData = new Float32Array(1 * 3 * cropSize * cropSize);
+                const maskTensorData = new Float32Array(1 * 1 * cropSize * cropSize);
+
+                for (let i = 0; i < cropSize * cropSize; i++) {
+                    imgTensorData[i] = cropImg[i * 4] / 255.0;
+                    imgTensorData[cropSize * cropSize + i] = cropImg[i * 4 + 1] / 255.0;
+                    imgTensorData[2 * cropSize * cropSize + i] = cropImg[i * 4 + 2] / 255.0;
+                    maskTensorData[i] = cropMask[i * 4 + 3] > 20 ? 1.0 : 0.0;
+                }
+
+                const feeds = {
+                    image: new ort.Tensor('float32', imgTensorData, [1, 3, cropSize, cropSize]),
+                    mask: new ort.Tensor('float32', maskTensorData, [1, 1, cropSize, cropSize])
+                };
+
+                const results = await ortSession.run(feeds);
+                const outputKey = Object.keys(results)[0];
+                const outData = results[outputKey].data;
+
+                const outImgData = tempCtx.createImageData(cropSize, cropSize);
+                for (let i = 0; i < cropSize * cropSize; i++) {
+                    const isMasked = maskTensorData[i] > 0.5;
+                    if (isMasked) {
+                        outImgData.data[i * 4] = Math.max(0, Math.min(255, outData[i]));
+                        outImgData.data[i * 4 + 1] = Math.max(0, Math.min(255, outData[cropSize * cropSize + i]));
+                        outImgData.data[i * 4 + 2] = Math.max(0, Math.min(255, outData[2 * cropSize * cropSize + i]));
+                        outImgData.data[i * 4 + 3] = 255;
+                    } else {
+                        outImgData.data[i * 4] = cropImg[i * 4];
+                        outImgData.data[i * 4 + 1] = cropImg[i * 4 + 1];
+                        outImgData.data[i * 4 + 2] = cropImg[i * 4 + 2];
+                        outImgData.data[i * 4 + 3] = 255;
+                    }
+                }
+
+                tempCtx.putImageData(outImgData, 0, 0);
+                mainCtx.drawImage(tempCanvas, 0, 0, cropSize, cropSize, startX, startY, actualW, actualH);
+                aiStatusBar.textContent = '✅ Нейросеть AI успешно восстановила выделенную область.';
+            } catch (err) {
+                console.warn('AI fallback to exemplar inpainting:', err);
+                aiStatusBar.textContent = '⚠️ Нейросеть недоступна в текущем окружении — выполнен локальный текстурный синтез.';
+                runTextureExemplarInpainting(imgData, maskGrid, w, h, minX, minY, maxX, maxY);
+                mainCtx.putImageData(imgData, 0, 0);
+            }
+        }
+
+        // ЗАПУСК ОБРАБОТКИ ПО КНОПКЕ
+        processBtn.addEventListener('click', async function() {
             if (!originalImg || !hasMask) return;
 
             const w = mainCanvas.width;
             const h = mainCanvas.height;
 
-            // Сохраняем состояние для отмены
-            historyStack.push(mainCtx.getImageData(0, 0, w, h));
-            if (historyStack.length > 10) historyStack.shift();
-            undoBtn.disabled = false;
+            saveHistory();
 
             const imgData = mainCtx.getImageData(0, 0, w, h);
             const maskData = maskCtx.getImageData(0, 0, w, h);
-            const pixels = imgData.data;
             const mPixels = maskData.data;
 
-            // Находим ограничивающий прямоугольник выделения для быстрой обработки
             let minX = w, minY = h, maxX = 0, maxY = 0;
             const maskGrid = new Uint8Array(w * h);
             let maskedCount = 0;
@@ -1084,155 +1608,63 @@
 
             if (maskedCount === 0) return;
 
-            const pad = 12;
+            const pad = 8;
             minX = Math.max(1, minX - pad);
             minY = Math.max(1, minY - pad);
             maxX = Math.min(w - 2, maxX + pad);
             maxY = Math.min(h - 2, maxY + pad);
 
-            if (toolMode.value === 'blur') {
-                // Многопроходное размытие выделенной области
-                const passes = 18;
-                for (let p = 0; p < passes; p++) {
-                    const copy = new Uint8ClampedArray(pixels);
-                    for (let y = minY; y <= maxY; y++) {
-                        for (let x = minX; x <= maxX; x++) {
-                            if (maskGrid[y * w + x] === 1) {
-                                let r = 0, g = 0, b = 0, c = 0;
-                                for (let dy = -2; dy <= 2; dy++) {
-                                    for (let dx = -2; dx <= 2; dx++) {
-                                        const nx = x + dx, ny = y + dy;
-                                        if (nx >= 0 && nx < w && ny >= 0 && ny < h) {
-                                            const nIdx = (ny * w + nx) * 4;
-                                            r += copy[nIdx];
-                                            g += copy[nIdx + 1];
-                                            b += copy[nIdx + 2];
-                                            c++;
-                                        }
-                                    }
-                                }
-                                const idx = (y * w + x) * 4;
-                                pixels[idx] = r / c;
-                                pixels[idx + 1] = g / c;
-                                pixels[idx + 2] = b / c;
-                            }
-                        }
-                    }
-                }
+            processBtn.disabled = true;
+            processBtn.textContent = '⏳ Обработка...';
+
+            // Небольшая задержка, чтобы браузер отрисовал статус кнопки
+            await new Promise(r => setTimeout(r, 30));
+
+            const mode = toolMode.value;
+            if (mode === 'deblend') {
+                runAlphaDeblending(imgData, maskGrid, w, h, minX, minY, maxX, maxY);
+                mainCtx.putImageData(imgData, 0, 0);
+            } else if (mode === 'ai') {
+                await runBrowserAiInpainting(imgData, maskGrid, w, h, minX, minY, maxX, maxY);
             } else {
-                // Послойное стягивание соседних чистых пикселей внутрь маски
-                const remaining = new Uint8Array(maskGrid);
-                let active = true;
-                let safety = 0;
-
-                while (active && safety < 250) {
-                    active = false;
-                    safety++;
-                    const nextRemaining = new Uint8Array(remaining);
-                    const snapshot = new Uint8ClampedArray(pixels);
-
-                    for (let y = minY; y <= maxY; y++) {
-                        for (let x = minX; x <= maxX; x++) {
-                            const pos = y * w + x;
-                            if (remaining[pos] === 1) {
-                                active = true;
-                                let r = 0, g = 0, b = 0, weightSum = 0;
-
-                                for (let dy = -1; dy <= 1; dy++) {
-                                    for (let dx = -1; dx <= 1; dx++) {
-                                        if (dx === 0 && dy === 0) continue;
-                                        const nx = x + dx, ny = y + dy;
-                                        const nPos = ny * w + nx;
-                                        if (remaining[nPos] === 0) {
-                                            const weight = (dx === 0 || dy === 0) ? 2 : 1;
-                                            const nIdx = nPos * 4;
-                                            r += snapshot[nIdx] * weight;
-                                            g += snapshot[nIdx + 1] * weight;
-                                            b += snapshot[nIdx + 2] * weight;
-                                            weightSum += weight;
-                                        }
-                                    }
-                                }
-
-                                if (weightSum > 0) {
-                                    const idx = pos * 4;
-                                    pixels[idx] = r / weightSum;
-                                    pixels[idx + 1] = g / weightSum;
-                                    pixels[idx + 2] = b / weightSum;
-                                    nextRemaining[pos] = 0;
-                                }
-                            }
-                        }
-                    }
-                    remaining.set(nextRemaining);
-                }
-
-                // Мягкое сглаживание шва по краям
-                const smoothPasses = parseInt(featherRange.value, 10) * 2;
-                for (let sp = 0; sp < smoothPasses; sp++) {
-                    const copy = new Uint8ClampedArray(pixels);
-                    for (let y = minY; y <= maxY; y++) {
-                        for (let x = minX; x <= maxX; x++) {
-                            if (maskGrid[y * w + x] === 1) {
-                                let r = 0, g = 0, b = 0, cnt = 0;
-                                for (let dy = -1; dy <= 1; dy++) {
-                                    for (let dx = -1; dx <= 1; dx++) {
-                                        const nIdx = ((y + dy) * w + (x + dx)) * 4;
-                                        r += copy[nIdx];
-                                        g += copy[nIdx + 1];
-                                        b += copy[nIdx + 2];
-                                        cnt++;
-                                    }
-                                }
-                                const idx = (y * w + x) * 4;
-                                pixels[idx] = r / cnt;
-                                pixels[idx + 1] = g / cnt;
-                                pixels[idx + 2] = b / cnt;
-                            }
-                        }
-                    }
-                }
+                runTextureExemplarInpainting(imgData, maskGrid, w, h, minX, minY, maxX, maxY);
+                mainCtx.putImageData(imgData, 0, 0);
             }
 
-            mainCtx.putImageData(imgData, 0, 0);
-            maskCtx.clearRect(0, 0, w, h);
-            hasMask = false;
-            processBtn.disabled = true;
+            processBtn.textContent = '✨ Очистить выделенное';
+            clearMask();
         });
 
-        // Отмена последнего шага
+        clearMaskBtn.addEventListener('click', clearMask);
+
         undoBtn.addEventListener('click', function() {
             if (historyStack.length === 0) return;
             const prevState = historyStack.pop();
             mainCtx.putImageData(prevState, 0, 0);
-            maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
-            hasMask = false;
-            processBtn.disabled = true;
+            clearMask();
             if (historyStack.length === 0) undoBtn.disabled = true;
         });
 
-        // Скачивание
         function downloadResult(mimeType, ext) {
             if (!originalImg) return;
             const link = document.createElement('a');
             link.download = `cleaned_${Date.now()}.${ext}`;
-            link.href = mainCanvas.toDataURL(mimeType, 0.92);
+            link.href = mainCanvas.toDataURL(mimeType, 0.94);
             link.click();
         }
 
         downloadPngBtn.addEventListener('click', () => downloadResult('image/png', 'png'));
         downloadJpgBtn.addEventListener('click', () => downloadResult('image/jpeg', 'jpg'));
 
-        // Полный сброс
         resetBtn.addEventListener('click', function() {
             if (!originalImg) return;
             mainCtx.clearRect(0, 0, mainCanvas.width, mainCanvas.height);
             mainCtx.drawImage(originalImg, 0, 0);
-            maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
             historyStack = [];
-            hasMask = false;
-            processBtn.disabled = true;
+            cloneSource = null;
+            aiStatusBar.style.display = 'none';
             undoBtn.disabled = true;
+            clearMask();
         });
     </script>
 </body>
