@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <script>
+        const savedTheme = localStorage.getItem('toolbox_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <title>Фото в PDF онлайн бесплатно — соединить JPG и PNG в один PDF файл</title>
+    <meta name="description" content="Бесплатный онлайн-конвертер фото в PDF: перевести фотографии с телефона, сканы паспорта или чеки (JPG, PNG, WEBP) в один PDF-документ формата А4. Поворот страниц, сортировка и сборка в браузере без загрузки на сервер.">
+    <meta name="keywords" content="фото в pdf, перевести фото в пдф, соединить фото в один пдф файл, jpg в pdf онлайн бесплатно, сделать пдф из фотографий на телефоне, png в pdf, сканы в один pdf документ">
+
+    <meta property="og:title" content="Фото в PDF онлайн бесплатно — соединить JPG и PNG в один файл">
+    <meta property="og:description" content="Быстрая сборка фотографий и сканов документов в единый многостраничный PDF формата А4 прямо в браузере без регистрации и водяных знаков.">
+    <meta property="og:type" content="website">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Конвертер фото JPG и PNG в PDF онлайн",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web Browser",
+          "description": "Бесплатный браузерный инструмент для объединения фотографий, сканов документов и картинок в единый многостраничный PDF-файл формата А4.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "RUB"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Как соединить несколько фотографий с телефона в один PDF-файл?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Нажмите «Выбрать фото», отметьте нужные снимки в галерее телефона или на компьютере, при необходимости поверните перевернутые страницы, расставьте их в правильном порядке и нажмите «Создать и скачать PDF»."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Безопасно ли собирать в PDF сканы паспорта и договоров?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Да, формирование PDF-документа происходит локально в памяти вашего браузера без передачи фотографий и сканов на внешние серверы."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Библиотека генерации PDF на стороне браузера (без серверов) -->
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-main: #F4F6FA;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --primary: #2563EB;
+            --primary-hover: #1D4ED8;
+            --primary-soft: rgba(37, 99, 235, 0.10);
+            --accent-emerald: #059669;
+            --accent-orange: #EA580C;
+            --border-color: #E2E8F0;
+            --card-bg: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.90);
+            --footer-bg: #0F172A;
+            --input-bg: #F8FAFC;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0F172A;
+            --text-main: #F1F5F9;
+            --text-muted: #94A3B8;
+            --primary: #3B82F6;
+            --primary-hover: #60A5FA;
+            --primary-soft: rgba(59, 130, 246, 0.16);
+            --accent-emerald: #10B981;
+            --accent-orange: #F97316;
+            --border-color: #1E293B;
+            --card-bg: #1E293B;
+            --glass-bg: rgba(15, 23, 42, 0.90);
+            --footer-bg: #090D16;
+            --input-bg: #0F172A;
+        }
+
+        *, *:before, *:after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.55;
+            transition: background-color 0.25s, color 0.25s;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .glass-header {
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            width: 100%;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-title {
+            color: var(--text-main);
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+        }
+
+        .header-seo-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: none;
+        }
+        @media (min-width: 992px) {
+            .header-seo-text { display: block; }
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            transition: border-color 0.2s;
+        }
+        .theme-toggle:hover {
+            border-color: var(--primary);
+        }
+
+        .quick-nav {
+            display: flex;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+            padding: 10px 16px;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            gap: 10px;
+            position: sticky;
+            top: 61px;
+            z-index: 1999;
+            align-items: center;
+            width: 100%;
+            -webkit-overflow-scrolling: touch;
+        }
+        .quick-nav::-webkit-scrollbar { display: none; }
+
+        .quick-nav a, .quick-nav button {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+            background: transparent;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            flex-shrink: 0;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.15s;
+        }
+        .quick-nav a:hover, .quick-nav button:hover {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .quick-nav-catalog-btn {
+            background: var(--primary-soft) !important;
+            color: var(--primary) !important;
+            border-color: rgba(37, 99, 235, 0.25) !important;
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1220px;
+            margin: 18px auto 40px;
+            padding: 0 16px;
+            width: 100%;
+        }
+
+        .breadcrumbs {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .breadcrumbs a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        .page-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            max-width: 840px;
+        }
+
+        .workspace-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            margin-bottom: 28px;
+        }
+
+        .settings-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
+            align-items: end;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .control-group label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
+        }
+
+        .control-group select,
+        .control-group input[type="text"] {
+            width: 100%;
+            height: 40px;
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .control-group input[type="text"]:focus,
+        .control-group select:focus {
+            border-color: var(--primary);
+        }
+
+        .drop-area {
+            border: 2px dashed var(--accent-orange);
+            background-color: rgba(234, 88, 12, 0.07);
+            border-radius: 14px;
+            padding: 34px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-bottom: 20px;
+        }
+        .drop-area:hover, .drop-area.drag-over {
+            background-color: rgba(234, 88, 12, 0.14);
+        }
+        .drop-icon {
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+        .drop-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+        .drop-hint {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .toolbar-row {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .pages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 16px;
+        }
+
+        .page-card {
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            transition: border-color 0.15s;
+        }
+        .page-card:hover {
+            border-color: var(--primary);
+        }
+
+        .page-num-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: var(--primary);
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 6px;
+            z-index: 2;
+        }
+
+        .page-thumb-box {
+            width: 100%;
+            height: 200px;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 10px;
+            padding: 8px;
+        }
+
+        .page-thumb-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.2s;
+        }
+
+        .page-file-name {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+            width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .page-controls {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+            width: 100%;
+        }
+
+        .mini-btn {
+            padding: 6px 4px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.15s;
+        }
+        .mini-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-soft);
+        }
+        .mini-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+        .mini-btn.del-btn:hover {
+            border-color: #ef4444;
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px 18px;
+            background-color: var(--primary);
+            color: #FFFFFF;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 12.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.18s;
+        }
+        .btn:hover:not(:disabled) {
+            background-color: var(--primary-hover);
+        }
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-emerald {
+            background-color: var(--accent-emerald);
+        }
+        .btn-emerald:hover:not(:disabled) {
+            opacity: 0.92;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1.5px solid var(--border-color);
+            color: var(--text-main);
+        }
+        .btn-outline:hover:not(:disabled) {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        .info-banner-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 28px;
+        }
+        .info-banner-card h2 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+        .info-banner-card h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin: 14px 0 6px;
+            color: var(--text-main);
+        }
+        .info-banner-card p, .info-banner-card li {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .info-banner-card ul, .info-banner-card ol {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            color: #CBD5E1;
+            padding: 32px 16px 22px;
+            margin-top: auto;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto 24px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+        @media (min-width: 768px) {
+            .footer-content { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .footer-column h4 {
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 6px;
+        }
+
+        .footer-column a {
+            color: #93C5FD;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        .footer-column a:hover {
+            color: #FFFFFF;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 12px;
+            color: #64748B;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 680px;
+            padding: 22px 18px;
+            position: relative;
+            border-radius: 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            max-height: 88vh;
+            color: var(--text-main);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+            line-height: 1;
+        }
+
+        .pages-scroll-body {
+            overflow-y: auto;
+            flex-grow: 1;
+            padding-right: 4px;
+        }
+
+        .pages-cat-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--primary);
+            font-weight: 800;
+            margin: 16px 0 8px;
+            border-left: 3px solid var(--primary);
+            padding-left: 8px;
+        }
+        .pages-cat-title:first-child { margin-top: 0; }
+
+        .pages-link-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+        @media (min-width: 520px) {
+            .pages-link-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .pages-link-item {
+            padding: 10px 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+        .pages-link-item:hover {
+            border-color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        @media (max-width: 600px) {
+            .glass-header { padding: 10px 14px; }
+            .logo-title { font-size: 17px; }
+            .page-title { font-size: 21px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header class="glass-header">
+        <a href="index.html" class="logo-container">
+            <span class="logo-badge">PRO</span>
+            <span class="logo-title">Онлайн-Инструменты</span>
+        </a>
+
+        <div class="header-seo-text">Фото • PDF • Генераторы • Калькуляторы • Текст</div>
+
+        <div class="header-right">
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌓 Тема</button>
+        </div>
+    </header>
+
+    <!-- БЫСТРАЯ НАВИГАЦИЯ -->
+    <nav class="quick-nav">
+        <a href="index.html">🏠 На главную</a>
+        <a href="watermark.html">💧 Водяной знак</a>
+        <a href="photo-doc.html">🪪 Фото на документы</a>
+        <a href="image-convert.html">🔄 Конвертер фото</a>
+        <a href="image-resize.html">✂️ Сжатие и обрезка</a>
+        <a href="img-to-pdf.html" style="background: var(--primary-soft); color: var(--primary);">📸 Фото в PDF</a>
+        <a href="pdf-merge.html">📑 Объединить PDF</a>
+        <a href="qr-gen.html">📱 Генератор QR</a>
+        <a href="wheel.html">🎡 Колесо фортуны</a>
+        <a href="kubatura.html">🪵 Кубатура</a>
+        <a href="speller.html">✍️ Орфография</a>
+        <button onclick="openPagesModal()" class="quick-nav-catalog-btn">
+            🗂 Все инструменты ▾
+        </button>
+    </nav>
+
+    <main class="container">
+
+        <div class="breadcrumbs">
+            <a href="index.html">Главная</a>
+            <span>→</span>
+            <a href="index.html#sec-pdf">Работа с PDF-документами</a>
+            <span>→</span>
+            <span>Фото (JPG / PNG) в один PDF</span>
+        </div>
+
+        <h1 class="page-title">📸 Перевести фото в PDF онлайн — соединить JPG и PNG в один файл</h1>
+        <p class="page-subtitle">
+            Соберите фотографии документов с телефона, сканы паспорта, чеки или квитанции в один многостраничный PDF-файл формата А4. Поворачивайте и меняйте порядок страниц прямо в браузере без загрузки личных документов на сервер.
+        </p>
+
+        <!-- РАБОЧАЯ ОБЛАСТЬ -->
+        <div class="workspace-card">
+            <div class="settings-bar">
+                <div class="control-group">
+                    <label for="pageSize">1. Размер листа PDF</label>
+                    <select id="pageSize">
+                        <option value="a4" selected>A4 (210 × 297 мм — стандарт для документов)</option>
+                        <option value="auto">По размеру каждого фото (без обрезки полей)</option>
+                        <option value="letter">Letter (216 × 279 мм)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="pageOrient">2. Ориентация страниц</label>
+                    <select id="pageOrient">
+                        <option value="auto" selected>Авто (под каждое фото отдельно)</option>
+                        <option value="portrait">Книжная (вертикальная)</option>
+                        <option value="landscape">Альбомная (горизонтальная)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="pageMargin">3. Отступы по краям</label>
+                    <select id="pageMargin">
+                        <option value="20" selected>Небольшие поля (7 мм)</option>
+                        <option value="0">Без полей (на всю ширину листа)</option>
+                        <option value="45">Стандартные поля (16 мм)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="pdfQuality">4. Качество и вес PDF</label>
+                    <select id="pdfQuality">
+                        <option value="0.92" selected>Высокое качество (четкий текст сканов)</option>
+                        <option value="0.75">Сбалансированное (для почты и Госуслуг)</option>
+                        <option value="0.55">Сжатый PDF (минимальный размер файла)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="pdfFileName">5. Название итогового файла</label>
+                    <input type="text" id="pdfFileName" placeholder="Например: Документы_скан">
+                </div>
+            </div>
+
+            <div class="drop-area" id="dropArea">
+                <div class="drop-icon">📄</div>
+                <div class="drop-title">Нажмите сюда для выбора фотографий или перетащите их мышкой</div>
+                <div class="drop-hint">Поддерживаются JPG, JPEG, PNG, WEBP — можно загрузить сразу много страниц</div>
+                <input type="file" id="filesInput" accept="image/*" multiple style="display: none;">
+            </div>
+
+            <div class="toolbar-row" id="toolbarRow">
+                <div style="font-size: 14px; font-weight: 700;" id="pagesCountLabel">Страниц в документе: 0</div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-outline" id="addMoreBtn" style="padding: 10px 14px;">➕ Добавить ещё фото</button>
+                    <button type="button" class="btn btn-outline" id="clearBtn" style="padding: 10px 14px;">Очистить</button>
+                    <button type="button" class="btn btn-emerald" id="buildPdfBtn">⬇️ Создать и скачать PDF</button>
+                </div>
+            </div>
+
+            <div class="pages-grid" id="pagesGrid"></div>
+        </div>
+
+        <!-- SEO-БЛОК ПОД ЖИВЫЕ ПОИСКОВЫЕ ЗАПРОСЫ -->
+        <section class="info-banner-card">
+            <h2>Как перевести фотографии с телефона или сканы в один PDF-документ</h2>
+            <p>
+                Когда нужно отправить по электронной почте, в банк, налоговую, университет или загрузить на портал Госуслуг сразу несколько страниц паспорта, договора или квитанций, удобнее объединить все снимки в один структурированный PDF-файл формата А4.
+            </p>
+            <ol>
+                <li><strong>Добавьте снимки:</strong> нажмите «Выбрать фотографии» и отметьте нужные файлы JPG, PNG или WEBP в галерее смартфона или папке на компьютере.</li>
+                <li><strong>Проверьте порядок и поворот:</strong> если фотография с камеры телефона повернулась набок, нажмите кнопку <code>↻</code> на карточке страницы. Перемещайте страницы стрелками <code>←</code> и <code>→</code>, чтобы выставить правильную последовательность.</li>
+                <li><strong>Выберите формат А4 и скачайте PDF:</strong> задайте имя файла и нажмите «Создать и скачать PDF». Готовый многостраничный документ сохранится на ваше устройство без водяных знаков.</li>
+            </ol>
+            <h3>Почему это безопасно для личных документов</h3>
+            <p style="margin-bottom: 0;">
+                Сборка PDF-файла выполняется локально в памяти вашего браузера Google Chrome без передачи фотографий и сканов на внешние серверы. Ваши персональные данные остаются только на вашем устройстве.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>О портале</h4>
+                <div style="font-size: 13px; line-height: 1.55; opacity: 0.85;">
+                    Бесплатный набор веб-утилит для повседневной работы: наложение водяных знаков, фото на документы с чистым удалением фона, конвертеры форматов, сборка фото в PDF, генераторы паролей, QR-кодов и калькуляторы.
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>Навигация и документы</h4>
+                <button class="btn btn-outline" onclick="openPagesModal()" style="margin-bottom: 12px; color: #FFFFFF; border-color: rgba(255,255,255,0.25); width: 100%;">
+                    🗂 Открыть полный каталог ▾
+                </button>
+                <a href="index.html">Главная страница портала</a>
+                <a href="policy.html">Политика конфиденциальности</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Разделы инструментов</h4>
+                <a href="watermark.html">Водяной знак на фото онлайн</a>
+                <a href="photo-doc.html">Фото на документы 3×4 / 35×45</a>
+                <a href="img-to-pdf.html">Перевести фото в PDF</a>
+                <a href="pdf-merge.html">Объединить и разделить PDF</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; <script>document.write(new Date().getFullYear())</script> Онлайн-Инструменты PRO. Все вычисления выполняются локально в браузере.
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО КАТАЛОГА -->
+    <div class="modal" id="pagesModal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closePagesModal()">&times;</div>
+            <h3 style="font-size: 17px; font-weight: 800; margin-bottom: 12px;">Каталог онлайн-инструментов</h3>
+
+            <div class="pages-scroll-body">
+
+                <div class="pages-cat-title">Фото и изображения</div>
+                <div class="pages-link-grid">
+                    <a href="watermark.html" class="pages-link-item"><span>💧 Водяной знак на фото</span> ➔</a>
+                    <a href="photo-doc.html" class="pages-link-item"><span>🪪 Фото на документы (3×4, 35×45)</span> ➔</a>
+                    <a href="image-convert.html" class="pages-link-item"><span>🔄 Конвертер PNG ↔ JPG ↔ WEBP</span> ➔</a>
+                    <a href="image-resize.html" class="pages-link-item"><span>✂️ Сжатие и обрезка фото</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Работа с PDF</div>
+                <div class="pages-link-grid">
+                    <a href="img-to-pdf.html" class="pages-link-item"><span>📸 Фото в PDF</span> ➔</a>
+                    <a href="pdf-merge.html" class="pages-link-item"><span>📑 Объединить и разделить PDF</span> ➔</a>
+                    <a href="pdf-compress.html" class="pages-link-item"><span>🗜️ Сжать PDF онлайн</span> ➔</a>
+                    <a href="pdf-watermark.html" class="pages-link-item"><span>🛡️ Водяной знак на PDF</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Генераторы и розыгрыши</div>
+                <div class="pages-link-grid">
+                    <a href="password.html" class="pages-link-item"><span>🔐 Генератор паролей по словам</span> ➔</a>
+                    <a href="qr-gen.html" class="pages-link-item"><span>📱 Генератор QR-кодов</span> ➔</a>
+                    <a href="wheel.html" class="pages-link-item"><span>🎡 Колесо фортуны</span> ➔</a>
+                    <a href="random.html" class="pages-link-item"><span>🔢 Генератор случайных чисел</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Калькуляторы и текст</div>
+                <div class="pages-link-grid">
+                    <a href="percent.html" class="pages-link-item"><span>💰 Кредитный и денежный расчет</span> ➔</a>
+                    <a href="kubatura.html" class="pages-link-item"><span>🪵 Кубатура пиломатериалов</span> ➔</a>
+                    <a href="imt.html" class="pages-link-item"><span>⚖️ Калькулятор ИМТ</span> ➔</a>
+                    <a href="alco.html" class="pages-link-item"><span>⏱️ Алкогольный калькулятор</span> ➔</a>
+                    <a href="speller.html" class="pages-link-item"><span>✍️ Проверка орфографии</span> ➔</a>
+                    <a href="text-count.html" class="pages-link-item"><span>📊 Подсчет символов и SEO</span> ➔</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const root = document.documentElement;
+            if (root.getAttribute('data-theme') === 'dark') {
+                root.setAttribute('data-theme', 'light');
+                localStorage.setItem('toolbox_theme', 'light');
+            } else {
+                root.setAttribute('data-theme', 'dark');
+                localStorage.setItem('toolbox_theme', 'dark');
+            }
+        }
+
+        function openPagesModal() {
+            document.getElementById('pagesModal').style.display = 'flex';
+        }
+        function closePagesModal() {
+            document.getElementById('pagesModal').style.display = 'none';
+        }
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('pagesModal')) {
+                closePagesModal();
+            }
+        });
+
+        const dropArea = document.getElementById('dropArea');
+        const filesInput = document.getElementById('filesInput');
+        const toolbarRow = document.getElementById('toolbarRow');
+        const pagesCountLabel = document.getElementById('pagesCountLabel');
+        const pagesGrid = document.getElementById('pagesGrid');
+        const addMoreBtn = document.getElementById('addMoreBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const buildPdfBtn = document.getElementById('buildPdfBtn');
+
+        const pageSizeSelect = document.getElementById('pageSize');
+        const pageOrientSelect = document.getElementById('pageOrient');
+        const pageMarginSelect = document.getElementById('pageMargin');
+        const pdfQualitySelect = document.getElementById('pdfQuality');
+        const pdfFileNameInput = document.getElementById('pdfFileName');
+
+        // Массив загруженных изображений: { id, name, img, rotation }
+        let pagesList = [];
+
+        dropArea.addEventListener('click', () => filesInput.click());
+        addMoreBtn.addEventListener('click', () => filesInput.click());
+
+        dropArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropArea.classList.add('drag-over');
+        });
+        dropArea.addEventListener('dragleave', () => dropArea.classList.remove('drag-over'));
+        dropArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropArea.classList.remove('drag-over');
+            if (e.dataTransfer.files) handleFiles(e.dataTransfer.files);
+        });
+
+        filesInput.addEventListener('change', (e) => {
+            if (e.target.files) handleFiles(e.target.files);
+            filesInput.value = '';
+        });
+
+        function handleFiles(fileCollection) {
+            const files = Array.from(fileCollection).filter(f => f.type.startsWith('image/'));
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    const img = new Image();
+                    img.onload = function() {
+                        pagesList.push({
+                            id: Date.now() + Math.random(),
+                            name: file.name,
+                            img: img,
+                            dataUrl: ev.target.result,
+                            rotation: 0
+                        });
+                        renderPagesGrid();
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderPagesGrid() {
+            if (pagesList.length === 0) {
+                toolbarRow.style.display = 'none';
+                dropArea.style.display = 'block';
+                pagesGrid.innerHTML = '';
+                return;
+            }
+
+            dropArea.style.display = 'none';
+            toolbarRow.style.display = 'flex';
+            pagesCountLabel.textContent = `Страниц в документе: ${pagesList.length}`;
+            pagesGrid.innerHTML = '';
+
+            pagesList.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'page-card';
+                card.innerHTML = `
+                    <span class="page-num-badge">Стр. ${idx + 1}</span>
+                    <div class="page-thumb-box">
+                        <img src="${item.dataUrl}" alt="Страница ${idx + 1}" class="page-thumb-img" style="transform: rotate(${item.rotation}deg);">
+                    </div>
+                    <div class="page-file-name" title="${item.name}">${item.name}</div>
+                    <div class="page-controls">
+                        <button type="button" class="mini-btn" title="Переместить влево" onclick="movePage(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>←</button>
+                        <button type="button" class="mini-btn" title="Повернуть на 90°" onclick="rotatePage(${idx})">↻ 90°</button>
+                        <button type="button" class="mini-btn" title="Переместить вправо" onclick="movePage(${idx}, 1)" ${idx === pagesList.length - 1 ? 'disabled' : ''}>→</button>
+                        <button type="button" class="mini-btn del-btn" title="Удалить страницу" onclick="removePage(${idx})">✕</button>
+                    </div>
+                `;
+                pagesGrid.appendChild(card);
+            });
+        }
+
+        window.movePage = function(index, dir) {
+            const target = index + dir;
+            if (target < 0 || target >= pagesList.length) return;
+            const temp = pagesList[index];
+            pagesList[index] = pagesList[target];
+            pagesList[target] = temp;
+            renderPagesGrid();
+        };
+
+        window.rotatePage = function(index) {
+            pagesList[index].rotation = (pagesList[index].rotation + 90) % 360;
+            renderPagesGrid();
+        };
+
+        window.removePage = function(index) {
+            pagesList.splice(index, 1);
+            renderPagesGrid();
+        };
+
+        clearBtn.addEventListener('click', () => {
+            pagesList = [];
+            renderPagesGrid();
+        });
+
+        // Подготовка повернутого и сжатого JPG-буфера для вставки в PDF
+        function renderRotatedJpegBytes(item, quality) {
+            const rot = item.rotation;
+            const isSwapped = (rot === 90 || rot === 270);
+            const targetW = isSwapped ? item.img.height : item.img.width;
+            const targetH = isSwapped ? item.img.width : item.img.height;
+
+            const canvas = document.createElement('canvas');
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext('2d');
+
+            // Белая подложка на случай прозрачных PNG
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, targetW, targetH);
+
+            ctx.translate(targetW / 2, targetH / 2);
+            ctx.rotate((rot * Math.PI) / 180);
+            ctx.drawImage(item.img, -item.img.width / 2, -item.img.height / 2);
+
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            const base64 = dataUrl.split(',')[1];
+            const binaryString = atob(base64);
+            const bytes = new Uint8Array(binaryString.length);
+            for (let i = 0; i < binaryString.length; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return { bytes, width: targetW, height: targetH };
+        }
+
+        // Генерация многостраничного PDF через pdf-lib
+        buildPdfBtn.addEventListener('click', async function() {
+            if (pagesList.length === 0) return;
+
+            if (typeof PDFLib === 'undefined') {
+                alert('Библиотека PDF не успела загрузиться. Проверьте подключение к интернету и попробуйте снова.');
+                return;
+            }
+
+            buildPdfBtn.disabled = true;
+            buildPdfBtn.textContent = '⏳ Собираем PDF...';
+
+            try {
+                const { PDFDocument } = PDFLib;
+                const pdfDoc = await PDFDocument.create();
+
+                const sizeMode = pageSizeSelect.value;
+                const orientMode = pageOrientSelect.value;
+                const marginPt = parseInt(pageMarginSelect.value, 10);
+                const quality = parseFloat(pdfQualitySelect.value);
+
+                // Размеры стандартных листов в пунктах (1 pt = 1/72 дюйма)
+                const A4_W = 595.28;
+                const A4_H = 841.89;
+                const LETTER_W = 612.0;
+                const LETTER_H = 792.0;
+
+                for (let i = 0; i < pagesList.length; i++) {
+                    const prepared = renderRotatedJpegBytes(pagesList[i], quality);
+                    const jpgImage = await pdfDoc.embedJpg(prepared.bytes);
+
+                    let pageW, pageH;
+
+                    if (sizeMode === 'auto') {
+                        pageW = prepared.width + marginPt * 2;
+                        pageH = prepared.height + marginPt * 2;
+                    } else {
+                        const baseW = (sizeMode === 'letter') ? LETTER_W : A4_W;
+                        const baseH = (sizeMode === 'letter') ? LETTER_H : A4_H;
+
+                        let isLandscape = false;
+                        if (orientMode === 'landscape') {
+                            isLandscape = true;
+                        } else if (orientMode === 'portrait') {
+                            isLandscape = false;
+                        } else {
+                            isLandscape = prepared.width > prepared.height;
+                        }
+
+                        pageW = isLandscape ? baseH : baseW;
+                        pageH = isLandscape ? baseW : baseH;
+                    }
+
+                    const page = pdfDoc.addPage([pageW, pageH]);
+                    const availW = Math.max(10, pageW - marginPt * 2);
+                    const availH = Math.max(10, pageH - marginPt * 2);
+
+                    const scale = Math.min(availW / prepared.width, availH / prepared.height);
+                    const drawW = prepared.width * scale;
+                    const drawH = prepared.height * scale;
+
+                    const drawX = (pageW - drawW) / 2;
+                    const drawY = (pageH - drawH) / 2;
+
+                    page.drawImage(jpgImage, {
+                        x: drawX,
+                        y: drawY,
+                        width: drawW,
+                        height: drawH
+                    });
+                }
+
+                const pdfBytes = await pdfDoc.save();
+                const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+                const url = URL.createObjectURL(blob);
+
+                const rawName = (pdfFileNameInput.value || '').trim();
+                const safeName = rawName ? rawName.replace(/[\\/:*?"<>|]/g, '_') : `document_${Date.now()}`;
+
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `${safeName}.pdf`;
+                link.click();
+
+                setTimeout(() => URL.revokeObjectURL(url), 5000);
+            } catch (err) {
+                console.error(err);
+                alert('Произошла ошибка при сборке PDF-документа.');
+            } finally {
+                buildPdfBtn.disabled = false;
+                buildPdfBtn.textContent = '⬇️ Создать и скачать PDF';
+            }
+        });
+    </script>
+</body>
+</html>
