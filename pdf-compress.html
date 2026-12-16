@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <script>
+        const savedTheme = localStorage.getItem('toolbox_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <title>Сжать PDF онлайн бесплатно — уменьшить размер PDF файла без потери качества</title>
+    <meta name="description" content="Бесплатный онлайн-компрессор PDF: уменьшить размер тяжелого PDF-документа или скана для отправки по электронной почте, загрузки на Госуслуги и в мессенджеры. Работает локально в браузере без загрузки на сервер.">
+    <meta name="keywords" content="сжать pdf онлайн, уменьшить размер pdf файла, сжать пдф файл онлайн бесплатно, уменьшить вес pdf для госуслуг, сжатие сканов pdf, оптимизировать pdf документ">
+
+    <meta property="og:title" content="Сжать PDF онлайн бесплатно — уменьшить размер файла для почты и Госуслуг">
+    <meta property="og:description" content="Быстрое сжатие многостраничных PDF-документов и сканов с выбором степени компрессии прямо в браузере без водяных знаков.">
+    <meta property="og:type" content="website">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Сжатие PDF онлайн без потери читаемости",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web Browser",
+          "description": "Бесплатный браузерный инструмент для уменьшения веса тяжелых PDF-файлов и сканов документов с сохранением читаемости текста и печатей.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "RUB"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Как уменьшить размер PDF-файла до 1–5 МБ для загрузки на Госуслуги или отправки по почте?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Загрузите PDF-документ, выберите режим «Сбалансированное сжатие (140 DPI)» или «Максимальное сжатие (100 DPI)» и нажмите «Сжать PDF». Программа оптимизирует изображения страниц и покажет точный итоговый размер файла."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Передаются ли мои документы на сервер при сжатии PDF?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Нет, вся обработка и оптимизация страниц выполняется локально в памяти вашего браузера Google Chrome без отправки файлов в интернет."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Библиотеки PDF.js (рендер страниц) и pdf-lib (сборка оптимизированного PDF) в браузере -->
+    <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-main: #F4F6FA;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --primary: #2563EB;
+            --primary-hover: #1D4ED8;
+            --primary-soft: rgba(37, 99, 235, 0.10);
+            --accent-emerald: #059669;
+            --accent-orange: #EA580C;
+            --border-color: #E2E8F0;
+            --card-bg: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.90);
+            --footer-bg: #0F172A;
+            --input-bg: #F8FAFC;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0F172A;
+            --text-main: #F1F5F9;
+            --text-muted: #94A3B8;
+            --primary: #3B82F6;
+            --primary-hover: #60A5FA;
+            --primary-soft: rgba(59, 130, 246, 0.16);
+            --accent-emerald: #10B981;
+            --accent-orange: #F97316;
+            --border-color: #1E293B;
+            --card-bg: #1E293B;
+            --glass-bg: rgba(15, 23, 42, 0.90);
+            --footer-bg: #090D16;
+            --input-bg: #0F172A;
+        }
+
+        *, *:before, *:after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.55;
+            transition: background-color 0.25s, color 0.25s;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .glass-header {
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            width: 100%;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-title {
+            color: var(--text-main);
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+        }
+
+        .header-seo-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: none;
+        }
+        @media (min-width: 992px) {
+            .header-seo-text { display: block; }
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            transition: border-color 0.2s;
+        }
+        .theme-toggle:hover {
+            border-color: var(--primary);
+        }
+
+        .quick-nav {
+            display: flex;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+            padding: 10px 16px;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            gap: 10px;
+            position: sticky;
+            top: 61px;
+            z-index: 1999;
+            align-items: center;
+            width: 100%;
+            -webkit-overflow-scrolling: touch;
+        }
+        .quick-nav::-webkit-scrollbar { display: none; }
+
+        .quick-nav a, .quick-nav button {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+            background: transparent;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            flex-shrink: 0;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.15s;
+        }
+        .quick-nav a:hover, .quick-nav button:hover {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .quick-nav-catalog-btn {
+            background: var(--primary-soft) !important;
+            color: var(--primary) !important;
+            border-color: rgba(37, 99, 235, 0.25) !important;
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 18px auto 40px;
+            padding: 0 16px;
+            width: 100%;
+        }
+
+        .breadcrumbs {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .breadcrumbs a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        .page-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            max-width: 820px;
+        }
+
+        .workspace-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            margin-bottom: 28px;
+        }
+
+        .drop-area {
+            border: 2px dashed var(--accent-orange);
+            background-color: rgba(234, 88, 12, 0.07);
+            border-radius: 14px;
+            padding: 36px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-bottom: 20px;
+        }
+        .drop-area:hover, .drop-area.drag-over {
+            background-color: rgba(234, 88, 12, 0.14);
+        }
+        .drop-icon {
+            font-size: 40px;
+            margin-bottom: 8px;
+        }
+        .drop-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+        .drop-hint {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .compress-panel {
+            display: none;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .file-header-card {
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .level-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .level-card {
+            background-color: var(--input-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .level-card:hover {
+            border-color: var(--primary);
+        }
+        .level-card.active {
+            border-color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        .level-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .level-badge {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 5px;
+            background: var(--primary);
+            color: #FFFFFF;
+            text-transform: uppercase;
+        }
+
+        .level-desc {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .progress-wrap {
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: var(--border-color);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent-emerald) 100%);
+            transition: width 0.2s;
+        }
+
+        .result-box {
+            display: none;
+            background: rgba(5, 150, 105, 0.10);
+            border: 1.5px solid var(--accent-emerald);
+            border-radius: 12px;
+            padding: 16px;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .result-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px 20px;
+            background-color: var(--primary);
+            color: #FFFFFF;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 12.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.18s;
+        }
+        .btn:hover:not(:disabled) {
+            background-color: var(--primary-hover);
+        }
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-emerald {
+            background-color: var(--accent-emerald);
+        }
+        .btn-emerald:hover:not(:disabled) {
+            opacity: 0.92;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1.5px solid var(--border-color);
+            color: var(--text-main);
+        }
+        .btn-outline:hover:not(:disabled) {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        .info-banner-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 28px;
+        }
+        .info-banner-card h2 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+        .info-banner-card h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin: 14px 0 6px;
+            color: var(--text-main);
+        }
+        .info-banner-card p, .info-banner-card li {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .info-banner-card ul {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            color: #CBD5E1;
+            padding: 32px 16px 22px;
+            margin-top: auto;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto 24px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+        @media (min-width: 768px) {
+            .footer-content { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .footer-column h4 {
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 6px;
+        }
+
+        .footer-column a {
+            color: #93C5FD;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        .footer-column a:hover {
+            color: #FFFFFF;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 12px;
+            color: #64748B;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 680px;
+            padding: 22px 18px;
+            position: relative;
+            border-radius: 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            max-height: 88vh;
+            color: var(--text-main);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+            line-height: 1;
+        }
+
+        .pages-scroll-body {
+            overflow-y: auto;
+            flex-grow: 1;
+            padding-right: 4px;
+        }
+
+        .pages-cat-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--primary);
+            font-weight: 800;
+            margin: 16px 0 8px;
+            border-left: 3px solid var(--primary);
+            padding-left: 8px;
+        }
+        .pages-cat-title:first-child { margin-top: 0; }
+
+        .pages-link-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+        @media (min-width: 520px) {
+            .pages-link-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .pages-link-item {
+            padding: 10px 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+        .pages-link-item:hover {
+            border-color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        @media (max-width: 600px) {
+            .glass-header { padding: 10px 14px; }
+            .logo-title { font-size: 17px; }
+            .page-title { font-size: 21px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header class="glass-header">
+        <a href="index.html" class="logo-container">
+            <span class="logo-badge">PRO</span>
+            <span class="logo-title">Онлайн-Инструменты</span>
+        </a>
+
+        <div class="header-seo-text">Фото • PDF • Генераторы • Калькуляторы • Текст</div>
+
+        <div class="header-right">
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌓 Тема</button>
+        </div>
+    </header>
+
+    <!-- БЫСТРАЯ НАВИГАЦИЯ -->
+    <nav class="quick-nav">
+        <a href="index.html">🏠 На главную</a>
+        <a href="watermark.html">💧 Водяной знак</a>
+        <a href="photo-doc.html">🪪 Фото на документы</a>
+        <a href="image-convert.html">🔄 Конвертер фото</a>
+        <a href="image-resize.html">✂️ Сжатие и обрезка</a>
+        <a href="img-to-pdf.html">📸 Фото в PDF</a>
+        <a href="pdf-merge.html">📑 Объединить PDF</a>
+        <a href="pdf-compress.html" style="background: var(--primary-soft); color: var(--primary);">🗜️ Сжать PDF</a>
+        <a href="qr-gen.html">📱 Генератор QR</a>
+        <a href="wheel.html">🎡 Колесо фортуны</a>
+        <a href="kubatura.html">🪵 Кубатура</a>
+        <a href="speller.html">✍️ Орфография</a>
+        <button onclick="openPagesModal()" class="quick-nav-catalog-btn">
+            🗂 Все инструменты ▾
+        </button>
+    </nav>
+
+    <main class="container">
+
+        <div class="breadcrumbs">
+            <a href="index.html">Главная</a>
+            <span>→</span>
+            <a href="index.html#sec-pdf">Работа с PDF-документами</a>
+            <span>→</span>
+            <span>Сжать PDF онлайн</span>
+        </div>
+
+        <h1 class="page-title">🗜️ Сжать PDF онлайн бесплатно — уменьшить размер файла</h1>
+        <p class="page-subtitle">
+            Оптимизируйте вес тяжелых PDF-сканов, договоров и презентаций для отправки по электронной почте, загрузки на портал Госуслуг и пересылки в мессенджерах. Обработка идет локально в браузере без отправки документов в сеть.
+        </p>
+
+        <!-- РАБОЧАЯ ОБЛАСТЬ -->
+        <div class="workspace-card">
+            <div class="drop-area" id="dropArea">
+                <div class="drop-icon">🗜️</div>
+                <div class="drop-title">Нажмите сюда для выбора PDF-файла или перетащите документ мышкой</div>
+                <div class="drop-hint">Поддерживаются многостраничные сканы и электронные документы любого объема</div>
+                <input type="file" id="pdfInput" accept="application/pdf" style="display: none;">
+            </div>
+
+            <div class="compress-panel" id="compressPanel">
+                <div class="file-header-card">
+                    <div>
+                        <div style="font-size: 15px; font-weight: 800;" id="fileNameLabel">Документ.pdf</div>
+                        <div style="font-size: 12.5px; color: var(--text-muted);" id="fileMetaLabel">Исходный размер: 0 МБ • Страниц: 0</div>
+                    </div>
+                    <button type="button" class="btn btn-outline" id="changeFileBtn" style="padding: 8px 14px; font-size: 11.5px;">Выбрать другой PDF</button>
+                </div>
+
+                <div>
+                    <div style="font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px;">
+                        Выберите степень сжатия:
+                    </div>
+                    <div class="level-grid" id="levelGrid">
+                        <div class="level-card active" data-level="balanced">
+                            <div class="level-title">
+                                <span>⚖️ Сбалансированное</span>
+                                <span class="level-badge">Рекомендуем</span>
+                            </div>
+                            <div class="level-desc">Оптимально для Госуслуг, банков и почты (140 DPI). Четкий мелкий текст и печати при уменьшении веса на 60–80%.</div>
+                        </div>
+
+                        <div class="level-card" data-level="strong">
+                            <div class="level-title">
+                                <span>📉 Максимальное сжатие</span>
+                                <span class="level-badge" style="background: var(--accent-orange);">Мин. вес</span>
+                            </div>
+                            <div class="level-desc">Для жестких лимитов размера файла (100 DPI). Сжимает многостраничные сканы в 5–10 раз.</div>
+                        </div>
+
+                        <div class="level-card" data-level="high">
+                            <div class="level-title">
+                                <span>🔍 Высокое качество</span>
+                                <span class="level-badge" style="background: var(--accent-emerald);">180 DPI</span>
+                            </div>
+                            <div class="level-desc">Бережная оптимизация чертежей, таблиц и мелкого шрифта с сохранением высокой детализации.</div>
+                        </div>
+
+                        <div class="level-card" data-level="vector">
+                            <div class="level-title">
+                                <span>📄 Без перерисовки</span>
+                                <span class="level-badge" style="background: #64748B;">Вектор</span>
+                            </div>
+                            <div class="level-desc">Удаляет лишние метаданные и сжимает внутреннюю структуру файла, сохраняя копируемый векторный текст.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button type="button" class="btn" id="startCompressBtn" style="flex: 1;">🚀 Сжать PDF сейчас</button>
+                </div>
+
+                <div class="progress-wrap" id="progressWrap">
+                    <div style="display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700;">
+                        <span id="progressLabel">Оптимизация страниц...</span>
+                        <span id="progressPct">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+
+                <div class="result-box" id="resultBox">
+                    <div class="result-stats">
+                        <div style="font-size: 15px; font-weight: 800; color: var(--accent-emerald);" id="resultHeadline">✅ PDF успешно сжат!</div>
+                        <div style="font-size: 13px; color: var(--text-main);" id="resultDetails">Было: 0 МБ → Стало: 0 МБ</div>
+                    </div>
+                    <button type="button" class="btn btn-emerald" id="downloadCompressedBtn">⬇️ Скачать сжатый PDF</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEO-БЛОК -->
+        <section class="info-banner-card">
+            <h2>Зачем и как уменьшить вес PDF-документа перед отправкой</h2>
+            <ul>
+                <li><strong>Для портала Госуслуг, ФНС и банков:</strong> электронные приемные обычно ограничивают вес прикрепляемого документа (например, до 2 МБ или 5 МБ), тогда как обычный скан паспорта или договора может весить 15–25 МБ. Режим «Сбалансированное сжатие» уменьшает размер в 4–6 раз без потери читаемости текста и синих печатей.</li>
+                <li><strong>Для отправки по электронной почте и в мессенджерах:</strong> легкий PDF открывается на смартфоне получателя мгновенно и не упирается в лимит вложений почтового ящика.</li>
+                <li><strong>Полная безопасность персональных данных:</strong> сжатие PDF выполняется непосредственно в памяти вашего браузера Google Chrome — ваши договоры, паспорта и справки никуда не загружаются.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>О портале</h4>
+                <div style="font-size: 13px; line-height: 1.55; opacity: 0.85;">
+                    Бесплатный набор веб-утилит для повседневной работы: наложение водяных знаков, фото на документы с чистым удалением фона, конвертеры форматов, сжатие, объединение и разделение PDF-документов, генераторы паролей, QR-кодов и калькуляторы.
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>Навигация и документы</h4>
+                <button class="btn btn-outline" onclick="openPagesModal()" style="margin-bottom: 12px; color: #FFFFFF; border-color: rgba(255,255,255,0.25); width: 100%;">
+                    🗂 Открыть полный каталог ▾
+                </button>
+                <a href="index.html">Главная страница портала</a>
+                <a href="policy.html">Политика конфиденциальности</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Разделы инструментов</h4>
+                <a href="watermark.html">Водяной знак на фото онлайн</a>
+                <a href="photo-doc.html">Фото на документы 3×4 / 35×45</a>
+                <a href="img-to-pdf.html">Перевести фото в PDF</a>
+                <a href="pdf-compress.html">Сжать PDF онлайн</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; <script>document.write(new Date().getFullYear())</script> Онлайн-Инструменты PRO. Все вычисления выполняются локально в браузере.
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО КАТАЛОГА -->
+    <div class="modal" id="pagesModal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closePagesModal()">&times;</div>
+            <h3 style="font-size: 17px; font-weight: 800; margin-bottom: 12px;">Каталог онлайн-инструментов</h3>
+
+            <div class="pages-scroll-body">
+
+                <div class="pages-cat-title">Фото и изображения</div>
+                <div class="pages-link-grid">
+                    <a href="watermark.html" class="pages-link-item"><span>💧 Водяной знак на фото</span> ➔</a>
+                    <a href="photo-doc.html" class="pages-link-item"><span>🪪 Фото на документы (3×4, 35×45)</span> ➔</a>
+                    <a href="image-convert.html" class="pages-link-item"><span>🔄 Конвертер PNG ↔ JPG ↔ WEBP</span> ➔</a>
+                    <a href="image-resize.html" class="pages-link-item"><span>✂️ Сжатие и обрезка фото</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Работа с PDF</div>
+                <div class="pages-link-grid">
+                    <a href="img-to-pdf.html" class="pages-link-item"><span>📸 Фото в PDF</span> ➔</a>
+                    <a href="pdf-merge.html" class="pages-link-item"><span>📑 Объединить и разделить PDF</span> ➔</a>
+                    <a href="pdf-compress.html" class="pages-link-item"><span>🗜️ Сжать PDF онлайн</span> ➔</a>
+                    <a href="pdf-watermark.html" class="pages-link-item"><span>🛡️ Водяной знак на PDF</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Генераторы и розыгрыши</div>
+                <div class="pages-link-grid">
+                    <a href="password.html" class="pages-link-item"><span>🔐 Генератор паролей по словам</span> ➔</a>
+                    <a href="qr-gen.html" class="pages-link-item"><span>📱 Генератор QR-кодов</span> ➔</a>
+                    <a href="wheel.html" class="pages-link-item"><span>🎡 Колесо фортуны</span> ➔</a>
+                    <a href="random.html" class="pages-link-item"><span>🔢 Генератор случайных чисел</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Калькуляторы и текст</div>
+                <div class="pages-link-grid">
+                    <a href="percent.html" class="pages-link-item"><span>💰 Кредитный и денежный расчет</span> ➔</a>
+                    <a href="kubatura.html" class="pages-link-item"><span>🪵 Кубатура пиломатериалов</span> ➔</a>
+                    <a href="imt.html" class="pages-link-item"><span>⚖️ Калькулятор ИМТ</span> ➔</a>
+                    <a href="alco.html" class="pages-link-item"><span>⏱️ Алкогольный калькулятор</span> ➔</a>
+                    <a href="speller.html" class="pages-link-item"><span>✍️ Проверка орфографии</span> ➔</a>
+                    <a href="text-count.html" class="pages-link-item"><span>📊 Подсчет символов и SEO</span> ➔</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        if (typeof pdfjsLib !== 'undefined') {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+        }
+
+        function toggleTheme() {
+            const root = document.documentElement;
+            if (root.getAttribute('data-theme') === 'dark') {
+                root.setAttribute('data-theme', 'light');
+                localStorage.setItem('toolbox_theme', 'light');
+            } else {
+                root.setAttribute('data-theme', 'dark');
+                localStorage.setItem('toolbox_theme', 'dark');
+            }
+        }
+
+        function openPagesModal() {
+            document.getElementById('pagesModal').style.display = 'flex';
+        }
+        function closePagesModal() {
+            document.getElementById('pagesModal').style.display = 'none';
+        }
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('pagesModal')) {
+                closePagesModal();
+            }
+        });
+
+        function formatBytes(bytes) {
+            if (bytes < 1024) return bytes + ' Б';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' КБ';
+            return (bytes / (1024 * 1024)).toFixed(2) + ' МБ';
+        }
+
+        const dropArea = document.getElementById('dropArea');
+        const pdfInput = document.getElementById('pdfInput');
+        const compressPanel = document.getElementById('compressPanel');
+        const fileNameLabel = document.getElementById('fileNameLabel');
+        const fileMetaLabel = document.getElementById('fileMetaLabel');
+        const changeFileBtn = document.getElementById('changeFileBtn');
+        const levelGrid = document.getElementById('levelGrid');
+        const startCompressBtn = document.getElementById('startCompressBtn');
+
+        const progressWrap = document.getElementById('progressWrap');
+        const progressLabel = document.getElementById('progressLabel');
+        const progressPct = document.getElementById('progressPct');
+        const progressFill = document.getElementById('progressFill');
+
+        const resultBox = document.getElementById('resultBox');
+        const resultHeadline = document.getElementById('resultHeadline');
+        const resultDetails = document.getElementById('resultDetails');
+        const downloadCompressedBtn = document.getElementById('downloadCompressedBtn');
+
+        let currentFileBytes = null;
+        let currentBaseName = 'document';
+        let currentOrigSize = 0;
+        let currentPageCount = 0;
+        let selectedLevel = 'balanced';
+        let compressedBlobUrl = null;
+
+        dropArea.addEventListener('click', () => pdfInput.click());
+        changeFileBtn.addEventListener('click', () => pdfInput.click());
+
+        dropArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropArea.classList.add('drag-over');
+        });
+        dropArea.addEventListener('dragleave', () => dropArea.classList.remove('drag-over'));
+        dropArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropArea.classList.remove('drag-over');
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                loadPdfFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        pdfInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) {
+                loadPdfFile(e.target.files[0]);
+            }
+            pdfInput.value = '';
+        });
+
+        levelGrid.addEventListener('click', (e) => {
+            const card = e.target.closest('.level-card');
+            if (!card) return;
+            document.querySelectorAll('.level-card').forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+            selectedLevel = card.getAttribute('data-level');
+            resultBox.style.display = 'none';
+        });
+
+        async function loadPdfFile(file) {
+            if (!file) return;
+            try {
+                const buf = await file.arrayBuffer();
+                const doc = await PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
+
+                currentFileBytes = buf;
+                currentBaseName = file.name.replace(/\.pdf$/i, '');
+                currentOrigSize = file.size;
+                currentPageCount = doc.getPageCount();
+
+                fileNameLabel.textContent = file.name;
+                fileMetaLabel.textContent = `Исходный размер: ${formatBytes(currentOrigSize)} • Страниц: ${currentPageCount}`;
+
+                dropArea.style.display = 'none';
+                compressPanel.style.display = 'flex';
+                resultBox.style.display = 'none';
+                progressWrap.style.display = 'none';
+            } catch (err) {
+                alert('Не удалось прочитать PDF-файл. Убедитесь, что документ не поврежден и не защищен паролем.');
+            }
+        }
+
+        startCompressBtn.addEventListener('click', async function() {
+            if (!currentFileBytes) return;
+
+            startCompressBtn.disabled = true;
+            startCompressBtn.textContent = '⏳ Идет сжатие...';
+            resultBox.style.display = 'none';
+            progressWrap.style.display = 'flex';
+            progressFill.style.width = '0%';
+            progressPct.textContent = '0%';
+
+            try {
+                let outBytes;
+
+                if (selectedLevel === 'vector') {
+                    progressLabel.textContent = 'Оптимизация структуры и потоков PDF...';
+                    progressFill.style.width = '50%';
+                    progressPct.textContent = '50%';
+
+                    const srcDoc = await PDFLib.PDFDocument.load(currentFileBytes, { ignoreEncryption: true });
+                    srcDoc.setTitle('');
+                    srcDoc.setAuthor('');
+                    srcDoc.setSubject('');
+                    srcDoc.setKeywords([]);
+                    srcDoc.setProducer('');
+                    srcDoc.setCreator('');
+
+                    outBytes = await srcDoc.save({ useObjectStreams: true });
+                    progressFill.style.width = '100%';
+                    progressPct.textContent = '100%';
+                } else {
+                    if (typeof pdfjsLib === 'undefined') {
+                        throw new Error('PDF.js не загружен');
+                    }
+
+                    // Настройки DPI (масштаб от 72 DPI) и качества JPEG для каждого режима
+                    const presets = {
+                        strong: { scale: 100 / 72, quality: 0.52 },
+                        balanced: { scale: 140 / 72, quality: 0.68 },
+                        high: { scale: 180 / 72, quality: 0.80 }
+                    };
+                    const cfg = presets[selectedLevel] || presets.balanced;
+
+                    const loadingTask = pdfjsLib.getDocument({ data: currentFileBytes.slice(0) });
+                    const pdfJsDoc = await loadingTask.promise;
+                    const numPages = pdfJsDoc.numPages;
+
+                    const newPdfDoc = await PDFLib.PDFDocument.create();
+
+                    for (let pageNum = 1; pageNum <= numPages; pageNum++) {
+                        progressLabel.textContent = `Сжатие страницы ${pageNum} из ${numPages}...`;
+                        const pct = Math.round(((pageNum - 1) / numPages) * 100);
+                        progressFill.style.width = pct + '%';
+                        progressPct.textContent = pct + '%';
+
+                        const page = await pdfJsDoc.getPage(pageNum);
+                        const origViewport = page.getViewport({ scale: 1.0 });
+                        const renderViewport = page.getViewport({ scale: cfg.scale });
+
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.round(renderViewport.width);
+                        canvas.height = Math.round(renderViewport.height);
+                        const ctx = canvas.getContext('2d');
+
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                        await page.render({
+                            canvasContext: ctx,
+                            viewport: renderViewport
+                        }).promise;
+
+                        const jpegDataUrl = canvas.toDataURL('image/jpeg', cfg.quality);
+                        const base64 = jpegDataUrl.split(',')[1];
+                        const binStr = atob(base64);
+                        const imgBytes = new Uint8Array(binStr.length);
+                        for (let j = 0; j < binStr.length; j++) {
+                            imgBytes[j] = binStr.charCodeAt(j);
+                        }
+
+                        const embeddedJpg = await newPdfDoc.embedJpg(imgBytes);
+                        const newPage = newPdfDoc.addPage([origViewport.width, origViewport.height]);
+                        newPage.drawImage(embeddedJpg, {
+                            x: 0,
+                            y: 0,
+                            width: origViewport.width,
+                            height: origViewport.height
+                        });
+                    }
+
+                    progressFill.style.width = '100%';
+                    progressPct.textContent = '100%';
+                    progressLabel.textContent = 'Финальная сборка файла...';
+
+                    outBytes = await newPdfDoc.save({ useObjectStreams: true });
+                }
+
+                if (compressedBlobUrl) URL.revokeObjectURL(compressedBlobUrl);
+                const blob = new Blob([outBytes], { type: 'application/pdf' });
+                compressedBlobUrl = URL.createObjectURL(blob);
+
+                const newSize = outBytes.byteLength;
+                const savedBytes = currentOrigSize - newSize;
+                const savedPct = Math.round((savedBytes / currentOrigSize) * 100);
+
+                progressWrap.style.display = 'none';
+                resultBox.style.display = 'flex';
+
+                if (savedPct > 0) {
+                    resultHeadline.textContent = `✅ Файл уменьшен на ${savedPct}% (экономия ${formatBytes(savedBytes)})`;
+                    resultHeadline.style.color = 'var(--accent-emerald)';
+                } else {
+                    resultHeadline.textContent = 'ℹ️ Документ уже был максимально сжат';
+                    resultHeadline.style.color = 'var(--primary)';
+                }
+                resultDetails.innerHTML = `Исходный размер: <b>${formatBytes(currentOrigSize)}</b> → Новый размер: <b>${formatBytes(newSize)}</b>`;
+            } catch (err) {
+                console.error(err);
+                alert('Ошибка при сжатии PDF-документа.');
+                progressWrap.style.display = 'none';
+            } finally {
+                startCompressBtn.disabled = false;
+                startCompressBtn.textContent = '🚀 Сжать PDF сейчас';
+            }
+        });
+
+        downloadCompressedBtn.addEventListener('click', () => {
+            if (!compressedBlobUrl) return;
+            const link = document.createElement('a');
+            link.href = compressedBlobUrl;
+            link.download = `${currentBaseName}_compressed.pdf`;
+            link.click();
+        });
+    </script>
+</body>
+</html>
