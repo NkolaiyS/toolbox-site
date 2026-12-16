@@ -13,22 +13,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 
-    <title>Фото на документы онлайн бесплатно — убрать фон, белый фон, 3×4, 35×45 и лист 10×15</title>
-    <meta name="description" content="Бесплатный онлайн-конструктор фото на документы: автоматическое удаление фона и замена на белый или светло-серый, выравнивание теней, форматы 35×45 мм (паспорт РФ, загранпаспорт, виза) и 3×4 см, лист 10×15 см для печати.">
+    <title>Фото на документы онлайн бесплатно — чистый белый фон без ореолов, 3×4, 35×45 и лист 10×15</title>
+    <meta name="description" content="Бесплатный онлайн-конструктор фото на документы паспортного качества: удаление фона без ореолов и теней, белый и светло-серый фон, форматы 35×45 мм (паспорт РФ, загранпаспорт, виза) и 3×4 см, лист 10×15 см для печати.">
     <meta name="keywords" content="фото на документы онлайн, убрать фон с фото на паспорт, сделать белый фон на фото онлайн, фото 3 на 4 онлайн, фото 35 на 45 на паспорт бесплатно, лист 10 на 15 фото на документы">
 
-    <meta property="og:title" content="Фото на документы онлайн — автоудаление фона, белый фон и лист 10×15">
-    <meta property="og:description" content="Вырежьте любой фон с селфи в 1 клик, поставьте белый студийный фон, уберите тени и скачайте фото 35×45 / 3×4 или лист 10×15 см для печати.">
+    <meta property="og:title" content="Фото на документы онлайн — чистый белый фон без ореолов и лист 10×15">
+    <meta property="og:description" content="Вырежьте любой фон с селфи без грязной обводки, поставьте чистый белый фон, уберите тени и скачайте фото 35×45 / 3×4 или лист 10×15 см.">
     <meta property="og:type" content="website">
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "Фото на документы онлайн с удалением фона",
+      "name": "Фото на документы онлайн паспортного качества",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Web Browser",
-      "description": "Бесплатный браузерный инструмент для автоматического удаления фона с портрета, замены на белый фон, коррекции теней и подготовки фото на документы в 300 DPI.",
+      "description": "Бесплатный браузерный инструмент для чистого удаления фона с портрета без ореолов, замены на белый фон, коррекции теней и подготовки фото на документы в 300 DPI.",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -37,7 +37,7 @@
     }
     </script>
 
-    <!-- Нейросеть сегментации портрета MediaPipe Selfie Segmentation (работает локально в браузере, ~250 КБ) -->
+    <!-- Нейросеть сегментации портрета MediaPipe Selfie Segmentation (работает локально в браузере) -->
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js" crossorigin="anonymous"></script>
 
     <style>
@@ -286,7 +286,7 @@
 
         .doc-grid {
             display: grid;
-            grid-template-columns: 370px 1fr;
+            grid-template-columns: 375px 1fr;
             gap: 24px;
             align-items: start;
         }
@@ -421,6 +421,37 @@
             border-color: var(--primary);
         }
 
+        .history-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .history-btn {
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--input-bg);
+            color: var(--text-main);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: all 0.15s;
+        }
+        .history-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-soft);
+        }
+        .history-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
         .range-header {
             display: flex;
             justify-content: space-between;
@@ -476,7 +507,7 @@
             background-color: var(--canvas-bg);
             border: 1px solid var(--border-color);
             border-radius: 12px;
-            min-height: 520px;
+            min-height: 540px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -810,9 +841,9 @@
             <span>Фото на документы онлайн</span>
         </div>
 
-        <h1 class="page-title">🪪 Фото на документы онлайн (Автоудаление фона + 3×4, 35×45)</h1>
+        <h1 class="page-title">🪪 Фото на документы онлайн (Чистый белый фон + 3×4, 35×45)</h1>
         <p class="page-subtitle">
-            Загрузите обычное фото на любом фоне — нейросеть в браузере вырежет силуэт и поставит чистый белый или светло-серый фон, уберет тени с лица и подготовит кадр 300 DPI или лист 10×15 см для печати.
+            Загрузите обычное портретное фото — нейросеть в браузере вырежет силуэт с поджатием контура и очисткой краёв от старого фона, поставит чистый белый фон без теней вокруг головы и подготовит кадр 300 DPI или лист 10×15 см.
         </p>
 
         <!-- РАБОЧАЯ ОБЛАСТЬ -->
@@ -822,27 +853,27 @@
                 <!-- ПАНЕЛЬ НАСТРОЕК -->
                 <div class="controls-box">
                     <div class="control-group">
-                        <label>1. Загрузите любое портретное фото</label>
+                        <label>1. Загрузите портретное фото</label>
                         <label class="file-upload-btn" for="photoInput">
                             📁 Выбрать фото (JPG, PNG, WEBP)
                         </label>
                         <input type="file" id="photoInput" accept="image/*" style="display: none;">
                     </div>
 
-                    <!-- БЛОК ВЫРЕЗАНИЯ ФОНА -->
+                    <!-- БЛОК ВЫРЕЗАНИЯ ФОНА БЕЗ ОРЕОЛОВ -->
                     <div class="section-box">
                         <div class="section-box-title">
-                            <span>2. Студийный фон и вырезка</span>
+                            <span>2. Студийный фон и чистый контур</span>
                         </div>
 
                         <button type="button" class="btn btn-purple" id="removeBgBtn" disabled style="width: 100%; padding: 10px;">
-                            ✨ Убрать фон (сделать стикер)
+                            ✨ Убрать фон (чистый силуэт)
                         </button>
 
                         <div class="status-pill" id="segStatusPill"></div>
 
                         <div class="control-group">
-                            <label>Цвет нового фона</label>
+                            <label>Цвет студийного фона</label>
                             <div class="bg-swatches" id="bgSwatches">
                                 <button type="button" class="bg-swatch active" data-bg="#ffffff">⬜ Белый</button>
                                 <button type="button" class="bg-swatch" data-bg="#f1f5f9">🔲 Серый</button>
@@ -853,17 +884,30 @@
 
                         <div class="control-group">
                             <div class="range-header">
-                                <label>Мягкость краев контура (волосы/плечи)</label>
-                                <span class="range-value" id="featherVal">2 px</span>
+                                <label>Поджатие края (убрать обводку фона)</label>
+                                <span class="range-value" id="erodeVal">-2 px</span>
                             </div>
-                            <input type="range" id="featherRange" min="0" max="6" step="1" value="2">
+                            <input type="range" id="erodeRange" min="-6" max="3" step="1" value="-2">
                         </div>
 
                         <div class="control-group">
+                            <div class="range-header">
+                                <label>Мягкость перехода (волосы / одежда)</label>
+                                <span class="range-value" id="featherVal">1 px</span>
+                            </div>
+                            <input type="range" id="featherRange" min="0" max="4" step="1" value="1">
+                        </div>
+
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="decontamCheck" checked>
+                            Очистка цвета края (убрать тень старого фона)
+                        </label>
+
+                        <div class="control-group" style="margin-top: 4px;">
                             <label>Действие мышкой / пальцем по фото</label>
                             <div class="tool-mode-tabs" id="pointerModeTabs">
                                 <button type="button" class="mode-tab active" data-pmode="move">✋ Двигать</button>
-                                <button type="button" class="mode-tab" data-pmode="erase">🧽 Стереть фон</button>
+                                <button type="button" class="mode-tab" data-pmode="erase">🧽 Стереть</button>
                                 <button type="button" class="mode-tab" data-pmode="restore">🖌️ Вернуть</button>
                             </div>
                         </div>
@@ -871,9 +915,19 @@
                         <div class="control-group" id="brushSizeBox" style="display: none;">
                             <div class="range-header">
                                 <label>Размер ручной кисти</label>
-                                <span class="range-value" id="brushSizeVal">24 px</span>
+                                <span class="range-value" id="brushSizeVal">22 px</span>
                             </div>
-                            <input type="range" id="brushSizeRange" min="6" max="80" value="24">
+                            <input type="range" id="brushSizeRange" min="4" max="80" value="22">
+                        </div>
+
+                        <!-- КНОПКИ ИСТОРИИ НАЗАД / ВПЕРЁД -->
+                        <div class="history-bar">
+                            <button type="button" class="history-btn" id="undoMaskBtn" disabled title="Отменить действие (Ctrl+Z)">
+                                ↩️ Назад
+                            </button>
+                            <button type="button" class="history-btn" id="redoMaskBtn" disabled title="Вернуть действие (Ctrl+Y)">
+                                ↪️ Вперёд
+                            </button>
                         </div>
                     </div>
 
@@ -912,7 +966,7 @@
                     <!-- БЛОК СВЕТА И ТЕНЕЙ -->
                     <div class="section-box">
                         <div class="section-box-title">
-                            <span>4. Выравнивание теней и света</span>
+                            <span>4. Выравнивание теней и света на лице</span>
                         </div>
 
                         <div class="control-group">
@@ -964,7 +1018,7 @@
                     <div class="canvas-stage" id="dropZone">
                         <div class="empty-state" id="placeholderBox">
                             <div class="empty-state-icon">🪪</div>
-                            <p>Загрузите обычное фото или селфи слева (или перетащите файл сюда) — затем нажмите <b>«Убрать фон»</b> для замены на белый студийный фон</p>
+                            <p>Загрузите портретное фото слева (или перетащите файл сюда) — затем нажмите <b>«Убрать фон (чистый силуэт)»</b></p>
                         </div>
 
                         <div class="editor-frame-wrap" id="editorWrap">
@@ -985,16 +1039,12 @@
 
         <!-- SEO-БЛОК -->
         <section class="info-banner-card">
-            <h2>Как сделать фото на паспорт, права или Госуслуги из обычного селфи</h2>
-            <ol>
-                <li><strong>Загрузите любой портрет:</strong> сфотографируйтесь при дневном свете у окна, смотря прямо в камеру, и откройте снимок в конструкторе.</li>
-                <li><strong>Уберите лишний фон в 1 клик:</strong> нажмите кнопку «Убрать фон (сделать стикер)». Встроенная портретная нейросеть отделит вас от домашнего интерьера и поставит чистый белый или светло-серый фон. При необходимости подправьте края ручной кистью.</li>
-                <li><strong>Выровняйте тени и размер:</strong> приподнимите ползунок «Осветление теней», уберите желтый оттенок ламп балансом белого, совместите лицо с овалом и скачайте 1 кадр (300 DPI) или готовый лист 10×15 см для печати.</li>
-            </ol>
-            <h3>Безопасность и работа без серверов</h3>
-            <p style="margin-bottom: 0;">
-                Нейросеть сегментации портрета и светокоррекция работают непосредственно в памяти вашего браузера Google Chrome. Личные фотографии никуда не загружаются и не сохраняются.
-            </p>
+            <h2>Как добиться паспортного качества фотографии на белом фоне</h2>
+            <ul>
+                <li><strong>Уберите ореол вокруг головы и плеч:</strong> после нажатия «Убрать фон» ползунок <em>«Поджатие края»</em> автоматически сдвигает границу маски на 2 пикселя внутрь силуэта, а режим <em>«Очистка цвета края»</em> убирает полупрозрачную тень старого фона.</li>
+                <li><strong>Доработайте мелкие детали с историей шагов:</strong> переключитесь на кисть «Стереть» или «Вернуть», чтобы поправить край прически или воротника. При любой ошибке используйте кнопки <strong>«Назад»</strong> и <strong>«Вперёд»</strong> (или клавиши <code>Ctrl+Z</code> / <code>Ctrl+Y</code>).</li>
+                <li><strong>Выровняйте освещение лица:</strong> ползунок «Осветление теней» мягко подсвечивает тени под глазами и подбородком, а «Баланс белого» убирает желтый оттенок комнатного освещения.</li>
+            </ul>
         </section>
 
     </main>
@@ -1005,7 +1055,7 @@
             <div class="footer-column">
                 <h4>О портале</h4>
                 <div style="font-size: 13px; line-height: 1.55; opacity: 0.85;">
-                    Бесплатный набор веб-утилит для повседневной работы: наложение водяных знаков, фото на документы с удалением фона, конвертеры форматов, сжатие и обрезка фото, работа с PDF-документами, генераторы паролей, QR-кодов и калькуляторы.
+                    Бесплатный набор веб-утилит для повседневной работы: наложение водяных знаков, фото на документы с чистым удалением фона, конвертеры форматов, сжатие и обрезка фото, работа с PDF-документами, генераторы паролей, QR-кодов и калькуляторы.
                 </div>
             </div>
 
@@ -1120,12 +1170,19 @@
         const removeBgBtn = document.getElementById('removeBgBtn');
         const segStatusPill = document.getElementById('segStatusPill');
         const bgSwatches = document.getElementById('bgSwatches');
+        const erodeRange = document.getElementById('erodeRange');
+        const erodeVal = document.getElementById('erodeVal');
         const featherRange = document.getElementById('featherRange');
         const featherVal = document.getElementById('featherVal');
+        const decontamCheck = document.getElementById('decontamCheck');
+
         const pointerModeTabs = document.getElementById('pointerModeTabs');
         const brushSizeBox = document.getElementById('brushSizeBox');
         const brushSizeRange = document.getElementById('brushSizeRange');
         const brushSizeVal = document.getElementById('brushSizeVal');
+
+        const undoMaskBtn = document.getElementById('undoMaskBtn');
+        const redoMaskBtn = document.getElementById('redoMaskBtn');
 
         const docFormat = document.getElementById('docFormat');
         const zoomRange = document.getElementById('zoomRange');
@@ -1148,20 +1205,22 @@
         const downloadSheetBtn = document.getElementById('downloadSheetBtn');
         const resetBtn = document.getElementById('resetBtn');
 
-        // Рабочие буферы:
-        // 1. originalImg — исходное изображение
-        // 2. alphaMaskCanvas — градационная маска (белый = человек, черный = фон)
-        // 3. composedPersonCanvas — вырезанный человек с примененной светокоррекцией и прозрачным фоном
         let originalImg = null;
         let hasCutout = false;
         let selectedBgColor = '#ffffff';
         let pointerMode = 'move'; // 'move', 'erase', 'restore'
 
+        // Буферы маски и вырезанного человека
         const alphaMaskCanvas = document.createElement('canvas');
         const alphaMaskCtx = alphaMaskCanvas.getContext('2d', { willReadFrequently: true });
 
         const composedPersonCanvas = document.createElement('canvas');
         const composedPersonCtx = composedPersonCanvas.getContext('2d', { willReadFrequently: true });
+
+        // Стек истории маски (Назад / Вперёд)
+        let maskUndoStack = [];
+        let maskRedoStack = [];
+        const MAX_HISTORY = 20;
 
         let offsetX = 0;
         let offsetY = 0;
@@ -1171,7 +1230,6 @@
         let dragStartY = 0;
         let toneTimer = null;
 
-        // Инициализация нейросети сегментации портрета
         let selfieSegmentation = null;
         let segResolveCallback = null;
 
@@ -1180,9 +1238,7 @@
             selfieSegmentation = new SelfieSegmentation({
                 locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${file}`
             });
-            selfieSegmentation.setOptions({
-                modelSelection: 1 // ландшафтная/универсальная модель повышенной точности
-            });
+            selfieSegmentation.setOptions({ modelSelection: 1 });
             selfieSegmentation.onResults((results) => {
                 if (segResolveCallback) {
                     const cb = segResolveCallback;
@@ -1191,6 +1247,59 @@
                 }
             });
         }
+
+        // Управление историей маски (Назад / Вперёд)
+        function pushMaskHistory() {
+            if (!originalImg) return;
+            const snapshot = alphaMaskCtx.getImageData(0, 0, alphaMaskCanvas.width, alphaMaskCanvas.height);
+            maskUndoStack.push(snapshot);
+            if (maskUndoStack.length > MAX_HISTORY) maskUndoStack.shift();
+            maskRedoStack = [];
+            updateHistoryButtons();
+        }
+
+        function updateHistoryButtons() {
+            undoMaskBtn.disabled = (maskUndoStack.length === 0);
+            redoMaskBtn.disabled = (maskRedoStack.length === 0);
+        }
+
+        function undoMaskAction() {
+            if (maskUndoStack.length === 0 || !originalImg) return;
+            const current = alphaMaskCtx.getImageData(0, 0, alphaMaskCanvas.width, alphaMaskCanvas.height);
+            maskRedoStack.push(current);
+            const prev = maskUndoStack.pop();
+            alphaMaskCtx.putImageData(prev, 0, 0);
+            updateHistoryButtons();
+            rebuildComposedPerson();
+        }
+
+        function redoMaskAction() {
+            if (maskRedoStack.length === 0 || !originalImg) return;
+            const current = alphaMaskCtx.getImageData(0, 0, alphaMaskCanvas.width, alphaMaskCanvas.height);
+            maskUndoStack.push(current);
+            const next = maskRedoStack.pop();
+            alphaMaskCtx.putImageData(next, 0, 0);
+            updateHistoryButtons();
+            rebuildComposedPerson();
+        }
+
+        undoMaskBtn.addEventListener('click', undoMaskAction);
+        redoMaskBtn.addEventListener('click', redoMaskAction);
+
+        // Горячие клавиши Ctrl+Z и Ctrl+Y
+        window.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+                if (!undoMaskBtn.disabled) {
+                    e.preventDefault();
+                    undoMaskAction();
+                }
+            } else if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z'))) {
+                if (!redoMaskBtn.disabled) {
+                    e.preventDefault();
+                    redoMaskAction();
+                }
+            }
+        });
 
         function loadPhotoFile(file) {
             if (!file || !file.type.startsWith('image/')) return;
@@ -1202,7 +1311,6 @@
                     hasCutout = false;
                     selectedBgColor = '#ffffff';
 
-                    // Инициализируем маску полностью белой (весь кадр виден)
                     alphaMaskCanvas.width = img.width;
                     alphaMaskCanvas.height = img.height;
                     alphaMaskCtx.fillStyle = '#ffffff';
@@ -1211,11 +1319,18 @@
                     composedPersonCanvas.width = img.width;
                     composedPersonCanvas.height = img.height;
 
+                    maskUndoStack = [];
+                    maskRedoStack = [];
+                    updateHistoryButtons();
+
                     const fmt = FORMATS[docFormat.value];
                     docCanvas.width = fmt.wPx;
                     docCanvas.height = fmt.hPx;
 
-                    // Сброс ползунков
+                    erodeRange.value = -2; erodeVal.textContent = '-2 px';
+                    featherRange.value = 1; featherVal.textContent = '1 px';
+                    decontamCheck.checked = true;
+
                     shadowLiftRange.value = 0; shadowLiftVal.textContent = '0%';
                     tempRange.value = 0; tempVal.textContent = '0';
                     brightRange.value = 100; brightVal.textContent = '100%';
@@ -1254,14 +1369,14 @@
             }
         });
 
-        // Автоматическое вырезание человека на чистый фон
+        // Вырезание фона с жестким порогом и подавлением ореолов
         removeBgBtn.addEventListener('click', async function() {
             if (!originalImg) return;
             initSelfieSegmentation();
 
             if (!selfieSegmentation) {
                 segStatusPill.style.display = 'block';
-                segStatusPill.textContent = '⚠️ Не удалось загрузить модуль сегментации. Проверьте подключение к интернету.';
+                segStatusPill.textContent = '⚠️ Не удалось загрузить модуль сегментации. Проверьте подключение к сети.';
                 return;
             }
 
@@ -1276,10 +1391,11 @@
                     selfieSegmentation.send({ image: originalImg }).catch(reject);
                 });
 
+                pushMaskHistory();
+
                 const w = originalImg.width;
                 const h = originalImg.height;
 
-                // Отрисовываем маску сегментации и превращаем её в альфа-маску (белый = человек, черный = фон)
                 const tempMask = document.createElement('canvas');
                 tempMask.width = w;
                 tempMask.height = h;
@@ -1289,13 +1405,16 @@
                 const mData = tCtx.getImageData(0, 0, w, h);
                 const pix = mData.data;
                 for (let i = 0; i < pix.length; i += 4) {
-                    // В MediaPipe segmentationMask вероятность человека записана в канале R (или alpha)
                     const prob = pix[i];
-                    // Усиливаем контраст порога, чтобы убрать полупрозрачные ореолы
-                    const cleanVal = prob > 140 ? 255 : (prob < 90 ? 0 : Math.round((prob - 90) * (255 / 50)));
-                    pix[i] = cleanVal;
-                    pix[i + 1] = cleanVal;
-                    pix[i + 2] = cleanVal;
+                    // Жесткая отсечка полутеней фона (убираем слабые серые хвосты)
+                    let val = 0;
+                    if (prob >= 185) val = 255;
+                    else if (prob <= 125) val = 0;
+                    else val = Math.round(((prob - 125) / 60) * 255);
+
+                    pix[i] = val;
+                    pix[i + 1] = val;
+                    pix[i + 2] = val;
                     pix[i + 3] = 255;
                 }
                 alphaMaskCtx.putImageData(mData, 0, 0);
@@ -1309,27 +1428,25 @@
                 }
 
                 rebuildComposedPerson();
-                segStatusPill.textContent = '✅ Фон удален! При необходимости подправьте контур кистью «Стереть / Вернуть».';
+                segStatusPill.textContent = '✅ Фон удален! Регулируйте «Поджатие края» или подправьте контур кистью (есть кнопки Назад / Вперёд).';
             } catch (err) {
                 console.error(err);
                 segStatusPill.textContent = '⚠️ Ошибка при обработке кадра. Попробуйте другое фото.';
             } finally {
                 removeBgBtn.disabled = false;
-                removeBgBtn.textContent = '✨ Убрать фон (сделать стикер)';
+                removeBgBtn.textContent = '✨ Убрать фон (чистый силуэт)';
             }
         });
 
-        // Выбор цвета нового фона
         bgSwatches.addEventListener('click', (e) => {
             const btn = e.target.closest('.bg-swatch');
             if (!btn) return;
             document.querySelectorAll('.bg-swatch').forEach(s => s.classList.remove('active'));
             btn.classList.add('active');
             selectedBgColor = btn.getAttribute('data-bg');
-            if (originalImg) renderDocCanvas(true);
+            if (originalImg) rebuildComposedPerson();
         });
 
-        // Переключение режима курсора (двигать / стирать / возвращать)
         pointerModeTabs.addEventListener('click', (e) => {
             const tab = e.target.closest('.mode-tab');
             if (!tab) return;
@@ -1345,8 +1462,8 @@
                 brushSizeBox.style.display = 'flex';
                 docCanvas.classList.add('brush-cursor');
                 canvasTip.textContent = pointerMode === 'erase'
-                    ? '🧽 Проведите по лишнему участку фона, чтобы стереть его'
-                    : '🖌️ Проведите по краю одежды или волос, чтобы восстановить деталь';
+                    ? '🧽 Проведите по лишнему участку фона, чтобы стереть его (ошибка? Нажмите «Назад»)'
+                    : '🖌️ Проведите по краю одежды или волос, чтобы вернуть деталь';
             }
         });
 
@@ -1354,12 +1471,19 @@
             brushSizeVal.textContent = brushSizeRange.value + ' px';
         });
 
+        erodeRange.addEventListener('input', () => {
+            const v = parseInt(erodeRange.value, 10);
+            erodeVal.textContent = (v > 0 ? '+' : '') + v + ' px';
+            schedulePersonRebuild();
+        });
+
         featherRange.addEventListener('input', () => {
             featherVal.textContent = featherRange.value + ' px';
             schedulePersonRebuild();
         });
 
-        // Светокоррекция и выравнивание теней на лице
+        decontamCheck.addEventListener('change', () => schedulePersonRebuild());
+
         [shadowLiftRange, tempRange, brightRange, contrastRange].forEach(el => {
             el.addEventListener('input', () => {
                 shadowLiftVal.textContent = shadowLiftRange.value + '%';
@@ -1378,10 +1502,48 @@
             clearTimeout(toneTimer);
             toneTimer = setTimeout(() => {
                 rebuildComposedPerson();
-            }, 40);
+            }, 35);
         }
 
-        // Пересборка вырезанного портрета с применением мягкости маски, осветления теней и баланса белого
+        // Морфологическое поджатие / расширение маски (убирает грязную обводку вокруг силуэта)
+        function applyMorphology(maskArray, w, h, radius) {
+            if (radius === 0) return maskArray;
+            const steps = Math.abs(radius);
+            const isErode = radius < 0;
+            let current = new Uint8ClampedArray(maskArray);
+            let next = new Uint8ClampedArray(maskArray.length);
+
+            for (let s = 0; s < steps; s++) {
+                for (let y = 0; y < h; y++) {
+                    for (let x = 0; x < w; x++) {
+                        const idx = y * w + x;
+                        let extreme = isErode ? 255 : 0;
+
+                        for (let dy = -1; dy <= 1; dy++) {
+                            const ny = y + dy;
+                            if (ny < 0 || ny >= h) continue;
+                            for (let dx = -1; dx <= 1; dx++) {
+                                const nx = x + dx;
+                                if (nx < 0 || nx >= w) continue;
+                                const val = current[ny * w + nx];
+                                if (isErode) {
+                                    if (val < extreme) extreme = val;
+                                } else {
+                                    if (val > extreme) extreme = val;
+                                }
+                            }
+                        }
+                        next[idx] = extreme;
+                    }
+                }
+                const tmp = current;
+                current = next;
+                next = tmp;
+            }
+            return current;
+        }
+
+        // Сборка портрета: поджатие края + очистка цвета края от старого фона + светокоррекция
         function rebuildComposedPerson() {
             if (!originalImg) return;
             const w = originalImg.width;
@@ -1393,45 +1555,111 @@
             const imgData = composedPersonCtx.getImageData(0, 0, w, h);
             const pix = imgData.data;
 
-            // Готовим размытую маску для плавных краев
+            // Читаем базовую маску
+            const rawMaskData = alphaMaskCtx.getImageData(0, 0, w, h).data;
+            let maskGray = new Uint8ClampedArray(w * h);
+            for (let i = 0; i < w * h; i++) {
+                maskGray[i] = rawMaskData[i * 4];
+            }
+
+            // 1. Поджатие/расширение контура (убирает темную каёмку старого фона)
+            const erodePx = parseInt(erodeRange.value, 10);
+            if (hasCutout && erodePx !== 0) {
+                maskGray = applyMorphology(maskGray, w, h, erodePx);
+            }
+
+            // Записываем поджатую маску во временный холст для мягкого сглаживания краев
+            const processedMaskCanvas = document.createElement('canvas');
+            processedMaskCanvas.width = w;
+            processedMaskCanvas.height = h;
+            const pCtx = processedMaskCanvas.getContext('2d');
+            const pImg = pCtx.createImageData(w, h);
+            for (let i = 0; i < w * h; i++) {
+                const v = maskGray[i];
+                pImg.data[i * 4] = v;
+                pImg.data[i * 4 + 1] = v;
+                pImg.data[i * 4 + 2] = v;
+                pImg.data[i * 4 + 3] = 255;
+            }
+            pCtx.putImageData(pImg, 0, 0);
+
             const feather = parseInt(featherRange.value, 10);
             const blurMaskCanvas = document.createElement('canvas');
             blurMaskCanvas.width = w;
             blurMaskCanvas.height = h;
             const bCtx = blurMaskCanvas.getContext('2d');
-            if (feather > 0) {
+            if (feather > 0 && hasCutout) {
                 bCtx.filter = `blur(${feather}px)`;
             }
-            bCtx.drawImage(alphaMaskCanvas, 0, 0);
-            const maskPix = bCtx.getImageData(0, 0, w, h).data;
+            bCtx.drawImage(processedMaskCanvas, 0, 0);
+            const finalMaskPix = bCtx.getImageData(0, 0, w, h).data;
 
-            // Параметры тональной коррекции
-            const shadowLift = parseInt(shadowLiftRange.value, 10) / 100; // 0..0.6
-            const gamma = 1.0 - shadowLift * 0.55; // вытягивание теней
-            const tempShift = parseInt(tempRange.value, 10) * 1.1; // тепло/холод
+            // 2. Цветовая деконтаминация граничных пикселей (заменяем цвет полупрозрачного края на цвет ближайшего чистого пикселя внутри силуэта)
+            const doDecontam = hasCutout && decontamCheck.checked && selectedBgColor !== 'original';
+            const cleanRgb = doDecontam ? new Uint8ClampedArray(pix) : null;
+
+            if (doDecontam) {
+                const searchR = 4;
+                for (let y = 0; y < h; y++) {
+                    for (let x = 0; x < w; x++) {
+                        const pos = y * w + x;
+                        const alpha = finalMaskPix[pos * 4];
+                        // Только на переходной границе (где альфа от 15 до 245)
+                        if (alpha > 15 && alpha < 245) {
+                            let sumR = 0, sumG = 0, sumB = 0, count = 0;
+                            for (let dy = -searchR; dy <= searchR; dy++) {
+                                const ny = y + dy;
+                                if (ny < 0 || ny >= h) continue;
+                                for (let dx = -searchR; dx <= searchR; dx++) {
+                                    const nx = x + dx;
+                                    if (nx < 0 || nx >= w) continue;
+                                    const nPos = ny * w + nx;
+                                    // Берем цвет только из уверенно непрозрачной внутренней части человека
+                                    if (finalMaskPix[nPos * 4] >= 248) {
+                                        const nIdx = nPos * 4;
+                                        sumR += pix[nIdx];
+                                        sumG += pix[nIdx + 1];
+                                        sumB += pix[nIdx + 2];
+                                        count++;
+                                    }
+                                }
+                            }
+                            if (count > 0) {
+                                const idx = pos * 4;
+                                cleanRgb[idx] = Math.round(sumR / count);
+                                cleanRgb[idx + 1] = Math.round(sumG / count);
+                                cleanRgb[idx + 2] = Math.round(sumB / count);
+                            }
+                        }
+                    }
+                }
+            }
+
+            // 3. Применение светокоррекции (тени, баланс белого, яркость, контраст)
+            const shadowLift = parseInt(shadowLiftRange.value, 10) / 100;
+            const gamma = 1.0 - shadowLift * 0.55;
+            const tempShift = parseInt(tempRange.value, 10) * 1.1;
             const brightFactor = parseInt(brightRange.value, 10) / 100;
             const contrastFactor = parseInt(contrastRange.value, 10) / 100;
             const isGray = grayscaleCheck.checked;
+            const srcBuffer = doDecontam ? cleanRgb : pix;
 
             for (let i = 0; i < pix.length; i += 4) {
-                let r = pix[i];
-                let g = pix[i + 1];
-                let b = pix[i + 2];
+                let r = srcBuffer[i];
+                let g = srcBuffer[i + 1];
+                let b = srcBuffer[i + 2];
 
-                // 1. Осветление теней (гамма)
                 if (shadowLift > 0) {
                     r = 255 * Math.pow(r / 255, gamma);
                     g = 255 * Math.pow(g / 255, gamma);
                     b = 255 * Math.pow(b / 255, gamma);
                 }
 
-                // 2. Баланс белого (коррекция желтизны/синевы)
                 if (tempShift !== 0) {
                     r += tempShift;
                     b -= tempShift;
                 }
 
-                // 3. Яркость и контраст
                 r = ((r / 255 - 0.5) * contrastFactor + 0.5) * 255 * brightFactor;
                 g = ((g / 255 - 0.5) * contrastFactor + 0.5) * 255 * brightFactor;
                 b = ((b / 255 - 0.5) * contrastFactor + 0.5) * 255 * brightFactor;
@@ -1448,15 +1676,13 @@
                 pix[i] = r;
                 pix[i + 1] = g;
                 pix[i + 2] = b;
-                // Применяем альфа-маску (если фон удалялся или редактировался кистью)
-                pix[i + 3] = maskPix[i];
+                pix[i + 3] = (selectedBgColor === 'original' && !hasCutout) ? 255 : finalMaskPix[i];
             }
 
             composedPersonCtx.putImageData(imgData, 0, 0);
             renderDocCanvas(true);
         }
 
-        // Форматы и масштабирование
         docFormat.addEventListener('change', () => {
             const fmt = FORMATS[docFormat.value];
             docCanvas.width = fmt.wPx;
@@ -1490,7 +1716,6 @@
             renderDocCanvas(true);
         });
 
-        // Перевод координат клика на холсте документа в координаты исходного фото (для ручной кисти маски)
         function canvasToImageCoords(canvasX, canvasY) {
             const w = docCanvas.width;
             const h = docCanvas.height;
@@ -1524,21 +1749,28 @@
             };
         }
 
-        function paintMaskAt(canvasX, canvasY) {
-            const imgPt = canvasToImageCoords(canvasX, canvasY);
-            const brushPx = parseInt(brushSizeRange.value, 10) / imgPt.scale;
+        let lastBrushPt = null;
+
+        function paintMaskStroke(fromPt, toPt) {
+            const p1 = canvasToImageCoords(fromPt.x, fromPt.y);
+            const p2 = canvasToImageCoords(toPt.x, toPt.y);
+            const brushPx = parseInt(brushSizeRange.value, 10) / p2.scale;
 
             alphaMaskCtx.save();
             alphaMaskCtx.lineCap = 'round';
             alphaMaskCtx.lineJoin = 'round';
+            alphaMaskCtx.strokeStyle = (pointerMode === 'erase') ? '#000000' : '#ffffff';
             alphaMaskCtx.fillStyle = (pointerMode === 'erase') ? '#000000' : '#ffffff';
+            alphaMaskCtx.lineWidth = brushPx;
+
             alphaMaskCtx.beginPath();
-            alphaMaskCtx.arc(imgPt.x, imgPt.y, brushPx / 2, 0, Math.PI * 2);
-            alphaMaskCtx.fill();
+            alphaMaskCtx.moveTo(p1.x, p1.y);
+            alphaMaskCtx.lineTo(p2.x, p2.y);
+            alphaMaskCtx.stroke();
             alphaMaskCtx.restore();
 
             hasCutout = true;
-            rebuildComposedPerson();
+            schedulePersonRebuild();
         }
 
         docCanvas.addEventListener('mousedown', (e) => {
@@ -1549,7 +1781,9 @@
                 dragStartX = pos.x - offsetX;
                 dragStartY = pos.y - offsetY;
             } else {
-                paintMaskAt(pos.x, pos.y);
+                pushMaskHistory();
+                lastBrushPt = pos;
+                paintMaskStroke(pos, pos);
             }
         });
 
@@ -1560,13 +1794,15 @@
                 offsetX = pos.x - dragStartX;
                 offsetY = pos.y - dragStartY;
                 renderDocCanvas(true);
-            } else {
-                paintMaskAt(pos.x, pos.y);
+            } else if (lastBrushPt) {
+                paintMaskStroke(lastBrushPt, pos);
+                lastBrushPt = pos;
             }
         });
 
         window.addEventListener('mouseup', () => {
             isPointerDown = false;
+            lastBrushPt = null;
         });
 
         docCanvas.addEventListener('touchstart', (e) => {
@@ -1577,7 +1813,9 @@
                 dragStartX = pos.x - offsetX;
                 dragStartY = pos.y - offsetY;
             } else {
-                paintMaskAt(pos.x, pos.y);
+                pushMaskHistory();
+                lastBrushPt = pos;
+                paintMaskStroke(pos, pos);
             }
         }, { passive: false });
 
@@ -1589,23 +1827,23 @@
                 offsetX = pos.x - dragStartX;
                 offsetY = pos.y - dragStartY;
                 renderDocCanvas(true);
-            } else {
-                paintMaskAt(pos.x, pos.y);
+            } else if (lastBrushPt) {
+                paintMaskStroke(lastBrushPt, pos);
+                lastBrushPt = pos;
             }
         }, { passive: false });
 
         window.addEventListener('touchend', () => {
             isPointerDown = false;
+            lastBrushPt = null;
         });
 
-        // Финальная отрисовка кадра: фон + вырезанный человек + разметка
         function renderDocCanvas(withGuides) {
             if (!originalImg) return;
             const w = docCanvas.width;
             const h = docCanvas.height;
 
             ctx.save();
-            // Заливаем выбранный студийный фон
             ctx.fillStyle = (selectedBgColor === 'original') ? '#ffffff' : selectedBgColor;
             ctx.fillRect(0, 0, w, h);
 
@@ -1616,12 +1854,7 @@
             ctx.translate(w / 2 + offsetX, h / 2 + offsetY);
             ctx.rotate(angleRad);
             ctx.scale(totalScale, totalScale);
-
-            if (selectedBgColor === 'original' && !hasCutout) {
-                ctx.drawImage(composedPersonCanvas, -originalImg.width / 2, -originalImg.height / 2);
-            } else {
-                ctx.drawImage(composedPersonCanvas, -originalImg.width / 2, -originalImg.height / 2);
-            }
+            ctx.drawImage(composedPersonCanvas, -originalImg.width / 2, -originalImg.height / 2);
             ctx.restore();
 
             if (withGuides && showGuideCheck.checked) {
@@ -1662,7 +1895,6 @@
             ctx.restore();
         }
 
-        // Скачивание 1 чистого фото (300 DPI)
         downloadSingleBtn.addEventListener('click', function() {
             if (!originalImg) return;
             renderDocCanvas(false);
@@ -1673,7 +1905,6 @@
             renderDocCanvas(true);
         });
 
-        // Скачивание листа 10 × 15 см (1772 × 1181 px при 300 DPI)
         downloadSheetBtn.addEventListener('click', function() {
             if (!originalImg) return;
             renderDocCanvas(false);
@@ -1724,6 +1955,9 @@
             originalImg = null;
             hasCutout = false;
             photoInput.value = '';
+            maskUndoStack = [];
+            maskRedoStack = [];
+            updateHistoryButtons();
             editorWrap.style.display = 'none';
             placeholderBox.style.display = 'block';
             segStatusPill.style.display = 'none';
