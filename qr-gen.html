@@ -13,12 +13,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 
-    <title>Генератор QR-кодов онлайн бесплатно — создать QR код на ссылку, Wi-Fi и визитку</title>
-    <meta name="description" content="Бесплатный генератор QR-кодов онлайн без регистрации: создать куар-код для ссылки, текста, Wi-Fi, визитки vCard, телефона и почты. Выбор цвета и скачивание в PNG и векторном SVG для печати.">
-    <meta name="keywords" content="генератор qr кодов, создать qr код онлайн бесплатно, qr код для wifi, сделать куар код на ссылку, qr код визитка vcard, скачать qr код в svg, генератор куар кода">
+    <title>Генератор QR-кодов онлайн бесплатно — с логотипом, для оплаты ГОСТ, ВК, Telegram, MAX</title>
+    <meta name="description" content="Бесплатный генератор QR-кодов онлайн без регистрации: создать QR-код для ссылки, ВКонтакте, Telegram, MAX, оплаты по реквизитам (ГОСТ Р 56042-2014), Wi-Fi, визитки vCard, телефона, SMS и почты. Логотип в центре, стиль точек и скачивание в PNG, JPG, SVG и PDF.">
+    <meta name="keywords" content="генератор qr кодов, создать qr код онлайн бесплатно, qr код для оплаты по реквизитам, qr код с логотипом, qr код вконтакте, qr код telegram, qr код max, qr код для wifi, скачать qr код в svg и pdf">
 
-    <meta property="og:title" content="Генератор QR-кодов онлайн бесплатно (PNG и векторный SVG)">
-    <meta property="og:description" content="Мгновенное создание QR-кодов для ссылок, Wi-Fi, визиток и контактов с выбором цвета и скачиванием для печати.">
+    <meta property="og:title" content="Генератор QR-кодов онлайн — с логотипом, стилем точек и оплатой по ГОСТ">
+    <meta property="og:description" content="Мгновенное создание QR-кодов для ссылок, мессенджеров (ВК, Telegram, MAX), оплаты по реквизитам, Wi-Fi и визиток. Скачивание в PNG, JPG, SVG и PDF.">
     <meta property="og:type" content="website">
 
     <script type="application/ld+json">
@@ -27,10 +27,10 @@
       "@graph": [
         {
           "@type": "WebApplication",
-          "name": "Генератор QR-кодов онлайн",
+          "name": "Генератор QR-кодов онлайн с логотипом и оплатой по ГОСТ",
           "applicationCategory": "UtilityApplication",
           "operatingSystem": "Web Browser",
-          "description": "Бесплатный браузерный инструмент для генерации QR-кодов (ссылки, Wi-Fi, визитки vCard, контакты) с экспортом в PNG и векторный SVG.",
+          "description": "Бесплатный браузерный инструмент для создания QR-кодов (ссылки, мессенджеры, оплата ГОСТ Р 56042-2014, Wi-Fi, визитки vCard, контакты) с логотипом, выбором стиля модулей и экспортом в PNG, JPG, SVG и PDF.",
           "offers": {
             "@type": "Offer",
             "price": "0",
@@ -42,18 +42,26 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Имеет ли созданный QR-код срок действия?",
+              "name": "Как создать QR-код для оплаты по реквизитам в банке (ЖКХ, госуслуги, ИП)?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Нет, статические QR-коды не имеют срока действия, работают бессрочно и без ограничений по количеству сканирований, так как все данные зашиты напрямую в сам код."
+                "text": "Выберите вкладку «Оплата (ГОСТ)», заполните наименование получателя, расчётный счёт, банк, БИК, корр. счёт, ИНН, КПП (при наличии), сумму и назначение платежа. Код формируется по стандарту ГОСТ Р 56042-2014 (ST00012) и обычно распознаётся российскими банковскими приложениями."
               }
             },
             {
               "@type": "Question",
-              "name": "В каком формате лучше скачивать QR-код для печати на визитках и баннерах?",
+              "name": "Можно ли добавить логотип в центр QR-кода?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Для типографии, визиток, наклеек и плакатов лучше выбирать векторный формат SVG — он масштабируется до любого размера без потери четкости."
+                "text": "Да, загрузите файл PNG или JPG в блоке «Логотип в центре». При загрузке логотипа уровень коррекции ошибок автоматически повышается до H (30%), чтобы код надёжно считывался камерой."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "В каком формате лучше скачивать QR-код для печати?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Для типографии, визиток, наклеек и плакатов лучше выбирать векторный SVG или PDF — они масштабируются до любого размера без потери чёткости."
               }
             }
           ]
@@ -62,8 +70,9 @@
     }
     </script>
 
-    <!-- Компактная библиотека генерации QR-кодов (поддерживает Canvas PNG и векторный SVG) -->
+    <!-- Библиотека генерации QR-кодов и библиотека сборки PDF в браузере -->
     <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous"></script>
 
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -76,6 +85,7 @@
             --primary-hover: #1D4ED8;
             --primary-soft: rgba(37, 99, 235, 0.10);
             --accent-emerald: #059669;
+            --accent-orange: #EA580C;
             --accent-purple: #7C3AED;
             --border-color: #E2E8F0;
             --card-bg: #FFFFFF;
@@ -93,6 +103,7 @@
             --primary-hover: #60A5FA;
             --primary-soft: rgba(59, 130, 246, 0.16);
             --accent-emerald: #10B981;
+            --accent-orange: #F97316;
             --accent-purple: #A78BFA;
             --border-color: #1E293B;
             --card-bg: #1E293B;
@@ -259,7 +270,7 @@
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1220px;
             margin: 18px auto 40px;
             padding: 0 16px;
             width: 100%;
@@ -295,7 +306,7 @@
             font-size: 14px;
             color: var(--text-muted);
             margin-bottom: 20px;
-            max-width: 820px;
+            max-width: 860px;
         }
 
         .workspace-card {
@@ -314,7 +325,7 @@
             align-items: start;
         }
 
-        @media (max-width: 880px) {
+        @media (max-width: 900px) {
             .qr-grid {
                 grid-template-columns: 1fr;
             }
@@ -332,8 +343,13 @@
 
         .type-tabs {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 6px;
+        }
+        @media (max-width: 560px) {
+            .type-tabs {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         .type-tab {
@@ -355,6 +371,34 @@
             background: var(--accent-purple);
             color: #FFFFFF;
             border-color: var(--accent-purple);
+        }
+
+        .sub-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .sub-tab {
+            padding: 6px 12px;
+            border-radius: 99px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .sub-tab.active {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+        }
+
+        .section-divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: 2px 0;
         }
 
         .control-group {
@@ -402,10 +446,13 @@
             .two-col { grid-template-columns: 1fr; }
         }
 
-        .color-pair {
+        .three-col {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        @media (max-width: 560px) {
+            .three-col { grid-template-columns: 1fr; }
         }
 
         .color-box {
@@ -418,16 +465,44 @@
             padding: 6px 10px;
         }
         .color-box input[type="color"] {
-            width: 34px;
-            height: 28px;
+            width: 32px;
+            height: 26px;
             border: none;
             background: transparent;
             cursor: pointer;
+            flex-shrink: 0;
         }
         .color-box span {
             font-size: 12px;
             font-weight: 600;
             color: var(--text-main);
+            white-space: nowrap;
+        }
+
+        .logo-upload-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .file-upload-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 14px;
+            background-color: var(--primary-soft);
+            border: 1.5px dashed var(--primary);
+            border-radius: 8px;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 12.5px;
+            cursor: pointer;
+            transition: background-color 0.15s;
+        }
+        .file-upload-btn:hover {
+            background-color: rgba(37, 99, 235, 0.18);
         }
 
         .range-header {
@@ -448,6 +523,12 @@
             cursor: pointer;
         }
 
+        .hint-inline {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
         /* ЗОНА ПРЕДПРОСМОТРА */
         .preview-card {
             background-color: var(--canvas-bg);
@@ -458,12 +539,14 @@
             flex-direction: column;
             align-items: center;
             gap: 16px;
+            position: sticky;
+            top: 120px;
         }
 
         .qr-frame {
             background: #ffffff;
             padding: 16px;
-            border-radius: 12px;
+            border-radius: 14px;
             box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
             display: flex;
             align-items: center;
@@ -477,9 +560,9 @@
             display: block;
         }
 
-        .btn-stack {
-            display: flex;
-            flex-direction: column;
+        .export-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
             gap: 8px;
             width: 100%;
         }
@@ -489,18 +572,17 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
-            padding: 12px 18px;
+            padding: 11px 14px;
             background-color: var(--accent-purple);
             color: #FFFFFF;
             border-radius: 10px;
             font-weight: 700;
-            font-size: 12.5px;
+            font-size: 12px;
             text-transform: uppercase;
             letter-spacing: 0.4px;
             border: none;
             cursor: pointer;
             text-decoration: none;
-            width: 100%;
             transition: opacity 0.18s;
         }
         .btn:hover {
@@ -509,6 +591,12 @@
 
         .btn-emerald {
             background-color: var(--accent-emerald);
+        }
+        .btn-primary {
+            background-color: var(--primary);
+        }
+        .btn-orange {
+            background-color: var(--accent-orange);
         }
 
         .btn-outline {
@@ -738,9 +826,9 @@
             <span>Генератор QR-кодов</span>
         </div>
 
-        <h1 class="page-title">📱 Генератор QR-кодов онлайн (PNG и векторный SVG)</h1>
+        <h1 class="page-title">📱 Генератор QR-кодов онлайн (логотип, стиль, ГОСТ-оплата)</h1>
         <p class="page-subtitle">
-            Создайте бессрочный QR-код для ссылки на сайт, соцсети, быстрого подключения к Wi-Fi, визитки контакта или номера телефона. Работает мгновенно в браузере без ограничений по сканированиям.
+            Создавайте QR-коды для ссылок, ВКонтакте, Telegram, MAX, оплаты по реквизитам (ГОСТ Р 56042-2014), Wi-Fi, визиток и контактов. Выбирайте форму точек, цвета, вставляйте логотип и скачивайте в PNG, JPG, SVG или PDF.
         </p>
 
         <!-- РАБОЧАЯ ОБЛАСТЬ -->
@@ -750,13 +838,14 @@
                 <!-- ПАНЕЛЬ ВВОДА ДАННЫХ И ОФОРМЛЕНИЯ -->
                 <div class="controls-box">
                     <div class="control-group">
-                        <label>1. Что зашифровать в QR-код</label>
+                        <label>1. Тип QR-кода</label>
                         <div class="type-tabs" id="typeTabs">
                             <button type="button" class="type-tab active" data-type="url">🔗 Ссылка / Текст</button>
+                            <button type="button" class="type-tab" data-type="msg">💬 Мессенджер</button>
+                            <button type="button" class="type-tab" data-type="pay">🏦 Оплата (ГОСТ)</button>
                             <button type="button" class="type-tab" data-type="wifi">📶 Wi-Fi</button>
                             <button type="button" class="type-tab" data-type="vcard">👤 Визитка</button>
-                            <button type="button" class="type-tab" data-type="phone">📞 Телефон</button>
-                            <button type="button" class="type-tab" data-type="geo">📍 Карта</button>
+                            <button type="button" class="type-tab" data-type="contact">📞 Тел / SMS / Почта</button>
                         </div>
                     </div>
 
@@ -764,6 +853,73 @@
                     <div id="fields-url" class="control-group">
                         <label for="inUrl">Ссылка на сайт или любой текст</label>
                         <textarea id="inUrl" rows="3" placeholder="Например: https://example.com"></textarea>
+                    </div>
+
+                    <!-- ПОЛЯ: МЕССЕНДЖЕРЫ -->
+                    <div id="fields-msg" style="display: none; flex-direction: column; gap: 10px;">
+                        <div class="control-group">
+                            <label>Выберите площадку</label>
+                            <div class="sub-tabs" id="msgTabs">
+                                <button type="button" class="sub-tab active" data-msg="vk">ВКонтакте</button>
+                                <button type="button" class="sub-tab" data-msg="tg">Telegram</button>
+                                <button type="button" class="sub-tab" data-msg="max">MAX</button>
+                                <button type="button" class="sub-tab" data-msg="wa">WhatsApp</button>
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label for="msgInput" id="msgLabel">Логин, ID или ссылка ВКонтакте</label>
+                            <input type="text" id="msgInput" placeholder="Например: my_group или https://vk.com/my_group">
+                            <span class="hint-inline" id="msgHint">Можно ввести просто короткое имя (ник) — ссылка соберётся автоматически.</span>
+                        </div>
+                    </div>
+
+                    <!-- ПОЛЯ: ОПЛАТА ПО ГОСТ Р 56042-2014 -->
+                    <div id="fields-pay" style="display: none; flex-direction: column; gap: 10px;">
+                        <div class="hint-inline" style="background: var(--primary-soft); padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(37,99,235,0.2);">
+                            Стандарт <strong>ГОСТ Р 56042-2014 (ST00012)</strong> для оплаты квитанций в госучреждениях, ЖКХ, детсадах, ИП и ООО через банковские приложения РФ.
+                        </div>
+                        <div class="control-group">
+                            <label for="payName">Получатель платежа</label>
+                            <input type="text" id="payName" placeholder="Например: ИП Иванов Иван Иванович">
+                        </div>
+                        <div class="two-col">
+                            <div class="control-group">
+                                <label for="payAcc">Расчётный счёт (20 цифр)</label>
+                                <input type="text" id="payAcc" placeholder="40802810...">
+                            </div>
+                            <div class="control-group">
+                                <label for="payBank">Наименование банка</label>
+                                <input type="text" id="payBank" placeholder="Например: ПАО Сбербанк">
+                            </div>
+                        </div>
+                        <div class="two-col">
+                            <div class="control-group">
+                                <label for="payBic">БИК банка (9 цифр)</label>
+                                <input type="text" id="payBic" placeholder="044525225">
+                            </div>
+                            <div class="control-group">
+                                <label for="payCorresp">Корр. счёт (20 цифр)</label>
+                                <input type="text" id="payCorresp" placeholder="30101810...">
+                            </div>
+                        </div>
+                        <div class="three-col">
+                            <div class="control-group">
+                                <label for="payInn">ИНН получателя</label>
+                                <input type="text" id="payInn" placeholder="10 или 12 цифр">
+                            </div>
+                            <div class="control-group">
+                                <label for="payKpp">КПП (если есть)</label>
+                                <input type="text" id="payKpp" placeholder="9 цифр">
+                            </div>
+                            <div class="control-group">
+                                <label for="paySum">Сумма (₽, опц.)</label>
+                                <input type="number" id="paySum" min="0" step="0.01" placeholder="Напр.: 1500">
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label for="payPurpose">Назначение платежа</label>
+                            <input type="text" id="payPurpose" placeholder="Например: Оплата по договору №12 от 01.10.2026">
+                        </div>
                     </div>
 
                     <!-- ПОЛЯ: WI-FI -->
@@ -810,30 +966,79 @@
                         </div>
                     </div>
 
-                    <!-- ПОЛЯ: ТЕЛЕФОН -->
-                    <div id="fields-phone" style="display: none;" class="control-group">
-                        <label for="inPhone">Номер телефона для звонка</label>
-                        <input type="tel" id="inPhone" placeholder="Например: +7 900 000-00-00">
+                    <!-- ПОЛЯ: ТЕЛЕФОН / SMS / E-MAIL -->
+                    <div id="fields-contact" style="display: none; flex-direction: column; gap: 10px;">
+                        <div class="control-group">
+                            <label>Действие при сканировании</label>
+                            <div class="sub-tabs" id="contactTabs">
+                                <button type="button" class="sub-tab active" data-ct="phone">📞 Звонок</button>
+                                <button type="button" class="sub-tab" data-ct="sms">✉️ SMS</button>
+                                <button type="button" class="sub-tab" data-ct="email">📧 E-mail</button>
+                            </div>
+                        </div>
+
+                        <div id="ct-phone-box" class="control-group">
+                            <label for="inPhone">Номер телефона</label>
+                            <input type="tel" id="inPhone" placeholder="Например: +7 900 000-00-00">
+                        </div>
+
+                        <div id="ct-sms-box" style="display: none; flex-direction: column; gap: 8px;">
+                            <div class="control-group">
+                                <label for="smsPhone">Номер получателя SMS</label>
+                                <input type="tel" id="smsPhone" placeholder="Например: +7 900 000-00-00">
+                            </div>
+                            <div class="control-group">
+                                <label for="smsText">Текст сообщения</label>
+                                <input type="text" id="smsText" placeholder="Например: Здравствуйте, хочу уточнить...">
+                            </div>
+                        </div>
+
+                        <div id="ct-email-box" style="display: none; flex-direction: column; gap: 8px;">
+                            <div class="control-group">
+                                <label for="mailTo">Адрес электронной почты</label>
+                                <input type="email" id="mailTo" placeholder="Например: info@example.com">
+                            </div>
+                            <div class="control-group">
+                                <label for="mailSubj">Тема письма</label>
+                                <input type="text" id="mailSubj" placeholder="Например: Заявка с сайта">
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- ПОЛЯ: КООРДИНАТЫ -->
-                    <div id="fields-geo" style="display: none;" class="two-col">
+                    <div class="section-divider"></div>
+
+                    <!-- ДИЗАЙН И СТИЛЬ -->
+                    <div class="two-col">
                         <div class="control-group">
-                            <label for="geoLat">Широта</label>
-                            <input type="text" id="geoLat" placeholder="Например: 55.7558">
+                            <label for="qrStyle">2. Стиль модулей («пикселей»)</label>
+                            <select id="qrStyle">
+                                <option value="square" selected>Классические квадраты</option>
+                                <option value="rounded">Скруглённые квадраты</option>
+                                <option value="dots">Точки (кружки)</option>
+                            </select>
                         </div>
+
                         <div class="control-group">
-                            <label for="geoLon">Долгота</label>
-                            <input type="text" id="geoLon" placeholder="Например: 37.6173">
+                            <label for="qrErrLevel">Уровень коррекции ошибок</label>
+                            <select id="qrErrLevel">
+                                <option value="L">L — 7% (компактный)</option>
+                                <option value="M" selected>M — 15% (стандарт)</option>
+                                <option value="Q">Q — 25% (высокая)</option>
+                                <option value="H">H — 30% (для логотипа и печати)</option>
+                            </select>
                         </div>
                     </div>
 
                     <div class="control-group">
-                        <label>2. Цвета QR-кода</label>
-                        <div class="color-pair">
+                        <label>3. Цвета кода, угловых глаз и фона</label>
+                        <div class="three-col">
                             <div class="color-box">
                                 <input type="color" id="qrFgColor" value="#0f172a">
                                 <span>Цвет кода</span>
+                            </div>
+                            <div class="color-box">
+                                <input type="color" id="qrEyeColor" value="#0f172a">
+                                <span>Цвет глаз</span>
                             </div>
                             <div class="color-box">
                                 <input type="color" id="qrBgColor" value="#ffffff">
@@ -842,40 +1047,42 @@
                         </div>
                     </div>
 
-                    <div class="two-col">
-                        <div class="control-group">
-                            <div class="range-header">
-                                <label>Размер PNG</label>
-                                <span class="range-value" id="qrSizeVal">500 px</span>
-                            </div>
-                            <input type="range" id="qrSizeRange" min="200" max="1000" step="50" value="500">
+                    <div class="control-group">
+                        <label>4. Логотип в центре (необязательно)</label>
+                        <div class="logo-upload-row">
+                            <label class="file-upload-btn" for="logoInput">
+                                🖼️ Загрузить логотип (PNG / JPG)
+                            </label>
+                            <input type="file" id="logoInput" accept="image/*" style="display: none;">
+                            <button type="button" class="btn btn-outline" id="clearLogoBtn" style="display: none; padding: 8px 12px; font-size: 11px;">Убрать</button>
                         </div>
+                        <span class="hint-inline">При добавлении логотипа коррекция ошибок автоматически повышается до H (30%).</span>
+                    </div>
 
-                        <div class="control-group">
-                            <label for="qrErrLevel">Устойчивость к повреждениям</label>
-                            <select id="qrErrLevel">
-                                <option value="L">L — 7% (компактный код)</option>
-                                <option value="M" selected>M — 15% (стандарт)</option>
-                                <option value="Q">Q — 25% (высокая)</option>
-                                <option value="H">H — 30% (для улицы и печати)</option>
-                            </select>
+                    <div class="control-group">
+                        <div class="range-header">
+                            <label>Размер экспорта (PNG / JPG)</label>
+                            <span class="range-value" id="qrSizeVal">600 px</span>
                         </div>
+                        <input type="range" id="qrSizeRange" min="250" max="1200" step="50" value="600">
                     </div>
                 </div>
 
-                <!-- ПРЕДПРОСМОТР И КНОПКИ СКАЧИВАНИЯ -->
+                <!-- ПРЕДПРОСМОТР И ЭКСПОРТ -->
                 <div class="preview-card">
                     <div class="qr-frame" id="qrFrame">
-                        <canvas id="qrCanvas" width="320" height="320"></canvas>
+                        <canvas id="qrCanvas" width="360" height="360"></canvas>
                     </div>
 
                     <div style="font-size: 12px; color: var(--text-muted); text-align: center;" id="qrStatusText">
-                        Введите данные слева — QR-код обновляется мгновенно
+                        Код обновляется мгновенно при изменении данных и стиля
                     </div>
 
-                    <div class="btn-stack">
-                        <button type="button" class="btn btn-emerald" id="downloadPngBtn">⬇️ Скачать PNG (для соцсетей и экранов)</button>
-                        <button type="button" class="btn" id="downloadSvgBtn">⬇️ Скачать SVG (вектор для печати)</button>
+                    <div class="export-grid">
+                        <button type="button" class="btn btn-emerald" id="downloadPngBtn">⬇️ PNG</button>
+                        <button type="button" class="btn btn-primary" id="downloadJpgBtn">⬇️ JPG</button>
+                        <button type="button" class="btn" id="downloadSvgBtn">⬇️ SVG (вектор)</button>
+                        <button type="button" class="btn btn-orange" id="downloadPdfBtn">⬇️ PDF</button>
                     </div>
                 </div>
 
@@ -884,15 +1091,16 @@
 
         <!-- SEO-БЛОК -->
         <section class="info-banner-card">
-            <h2>Где используют статические QR-коды</h2>
+            <h2>Возможности генератора QR-кодов</h2>
             <ul>
-                <li><strong>Ссылки на сайт, соцсети и отзывы:</strong> разместите куар-код на стойке администратора, визитках, чеках или рекламных листовках.</li>
-                <li><strong>Wi-Fi для гостей и клиентов:</strong> посетители кафе, студии или офиса просто наводят камеру смартфона и подключаются к вашей сети без ручного ввода сложного пароля.</li>
-                <li><strong>Электронная визитка vCard:</strong> при сканировании телефон автоматически предлагает сохранить ваше имя, номер телефона, почту и название компании в записную книжку.</li>
+                <li><strong>Оплата по реквизитам (ГОСТ Р 56042-2014):</strong> удобный формат <code>ST00012</code> для квитанций ЖКХ, детских садов, госучреждений, ИП и ООО — сумма автоматически переводится в копейки, а код обычно считывается любым российским банковским приложением.</li>
+                <li><strong>Мессенджеры и соцсети:</strong> быстрое создание QR-кодов для ВКонтакте, Telegram, MAX и WhatsApp без ручного набора длинных адресов.</li>
+                <li><strong>Уникальный дизайн и логотип:</strong> выбор формы точек (квадраты, скруглённые, кружки), настройка цвета угловых квадратов и вставка вашего логотипа в центр с белой подложкой.</li>
+                <li><strong>Экспорт в 4 формата:</strong> PNG и JPG подходят для соцсетей, мессенджеров и экранов, а векторный SVG и PDF — для печати на визитках, табличках и баннерах без потери резкости.</li>
             </ul>
-            <h3>Чем отличается скачивание в PNG и SVG</h3>
+            <h3>Конфиденциальность</h3>
             <p style="margin-bottom: 0;">
-                Формат <strong>PNG</strong> подходит для вставки в презентации, посты и рассылки, а векторный <strong>SVG</strong> можно растянуть до размеров уличного баннера без потери резкости.
+                Все QR-коды генерируются локально в памяти вашего браузера без отправки реквизитов, контактов и логотипов на внешние серверы.
             </p>
         </section>
 
@@ -910,7 +1118,7 @@
 
             <div class="footer-column">
                 <h4>Навигация и документы</h4>
-                <button class="btn btn-outline" onclick="openPagesModal()" style="margin-bottom: 12px; color: #FFFFFF; border-color: rgba(255,255,255,0.25);">
+                <button class="btn btn-outline" onclick="openPagesModal()" style="margin-bottom: 12px; color: #FFFFFF; border-color: rgba(255,255,255,0.25); width: 100%;">
                     🗂 Открыть полный каталог ▾
                 </button>
                 <a href="index.html">Главная страница портала</a>
@@ -1002,18 +1210,31 @@
         });
 
         let activeType = 'url';
+        let activeMsg = 'vk';
+        let activeContact = 'phone';
+        let logoImg = null;
+
         const typeTabs = document.getElementById('typeTabs');
+        const msgTabs = document.getElementById('msgTabs');
+        const contactTabs = document.getElementById('contactTabs');
+
         const qrCanvas = document.getElementById('qrCanvas');
         const qrCtx = qrCanvas.getContext('2d');
         const qrFrame = document.getElementById('qrFrame');
         const qrStatusText = document.getElementById('qrStatusText');
 
+        const qrStyle = document.getElementById('qrStyle');
+        const qrErrLevel = document.getElementById('qrErrLevel');
         const qrFgColor = document.getElementById('qrFgColor');
+        const qrEyeColor = document.getElementById('qrEyeColor');
         const qrBgColor = document.getElementById('qrBgColor');
         const qrSizeRange = document.getElementById('qrSizeRange');
         const qrSizeVal = document.getElementById('qrSizeVal');
-        const qrErrLevel = document.getElementById('qrErrLevel');
 
+        const logoInput = document.getElementById('logoInput');
+        const clearLogoBtn = document.getElementById('clearLogoBtn');
+
+        // Переключение основных вкладок
         typeTabs.addEventListener('click', (e) => {
             const tab = e.target.closest('.type-tab');
             if (!tab) return;
@@ -1021,17 +1242,119 @@
             tab.classList.add('active');
             activeType = tab.getAttribute('data-type');
 
-            ['url', 'wifi', 'vcard', 'phone', 'geo'].forEach(key => {
+            ['url', 'msg', 'pay', 'wifi', 'vcard', 'contact'].forEach(key => {
                 const el = document.getElementById(`fields-${key}`);
-                if (el) el.style.display = (key === activeType) ? (key === 'geo' ? 'grid' : 'flex') : 'none';
+                if (el) el.style.display = (key === activeType) ? 'flex' : 'none';
             });
-
             renderQr();
         });
 
+        // Переключение мессенджеров
+        msgTabs.addEventListener('click', (e) => {
+            const tab = e.target.closest('.sub-tab');
+            if (!tab) return;
+            msgTabs.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            activeMsg = tab.getAttribute('data-msg');
+
+            const label = document.getElementById('msgLabel');
+            const input = document.getElementById('msgInput');
+            if (activeMsg === 'vk') {
+                label.textContent = 'Логин, ID или ссылка ВКонтакте';
+                input.placeholder = 'Например: my_group или https://vk.com/my_group';
+            } else if (activeMsg === 'tg') {
+                label.textContent = 'Username (без @) или ссылка Telegram';
+                input.placeholder = 'Например: my_channel или https://t.me/my_channel';
+            } else if (activeMsg === 'max') {
+                label.textContent = 'Ссылка на профиль или чат MAX';
+                input.placeholder = 'Например: https://max.ru/...';
+            } else if (activeMsg === 'wa') {
+                label.textContent = 'Номер телефона WhatsApp';
+                input.placeholder = 'Например: 79000000000';
+            }
+            renderQr();
+        });
+
+        // Переключение Телефон / SMS / E-mail
+        contactTabs.addEventListener('click', (e) => {
+            const tab = e.target.closest('.sub-tab');
+            if (!tab) return;
+            contactTabs.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            activeContact = tab.getAttribute('data-ct');
+
+            document.getElementById('ct-phone-box').style.display = (activeContact === 'phone') ? 'flex' : 'none';
+            document.getElementById('ct-sms-box').style.display = (activeContact === 'sms') ? 'flex' : 'none';
+            document.getElementById('ct-email-box').style.display = (activeContact === 'email') ? 'flex' : 'none';
+            renderQr();
+        });
+
+        // Загрузка логотипа в центр
+        logoInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                const img = new Image();
+                img.onload = function() {
+                    logoImg = img;
+                    clearLogoBtn.style.display = 'inline-flex';
+                    qrErrLevel.value = 'H'; // автоматически ставим высокую коррекцию ошибок для логотипа
+                    renderQr();
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        clearLogoBtn.addEventListener('click', () => {
+            logoImg = null;
+            logoInput.value = '';
+            clearLogoBtn.style.display = 'none';
+            renderQr();
+        });
+
+        // Формирование строки данных для QR
         function buildPayload() {
             if (activeType === 'url') {
                 return (document.getElementById('inUrl').value || '').trim() || 'https://example.com';
+            }
+            if (activeType === 'msg') {
+                const raw = (document.getElementById('msgInput').value || '').trim();
+                if (!raw) {
+                    if (activeMsg === 'vk') return 'https://vk.com/';
+                    if (activeMsg === 'tg') return 'https://t.me/';
+                    if (activeMsg === 'max') return 'https://max.ru/';
+                    return 'https://wa.me/79000000000';
+                }
+                if (raw.startsWith('http://') || raw.startsWith('https://')) return raw;
+                const clean = raw.replace(/^@/, '');
+                if (activeMsg === 'vk') return `https://vk.com/${clean}`;
+                if (activeMsg === 'tg') return `https://t.me/${clean}`;
+                if (activeMsg === 'max') return `https://max.ru/${clean}`;
+                return `https://wa.me/${clean.replace(/\D/g, '')}`;
+            }
+            if (activeType === 'pay') {
+                const name = (document.getElementById('payName').value || '').trim() || 'Получатель';
+                const acc = (document.getElementById('payAcc').value || '').replace(/\D/g, '');
+                const bank = (document.getElementById('payBank').value || '').trim();
+                const bic = (document.getElementById('payBic').value || '').replace(/\D/g, '');
+                const corresp = (document.getElementById('payCorresp').value || '').replace(/\D/g, '');
+                const inn = (document.getElementById('payInn').value || '').replace(/\D/g, '');
+                const kpp = (document.getElementById('payKpp').value || '').replace(/\D/g, '');
+                const sumRub = parseFloat(document.getElementById('paySum').value);
+                const purpose = (document.getElementById('payPurpose').value || '').trim();
+
+                const parts = ['ST00012', `Name=${name}`];
+                if (acc) parts.push(`PersonalAcc=${acc}`);
+                if (bank) parts.push(`BankName=${bank}`);
+                if (bic) parts.push(`BIC=${bic}`);
+                if (corresp) parts.push(`CorrespAcc=${corresp}`);
+                if (inn) parts.push(`PayeeINN=${inn}`);
+                if (kpp) parts.push(`KPP=${kpp}`);
+                if (!isNaN(sumRub) && sumRub > 0) parts.push(`Sum=${Math.round(sumRub * 100)}`);
+                if (purpose) parts.push(`Purpose=${purpose}`);
+                return parts.join('|');
             }
             if (activeType === 'wifi') {
                 const ssid = (document.getElementById('wifiSsid').value || '').trim() || 'MyWiFi';
@@ -1046,19 +1369,23 @@
                 const org = (document.getElementById('vcOrg').value || '').trim();
                 return `BEGIN:VCARD\nVERSION:3.0\nFN:${name}\nORG:${org}\nTEL:${phone}\nEMAIL:${email}\nEND:VCARD`;
             }
-            if (activeType === 'phone') {
-                const phone = (document.getElementById('inPhone').value || '').trim() || '+79000000000';
-                return `tel:${phone.replace(/[^\d+]/g, '')}`;
-            }
-            if (activeType === 'geo') {
-                const lat = (document.getElementById('geoLat').value || '').trim() || '55.7558';
-                const lon = (document.getElementById('geoLon').value || '').trim() || '37.6173';
-                return `geo:${lat},${lon}`;
+            if (activeType === 'contact') {
+                if (activeContact === 'phone') {
+                    const phone = (document.getElementById('inPhone').value || '').trim() || '+79000000000';
+                    return `tel:${phone.replace(/[^\d+]/g, '')}`;
+                }
+                if (activeContact === 'sms') {
+                    const phone = (document.getElementById('smsPhone').value || '').replace(/[^\d+]/g, '');
+                    const txt = (document.getElementById('smsText').value || '').trim();
+                    return `smsto:${phone}:${txt}`;
+                }
+                const to = (document.getElementById('mailTo').value || '').trim() || 'info@example.com';
+                const subj = (document.getElementById('mailSubj').value || '').trim();
+                return subj ? `mailto:${to}?subject=${encodeURIComponent(subj)}` : `mailto:${to}`;
             }
             return 'https://example.com';
         }
 
-        // Кодирование UTF-8 для корректной работы кириллицы в QR-коде
         function toUtf8BytesString(str) {
             const bytes = new TextEncoder().encode(str);
             let out = '';
@@ -1076,6 +1403,25 @@
             return qr;
         }
 
+        function isFinderEye(row, col, count) {
+            const topLeft = row < 7 && col < 7;
+            const topRight = row < 7 && col >= count - 7;
+            const bottomLeft = row >= count - 7 && col < 7;
+            return topLeft || topRight || bottomLeft;
+        }
+
+        function drawRoundedRect(ctx, x, y, w, h, r) {
+            const rad = Math.min(r, w / 2, h / 2);
+            ctx.beginPath();
+            ctx.moveTo(x + rad, y);
+            ctx.arcTo(x + w, y, x + w, y + h, rad);
+            ctx.arcTo(x + w, y + h, x, y + h, rad);
+            ctx.arcTo(x, y + h, x, y, rad);
+            ctx.arcTo(x, y, x + w, y, rad);
+            ctx.closePath();
+            ctx.fill();
+        }
+
         function renderQr() {
             if (typeof qrcode === 'undefined') {
                 qrStatusText.textContent = 'Библиотека генерации QR не загружена. Проверьте подключение к сети.';
@@ -1089,35 +1435,67 @@
 
                 const marginModules = 2;
                 const cellSize = size / (count + marginModules * 2);
+                const styleMode = qrStyle.value;
+                const fg = qrFgColor.value;
+                const eyeColor = qrEyeColor.value;
+                const bg = qrBgColor.value;
 
                 qrCanvas.width = size;
                 qrCanvas.height = size;
-                qrFrame.style.backgroundColor = qrBgColor.value;
+                qrFrame.style.backgroundColor = bg;
 
-                qrCtx.fillStyle = qrBgColor.value;
+                qrCtx.fillStyle = bg;
                 qrCtx.fillRect(0, 0, size, size);
 
-                qrCtx.fillStyle = qrFgColor.value;
                 for (let row = 0; row < count; row++) {
                     for (let col = 0; col < count; col++) {
-                        if (qr.isDark(row, col)) {
-                            const x = Math.floor((col + marginModules) * cellSize);
-                            const y = Math.floor((row + marginModules) * cellSize);
-                            const w = Math.ceil(cellSize);
-                            qrCtx.fillRect(x, y, w, w);
+                        if (!qr.isDark(row, col)) continue;
+                        const x = (col + marginModules) * cellSize;
+                        const y = (row + marginModules) * cellSize;
+                        const isEye = isFinderEye(row, col, count);
+
+                        qrCtx.fillStyle = isEye ? eyeColor : fg;
+
+                        if (styleMode === 'dots' && !isEye) {
+                            qrCtx.beginPath();
+                            qrCtx.arc(x + cellSize / 2, y + cellSize / 2, cellSize * 0.44, 0, Math.PI * 2);
+                            qrCtx.fill();
+                        } else if (styleMode === 'rounded') {
+                            drawRoundedRect(qrCtx, x + cellSize * 0.04, y + cellSize * 0.04, cellSize * 0.92, cellSize * 0.92, cellSize * 0.30);
+                        } else {
+                            qrCtx.fillRect(Math.floor(x), Math.floor(y), Math.ceil(cellSize), Math.ceil(cellSize));
                         }
                     }
                 }
+
+                // Логотип в центре с белой подложкой
+                if (logoImg) {
+                    const boxSize = size * 0.21;
+                    const bx = (size - boxSize) / 2;
+                    const by = (size - boxSize) / 2;
+                    qrCtx.fillStyle = bg;
+                    drawRoundedRect(qrCtx, bx - 6, by - 6, boxSize + 12, boxSize + 12, 12);
+
+                    const ratio = Math.min(boxSize / logoImg.width, boxSize / logoImg.height);
+                    const drawW = logoImg.width * ratio;
+                    const drawH = logoImg.height * ratio;
+                    qrCtx.drawImage(logoImg, (size - drawW) / 2, (size - drawH) / 2, drawW, drawH);
+                }
+
+                qrStatusText.textContent = 'Код обновлён • Проверьте сканирование камерой перед печатью';
             } catch (err) {
                 console.error(err);
-                qrStatusText.textContent = 'Слишком большой объем текста для одного QR-кода.';
+                qrStatusText.textContent = 'Слишком большой объём данных для одного QR-кода.';
             }
         }
 
         document.querySelectorAll('input, textarea, select').forEach(el => {
-            el.addEventListener('input', renderQr);
+            if (el.id !== 'logoInput') {
+                el.addEventListener('input', renderQr);
+            }
         });
 
+        // Экспорт PNG
         document.getElementById('downloadPngBtn').addEventListener('click', () => {
             renderQr();
             const link = document.createElement('a');
@@ -1126,6 +1504,16 @@
             link.click();
         });
 
+        // Экспорт JPG
+        document.getElementById('downloadJpgBtn').addEventListener('click', () => {
+            renderQr();
+            const link = document.createElement('a');
+            link.download = `qr_${activeType}_${Date.now()}.jpg`;
+            link.href = qrCanvas.toDataURL('image/jpeg', 0.95);
+            link.click();
+        });
+
+        // Экспорт SVG (вектор)
         document.getElementById('downloadSvgBtn').addEventListener('click', () => {
             if (typeof qrcode === 'undefined') return;
             const qr = createQrObject();
@@ -1133,21 +1521,62 @@
             const margin = 2;
             const total = count + margin * 2;
             const fg = qrFgColor.value;
+            const eyeColor = qrEyeColor.value;
             const bg = qrBgColor.value;
+            const styleMode = qrStyle.value;
 
-            let rects = `<rect width="${total}" height="${total}" fill="${bg}"/>`;
+            let shapes = `<rect width="${total}" height="${total}" fill="${bg}"/>`;
             for (let r = 0; r < count; r++) {
                 for (let c = 0; c < count; c++) {
-                    if (qr.isDark(r, c)) {
-                        rects += `<rect x="${c + margin}" y="${r + margin}" width="1" height="1" fill="${fg}"/>`;
+                    if (!qr.isDark(r, c)) continue;
+                    const isEye = isFinderEye(r, c, count);
+                    const color = isEye ? eyeColor : fg;
+                    const x = c + margin;
+                    const y = r + margin;
+                    if (styleMode === 'dots' && !isEye) {
+                        shapes += `<circle cx="${x + 0.5}" cy="${y + 0.5}" r="0.44" fill="${color}"/>`;
+                    } else if (styleMode === 'rounded') {
+                        shapes += `<rect x="${x + 0.04}" y="${y + 0.04}" width="0.92" height="0.92" rx="0.28" fill="${color}"/>`;
+                    } else {
+                        shapes += `<rect x="${x}" y="${y}" width="1" height="1" fill="${color}"/>`;
                     }
                 }
             }
-            const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="600" height="600">${rects}</svg>`;
+
+            const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="600" height="600">${shapes}</svg>`;
             const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.download = `qr_${activeType}_${Date.now()}.svg`;
+            link.href = url;
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+        });
+
+        // Экспорт PDF (страница с чётким QR-кодом)
+        document.getElementById('downloadPdfBtn').addEventListener('click', async () => {
+            if (typeof PDFLib === 'undefined') {
+                alert('Библиотека PDF не успела загрузиться. Проверьте подключение к интернету.');
+                return;
+            }
+            renderQr();
+            const pngDataUrl = qrCanvas.toDataURL('image/png');
+            const base64 = pngDataUrl.split(',')[1];
+            const binStr = atob(base64);
+            const pngBytes = new Uint8Array(binStr.length);
+            for (let i = 0; i < binStr.length; i++) pngBytes[i] = binStr.charCodeAt(i);
+
+            const pdfDoc = await PDFLib.PDFDocument.create();
+            const img = await pdfDoc.embedPng(pngBytes);
+            const pageSize = 420;
+            const page = pdfDoc.addPage([pageSize, pageSize]);
+            page.drawImage(img, { x: 30, y: 30, width: pageSize - 60, height: pageSize - 60 });
+
+            const pdfBytes = await pdfDoc.save();
+            const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.download = `qr_${activeType}_${Date.now()}.pdf`;
             link.href = url;
             link.click();
             setTimeout(() => URL.revokeObjectURL(url), 4000);
