@@ -13,12 +13,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 
-    <title>Генератор QR-кодов онлайн бесплатно — с логотипом, для оплаты ГОСТ, ВК, Telegram, MAX</title>
-    <meta name="description" content="Бесплатный генератор QR-кодов онлайн без регистрации: создать QR-код для ссылки, ВКонтакте, Telegram, MAX, оплаты по реквизитам (ГОСТ Р 56042-2014), Wi-Fi, визитки vCard, телефона, SMS и почты. Логотип в центре, стиль точек и скачивание в PNG, JPG, SVG и PDF.">
-    <meta name="keywords" content="генератор qr кодов, создать qr код онлайн бесплатно, qr код для оплаты по реквизитам, qr код с логотипом, qr код вконтакте, qr код telegram, qr код max, qr код для wifi, скачать qr код в svg и pdf">
+    <title>Генератор QR-кодов онлайн бесплатно — с логотипом, для оплаты ГОСТ, КБК, ОКТМО, ВК, Telegram, MAX</title>
+    <meta name="description" content="Бесплатный генератор QR-кодов онлайн без регистрации: создать QR-код для ссылки, ВКонтакте, Telegram, MAX, оплаты по реквизитам (ГОСТ Р 56042-2014, КБК, ОКТМО), распознавание реквизитов с фото и текста, Wi-Fi, визитки vCard, телефона, SMS и почты. Логотип в центре, стиль точек и скачивание в PNG, JPG, SVG и PDF.">
+    <meta name="keywords" content="генератор qr кодов, создать qr код онлайн бесплатно, qr код для оплаты по реквизитам, qr код кбк октмо, распознать реквизиты с фото в qr код, qr код с логотипом, qr код вконтакте, qr код telegram, qr код max, qr код для wifi, скачать qr код в svg и pdf">
 
-    <meta property="og:title" content="Генератор QR-кодов онлайн — с логотипом, стилем точек и оплатой по ГОСТ">
-    <meta property="og:description" content="Мгновенное создание QR-кодов для ссылок, мессенджеров (ВК, Telegram, MAX), оплаты по реквизитам, Wi-Fi и визиток. Скачивание в PNG, JPG, SVG и PDF.">
+    <meta property="og:title" content="Генератор QR-кодов онлайн — с логотипом, оплатой по ГОСТ и распознаванием с фото">
+    <meta property="og:description" content="Мгновенное создание QR-кодов для ссылок, мессенджеров (ВК, Telegram, MAX), оплаты по реквизитам с КБК и ОКТМО, Wi-Fi и визиток. Автозаполнение по тексту и фото. Скачивание в PNG, JPG, SVG и PDF.">
     <meta property="og:type" content="website">
 
     <script type="application/ld+json">
@@ -30,7 +30,7 @@
           "name": "Генератор QR-кодов онлайн с логотипом и оплатой по ГОСТ",
           "applicationCategory": "UtilityApplication",
           "operatingSystem": "Web Browser",
-          "description": "Бесплатный браузерный инструмент для создания QR-кодов (ссылки, мессенджеры, оплата ГОСТ Р 56042-2014, Wi-Fi, визитки vCard, контакты) с логотипом, выбором стиля модулей и экспортом в PNG, JPG, SVG и PDF.",
+          "description": "Бесплатный браузерный инструмент для создания QR-кодов (ссылки, мессенджеры, оплата ГОСТ Р 56042-2014 с КБК и ОКТМО, распознавание реквизитов с фото и текста, Wi-Fi, визитки vCard, контакты) с логотипом, выбором стиля модулей и экспортом в PNG, JPG, SVG и PDF.",
           "offers": {
             "@type": "Offer",
             "price": "0",
@@ -42,10 +42,18 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "Как создать QR-код для оплаты по реквизитам в банке (ЖКХ, госуслуги, ИП)?",
+              "name": "Как создать QR-код для оплаты по реквизитам с КБК и ОКТМО?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Выберите вкладку «Оплата (ГОСТ)», заполните наименование получателя, расчётный счёт, банк, БИК, корр. счёт, ИНН, КПП (при наличии), сумму и назначение платежа. Код формируется по стандарту ГОСТ Р 56042-2014 (ST00012) и обычно распознаётся российскими банковскими приложениями."
+                "text": "Выберите вкладку «Оплата (ГОСТ)», заполните поля вручную, вставьте текст реквизитов или загрузите фото квитанции для распознавания в браузере. Код формируется по стандарту ГОСТ Р 56042-2014 (ST00012) и обычно распознаётся российскими банковскими приложениями."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Можно ли заполнить реквизиты по фотографии квитанции без отправки на сервер?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Да, на вкладке «Оплата (ГОСТ)» встроено распознавание текста (OCR) на базе Tesseract.js. Изображение обрабатывается локально в браузере, после чего найденные реквизиты автоматически подставляются в поля."
               }
             },
             {
@@ -55,14 +63,6 @@
                 "@type": "Answer",
                 "text": "Да, загрузите файл PNG или JPG в блоке «Логотип в центре». При загрузке логотипа уровень коррекции ошибок автоматически повышается до H (30%), чтобы код надёжно считывался камерой."
               }
-            },
-            {
-              "@type": "Question",
-              "name": "В каком формате лучше скачивать QR-код для печати?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Для типографии, визиток, наклеек и плакатов лучше выбирать векторный SVG или PDF — они масштабируются до любого размера без потери чёткости."
-              }
             }
           ]
         }
@@ -70,9 +70,10 @@
     }
     </script>
 
-    <!-- Библиотека генерации QR-кодов и библиотека сборки PDF в браузере -->
+    <!-- Библиотека генерации QR-кодов, библиотека сборки PDF и OCR Tesseract.js в браузере -->
     <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" crossorigin="anonymous"></script>
 
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -401,6 +402,24 @@
             margin: 2px 0;
         }
 
+        .smart-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .smart-box-title {
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--primary);
+            letter-spacing: 0.3px;
+        }
+
         .control-group {
             display: flex;
             flex-direction: column;
@@ -505,6 +524,28 @@
             background-color: rgba(37, 99, 235, 0.18);
         }
 
+        .ocr-status {
+            display: none;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: var(--primary-soft);
+            color: var(--text-main);
+            border: 1px solid rgba(37, 99, 235, 0.25);
+        }
+
+        .template-row {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .template-row select {
+            flex: 1;
+            min-width: 160px;
+        }
+
         .range-header {
             display: flex;
             justify-content: space-between;
@@ -585,8 +626,18 @@
             text-decoration: none;
             transition: opacity 0.18s;
         }
-        .btn:hover {
+        .btn:hover:not(:disabled) {
             opacity: 0.92;
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-sm {
+            padding: 8px 11px;
+            font-size: 11px;
+            border-radius: 8px;
         }
 
         .btn-emerald {
@@ -604,7 +655,7 @@
             border: 1.5px solid var(--border-color);
             color: var(--text-main);
         }
-        .btn-outline:hover {
+        .btn-outline:hover:not(:disabled) {
             border-color: var(--primary);
             color: var(--primary);
             background-color: var(--primary-soft);
@@ -828,7 +879,7 @@
 
         <h1 class="page-title">📱 Генератор QR-кодов онлайн (логотип, стиль, ГОСТ-оплата)</h1>
         <p class="page-subtitle">
-            Создавайте QR-коды для ссылок, ВКонтакте, Telegram, MAX, оплаты по реквизитам (ГОСТ Р 56042-2014), Wi-Fi, визиток и контактов. Выбирайте форму точек, цвета, вставляйте логотип и скачивайте в PNG, JPG, SVG или PDF.
+            Создавайте QR-коды для ссылок, ВКонтакте, Telegram, MAX, оплаты по реквизитам (ГОСТ Р 56042-2014 с КБК и ОКТМО), Wi-Fi, визиток и контактов. Автозаполнение реквизитов из текста или фото квитанции прямо в браузере, экспорт в PNG, JPG, SVG и PDF.
         </p>
 
         <!-- РАБОЧАЯ ОБЛАСТЬ -->
@@ -874,32 +925,65 @@
                     </div>
 
                     <!-- ПОЛЯ: ОПЛАТА ПО ГОСТ Р 56042-2014 -->
-                    <div id="fields-pay" style="display: none; flex-direction: column; gap: 10px;">
+                    <div id="fields-pay" style="display: none; flex-direction: column; gap: 11px;">
                         <div class="hint-inline" style="background: var(--primary-soft); padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(37,99,235,0.2);">
-                            Стандарт <strong>ГОСТ Р 56042-2014 (ST00012)</strong> для оплаты квитанций в госучреждениях, ЖКХ, детсадах, ИП и ООО через банковские приложения РФ.
+                            Стандарт <strong>ГОСТ Р 56042-2014 (ST00012)</strong> для оплаты квитанций, бюджетных и коммерческих платежей (ИНН, КПП, БИК, КБК, ОКТМО) через банковские приложения.
                         </div>
+
+                        <!-- БЛОК АВТОЗАПОЛНЕНИЯ: ТЕКСТ И ФОТО (OCR) -->
+                        <div class="smart-box">
+                            <div class="smart-box-title">⚡ Автозаполнение реквизитов (текст или фото)</div>
+                            <div class="control-group">
+                                <textarea id="rawReqText" rows="3" placeholder="Вставьте текст с реквизитами организации (ИНН, КПП, БИК, р/с, к/с, КБК, ОКТМО, назначение платежа)..."></textarea>
+                            </div>
+                            <div class="logo-upload-row">
+                                <button type="button" class="btn btn-primary btn-sm" id="parseTextBtn">📋 Распознать текст</button>
+                                <label class="file-upload-btn" for="ocrImageInput" style="padding: 7px 11px; font-size: 11px;">
+                                    📷 Загрузить фото / скриншот
+                                </label>
+                                <input type="file" id="ocrImageInput" accept="image/*" style="display: none;">
+                            </div>
+                            <div class="ocr-status" id="ocrStatus"></div>
+                            <span class="hint-inline">Распознавание работает локально в браузере (Tesseract.js). Всегда проверяйте цифры после автозаполнения.</span>
+                        </div>
+
+                        <!-- БЛОК СОХРАНЕНИЯ ШАБЛОНОВ -->
+                        <div class="smart-box">
+                            <div class="smart-box-title">💾 Мои шаблоны реквизитов</div>
+                            <div class="template-row">
+                                <select id="payTemplateSelect">
+                                    <option value="">— Выбрать сохранённый шаблон —</option>
+                                </select>
+                                <button type="button" class="btn btn-emerald btn-sm" id="saveTemplateBtn">Сохранить</button>
+                                <button type="button" class="btn btn-outline btn-sm" id="deleteTemplateBtn">Удалить</button>
+                            </div>
+                            <div class="template-row">
+                                <button type="button" class="btn btn-outline btn-sm" id="copyShareLinkBtn" style="width: 100%;">🔗 Скопировать ссылку с заполненными реквизитами</button>
+                            </div>
+                        </div>
+
                         <div class="control-group">
-                            <label for="payName">Получатель платежа</label>
-                            <input type="text" id="payName" placeholder="Например: ИП Иванов Иван Иванович">
+                            <label for="payName">Наименование организации (получатель платежа)</label>
+                            <input type="text" id="payName" placeholder="Наименование организации или ИП">
                         </div>
                         <div class="two-col">
                             <div class="control-group">
-                                <label for="payAcc">Расчётный счёт (20 цифр)</label>
-                                <input type="text" id="payAcc" placeholder="40802810...">
+                                <label for="payAcc">Расчётный / казначейский счёт</label>
+                                <input type="text" id="payAcc" placeholder="20 цифр">
                             </div>
                             <div class="control-group">
                                 <label for="payBank">Наименование банка</label>
-                                <input type="text" id="payBank" placeholder="Например: ПАО Сбербанк">
+                                <input type="text" id="payBank" placeholder="Название банка получателя">
                             </div>
                         </div>
                         <div class="two-col">
                             <div class="control-group">
-                                <label for="payBic">БИК банка (9 цифр)</label>
-                                <input type="text" id="payBic" placeholder="044525225">
+                                <label for="payBic">БИК банка</label>
+                                <input type="text" id="payBic" placeholder="9 цифр">
                             </div>
                             <div class="control-group">
-                                <label for="payCorresp">Корр. счёт (20 цифр)</label>
-                                <input type="text" id="payCorresp" placeholder="30101810...">
+                                <label for="payCorresp">Корр. / единый казначейский счёт</label>
+                                <input type="text" id="payCorresp" placeholder="20 цифр">
                             </div>
                         </div>
                         <div class="three-col">
@@ -908,17 +992,31 @@
                                 <input type="text" id="payInn" placeholder="10 или 12 цифр">
                             </div>
                             <div class="control-group">
-                                <label for="payKpp">КПП (если есть)</label>
-                                <input type="text" id="payKpp" placeholder="9 цифр">
+                                <label for="payKpp">КПП</label>
+                                <input type="text" id="payKpp" placeholder="9 цифр (при наличии)">
                             </div>
                             <div class="control-group">
-                                <label for="paySum">Сумма (₽, опц.)</label>
-                                <input type="number" id="paySum" min="0" step="0.01" placeholder="Напр.: 1500">
+                                <label for="paySum">Сумма (₽)</label>
+                                <input type="number" id="paySum" min="0" step="0.01" placeholder="Например: 1000">
+                            </div>
+                        </div>
+                        <div class="two-col">
+                            <div class="control-group">
+                                <label for="payKbk">КБК (код бюджетной классификации)</label>
+                                <input type="text" id="payKbk" placeholder="20 цифр (если требуется)">
+                            </div>
+                            <div class="control-group">
+                                <label for="payOktmo">ОКТМО</label>
+                                <input type="text" id="payOktmo" placeholder="8 или 11 цифр (если требуется)">
                             </div>
                         </div>
                         <div class="control-group">
+                            <label for="payPayer">ФИО плательщика (необязательно)</label>
+                            <input type="text" id="payPayer" placeholder="Фамилия Имя Отчество">
+                        </div>
+                        <div class="control-group">
                             <label for="payPurpose">Назначение платежа</label>
-                            <input type="text" id="payPurpose" placeholder="Например: Оплата по договору №12 от 01.10.2026">
+                            <input type="text" id="payPurpose" placeholder="За что выполняется платёж, номер договора или дата">
                         </div>
                     </div>
 
@@ -1054,7 +1152,7 @@
                                 🖼️ Загрузить логотип (PNG / JPG)
                             </label>
                             <input type="file" id="logoInput" accept="image/*" style="display: none;">
-                            <button type="button" class="btn btn-outline" id="clearLogoBtn" style="display: none; padding: 8px 12px; font-size: 11px;">Убрать</button>
+                            <button type="button" class="btn btn-outline btn-sm" id="clearLogoBtn" style="display: none;">Убрать</button>
                         </div>
                         <span class="hint-inline">При добавлении логотипа коррекция ошибок автоматически повышается до H (30%).</span>
                     </div>
@@ -1093,14 +1191,14 @@
         <section class="info-banner-card">
             <h2>Возможности генератора QR-кодов</h2>
             <ul>
-                <li><strong>Оплата по реквизитам (ГОСТ Р 56042-2014):</strong> удобный формат <code>ST00012</code> для квитанций ЖКХ, детских садов, госучреждений, ИП и ООО — сумма автоматически переводится в копейки, а код обычно считывается любым российским банковским приложением.</li>
-                <li><strong>Мессенджеры и соцсети:</strong> быстрое создание QR-кодов для ВКонтакте, Telegram, MAX и WhatsApp без ручного набора длинных адресов.</li>
-                <li><strong>Уникальный дизайн и логотип:</strong> выбор формы точек (квадраты, скруглённые, кружки), настройка цвета угловых квадратов и вставка вашего логотипа в центр с белой подложкой.</li>
-                <li><strong>Экспорт в 4 формата:</strong> PNG и JPG подходят для соцсетей, мессенджеров и экранов, а векторный SVG и PDF — для печати на визитках, табличках и баннерах без потери резкости.</li>
+                <li><strong>Оплата по реквизитам (ГОСТ Р 56042-2014):</strong> поддержка полей КБК, ОКТМО, ИНН, КПП, БИК, расчётного и корреспондентского счетов, ФИО плательщика и назначения платежа — сумма автоматически переводится в копейки.</li>
+                <li><strong>Автозаполнение по тексту и фото квитанции:</strong> вставьте скопированный текст реквизитов или загрузите фотографию/скриншот — встроенный OCR-движок (Tesseract.js) распознает данные прямо в браузере и заполнит поля.</li>
+                <li><strong>Сохранение шаблонов и ссылка с реквизитами:</strong> часто используемые реквизиты сохраняются в браузере в один клик, а сформированной ссылкой можно поделиться, чтобы форма открывалась уже заполненной.</li>
+                <li><strong>Мессенджеры, дизайн и 4 формата экспорта:</strong> ВКонтакте, Telegram, MAX, WhatsApp, выбор формы точек, логотип в центре и скачивание в PNG, JPG, векторном SVG и PDF.</li>
             </ul>
             <h3>Конфиденциальность</h3>
             <p style="margin-bottom: 0;">
-                Все QR-коды генерируются локально в памяти вашего браузера без отправки реквизитов, контактов и логотипов на внешние серверы.
+                Все QR-коды, распознавание текста с фото и шаблоны обрабатываются и хранятся локально в памяти вашего браузера без отправки реквизитов, контактов и изображений на внешние серверы.
             </p>
         </section>
 
@@ -1234,19 +1332,26 @@
         const logoInput = document.getElementById('logoInput');
         const clearLogoBtn = document.getElementById('clearLogoBtn');
 
-        // Переключение основных вкладок
-        typeTabs.addEventListener('click', (e) => {
-            const tab = e.target.closest('.type-tab');
-            if (!tab) return;
-            document.querySelectorAll('.type-tab').forEach(t => t.classList.remove('active'));
-            tab.classList.add('active');
-            activeType = tab.getAttribute('data-type');
+        const PAY_FIELDS = ['payName', 'payAcc', 'payBank', 'payBic', 'payCorresp', 'payInn', 'payKpp', 'payKbk', 'payOktmo', 'paySum', 'payPayer', 'payPurpose'];
+        const TEMPLATES_KEY = 'toolbox_qr_pay_templates_v1';
 
+        function switchMainTab(tabName) {
+            activeType = tabName;
+            document.querySelectorAll('.type-tab').forEach(t => {
+                t.classList.toggle('active', t.getAttribute('data-type') === tabName);
+            });
             ['url', 'msg', 'pay', 'wifi', 'vcard', 'contact'].forEach(key => {
                 const el = document.getElementById(`fields-${key}`);
                 if (el) el.style.display = (key === activeType) ? 'flex' : 'none';
             });
             renderQr();
+        }
+
+        // Переключение основных вкладок
+        typeTabs.addEventListener('click', (e) => {
+            const tab = e.target.closest('.type-tab');
+            if (!tab) return;
+            switchMainTab(tab.getAttribute('data-type'));
         });
 
         // Переключение мессенджеров
@@ -1299,7 +1404,7 @@
                 img.onload = function() {
                     logoImg = img;
                     clearLogoBtn.style.display = 'inline-flex';
-                    qrErrLevel.value = 'H'; // автоматически ставим высокую коррекцию ошибок для логотипа
+                    qrErrLevel.value = 'H';
                     renderQr();
                 };
                 img.src = ev.target.result;
@@ -1314,7 +1419,225 @@
             renderQr();
         });
 
-        // Формирование строки данных для QR
+        // =========================================================================
+        // АВТОЗАПОЛНЕНИЕ РЕКВИЗИТОВ (ПАРСЕР ТЕКСТА + OCR ПО ФОТО TESSERACT.JS)
+        // =========================================================================
+        function parseRequisitesText(raw) {
+            if (!raw) return 0;
+            const text = raw.replace(/\u00A0/g, ' ').replace(/\r/g, '\n');
+            let filled = 0;
+
+            const setIfFound = (id, val) => {
+                if (val && String(val).trim()) {
+                    document.getElementById(id).value = String(val).trim();
+                    filled++;
+                }
+            };
+
+            const matchDigits = (regex) => {
+                const m = text.match(regex);
+                return m ? m[1].replace(/\D/g, '') : '';
+            };
+
+            // ИНН (10 или 12 цифр)
+            setIfFound('payInn', matchDigits(/ИНН\s*[:№-]?\s*(\d{10,12})/i));
+            // КПП (9 цифр)
+            setIfFound('payKpp', matchDigits(/КПП\s*[:№-]?\s*(\d{9})/i));
+            // БИК (9 цифр)
+            setIfFound('payBic', matchDigits(/БИК\s*[:№-]?\s*(\d{9})/i));
+            // КБК (20 цифр)
+            setIfFound('payKbk', matchDigits(/КБК\s*[:№-]?\s*(\d{20})/i));
+            // ОКТМО (8 или 11 цифр)
+            setIfFound('payOktmo', matchDigits(/ОКТМО\s*[:№-]?\s*(\d{8,11})/i));
+
+            // Расчётный / казначейский счёт (20 цифр)
+            const rs = matchDigits(/(?:р\/с|р\.\s*сч\.?|расч[её]тный\s+сч[её]т|казначейский\s+сч[её]т|номер\s+сч[её]та\s+получателя|сч[её]т\s+получателя)\s*[:№-]?\s*(\d[\d\s]{18,24}\d)/i);
+            if (rs.length === 20) setIfFound('payAcc', rs);
+
+            // Корр. / единый казначейский счёт (20 цифр)
+            const ks = matchDigits(/(?:к\/с|к\.\s*сч\.?|корр\.?\s*сч[её]т|единый\s+казначейский\s+сч[её]т|екс)\s*[:№-]?\s*(\d[\d\s]{18,24}\d)/i);
+            if (ks.length === 20) setIfFound('payCorresp', ks);
+
+            // Получатель
+            const recMatch = text.match(/(?:получатель|наименование\s+получателя|наименование\s+организации)\s*[:\-]\s*([^\n]+)/i);
+            if (recMatch) setIfFound('payName', recMatch[1]);
+
+            // Банк
+            const bankMatch = text.match(/(?:банк\s+получателя|наименование\s+банка|банк)\s*[:\-]\s*([^\n]+)/i);
+            if (bankMatch) setIfFound('payBank', bankMatch[1]);
+
+            // Назначение платежа
+            const purpMatch = text.match(/(?:назначение\s+платежа|основание\s+платежа)\s*[:\-]\s*([^\n]+)/i);
+            if (purpMatch) setIfFound('payPurpose', purpMatch[1]);
+
+            // Сумма
+            const sumMatch = text.match(/(?:сумма\s*(?:платежа|к\s+оплате)?|итого)\s*[:\-]?\s*(\d+(?:[.,]\d{1,2})?)/i);
+            if (sumMatch) setIfFound('paySum', sumMatch[1].replace(',', '.'));
+
+            // Резервный поиск 20-значных счетов, если рядом не было подписей
+            if (!document.getElementById('payAcc').value) {
+                const all20 = text.match(/\b\d{20}\b/g) || [];
+                const acc20 = all20.find(x => /^(401|405|406|407|408|031|032)/.test(x));
+                if (acc20) setIfFound('payAcc', acc20);
+            }
+            if (!document.getElementById('payCorresp').value) {
+                const all20 = text.match(/\b\d{20}\b/g) || [];
+                const corr20 = all20.find(x => /^(301|40102)/.test(x));
+                if (corr20) setIfFound('payCorresp', corr20);
+            }
+
+            renderQr();
+            return filled;
+        }
+
+        const ocrStatus = document.getElementById('ocrStatus');
+
+        document.getElementById('parseTextBtn').addEventListener('click', () => {
+            const raw = document.getElementById('rawReqText').value;
+            const count = parseRequisitesText(raw);
+            ocrStatus.style.display = 'block';
+            if (count > 0) {
+                ocrStatus.textContent = `✅ Заполнено полей: ${count}. Проверьте правильность данных перед оплатой.`;
+            } else {
+                ocrStatus.textContent = '⚠️ Не удалось автоматически найти реквизиты в тексте. Попробуйте вставить строки с подписями (ИНН, БИК, КБК и т. д.).';
+            }
+        });
+
+        // Распознавание фото / скриншота локально в браузере (Tesseract.js)
+        document.getElementById('ocrImageInput').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            e.target.value = '';
+
+            if (typeof Tesseract === 'undefined') {
+                ocrStatus.style.display = 'block';
+                ocrStatus.textContent = '⚠️ Библиотека распознавания (Tesseract.js) не загрузилась. Проверьте подключение к интернету.';
+                return;
+            }
+
+            ocrStatus.style.display = 'block';
+            ocrStatus.textContent = '⏳ Подготовка распознавания русского текста в браузере...';
+
+            try {
+                const result = await Tesseract.recognize(file, 'rus', {
+                    logger: (m) => {
+                        if (m.status === 'recognizing text') {
+                            ocrStatus.textContent = `⏳ Распознавание фото: ${Math.round(m.progress * 100)}%...`;
+                        }
+                    }
+                });
+                const text = result.data && result.data.text ? result.data.text : '';
+                document.getElementById('rawReqText').value = text.trim();
+                const count = parseRequisitesText(text);
+                ocrStatus.textContent = count > 0
+                    ? `✅ Фото распознано, заполнено полей: ${count}. Обязательно сверьте цифры с оригиналом.`
+                    : '⚠️ Текст распознан, но реквизиты не определены автоматически. Отредактируйте текст выше и нажмите «Распознать текст».';
+            } catch (err) {
+                console.error(err);
+                ocrStatus.textContent = '⚠️ Ошибка при распознавании изображения. Попробуйте более чёткое фото или скриншот.';
+            }
+        });
+
+        // =========================================================================
+        // ШАБЛОНЫ РЕКВИЗИТОВ В LOCALSTORAGE И ССЫЛКА С ПАРАМЕТРАМИ
+        // =========================================================================
+        const payTemplateSelect = document.getElementById('payTemplateSelect');
+
+        function loadTemplatesMap() {
+            try {
+                return JSON.parse(localStorage.getItem(TEMPLATES_KEY) || '{}');
+            } catch {
+                return {};
+            }
+        }
+
+        function refreshTemplatesDropdown(selectedName = '') {
+            const map = loadTemplatesMap();
+            payTemplateSelect.innerHTML = '<option value="">— Выбрать сохранённый шаблон —</option>';
+            Object.keys(map).forEach(name => {
+                const opt = document.createElement('option');
+                opt.value = name;
+                opt.textContent = name;
+                if (name === selectedName) opt.selected = true;
+                payTemplateSelect.appendChild(opt);
+            });
+        }
+
+        document.getElementById('saveTemplateBtn').addEventListener('click', () => {
+            const defaultName = document.getElementById('payName').value.trim().slice(0, 35) || 'Новый шаблон';
+            const tplName = prompt('Введите название шаблона:', defaultName);
+            if (!tplName || !tplName.trim()) return;
+            const cleanName = tplName.trim();
+            const data = {};
+            PAY_FIELDS.forEach(id => {
+                data[id] = document.getElementById(id).value;
+            });
+            const map = loadTemplatesMap();
+            map[cleanName] = data;
+            localStorage.setItem(TEMPLATES_KEY, JSON.stringify(map));
+            refreshTemplatesDropdown(cleanName);
+        });
+
+        payTemplateSelect.addEventListener('change', () => {
+            const name = payTemplateSelect.value;
+            if (!name) return;
+            const map = loadTemplatesMap();
+            const data = map[name];
+            if (!data) return;
+            PAY_FIELDS.forEach(id => {
+                if (data[id] !== undefined) document.getElementById(id).value = data[id];
+            });
+            renderQr();
+        });
+
+        document.getElementById('deleteTemplateBtn').addEventListener('click', () => {
+            const name = payTemplateSelect.value;
+            if (!name) return;
+            if (!confirm(`Удалить шаблон «${name}»?`)) return;
+            const map = loadTemplatesMap();
+            delete map[name];
+            localStorage.setItem(TEMPLATES_KEY, JSON.stringify(map));
+            refreshTemplatesDropdown();
+        });
+
+        document.getElementById('copyShareLinkBtn').addEventListener('click', () => {
+            const params = new URLSearchParams();
+            params.set('tab', 'pay');
+            PAY_FIELDS.forEach(id => {
+                const val = document.getElementById(id).value.trim();
+                if (val) params.set(id, val);
+            });
+            const url = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(() => {
+                    ocrStatus.style.display = 'block';
+                    ocrStatus.textContent = '✅ Ссылка с заполненными реквизитами скопирована в буфер обмена.';
+                }).catch(() => {
+                    prompt('Скопируйте ссылку:', url);
+                });
+            } else {
+                prompt('Скопируйте ссылку:', url);
+            }
+        });
+
+        function applyQueryParamsOnLoad() {
+            const params = new URLSearchParams(window.location.search);
+            if (!params.toString()) return;
+            let hasPay = false;
+            PAY_FIELDS.forEach(id => {
+                if (params.has(id)) {
+                    document.getElementById(id).value = params.get(id);
+                    hasPay = true;
+                }
+            });
+            if (params.get('tab') === 'pay' || hasPay) {
+                switchMainTab('pay');
+            }
+        }
+
+        // =========================================================================
+        // ФОРМИРОВАНИЕ СТРОКИ QR И ОТРИСОВКА
+        // =========================================================================
         function buildPayload() {
             if (activeType === 'url') {
                 return (document.getElementById('inUrl').value || '').trim() || 'https://example.com';
@@ -1342,7 +1665,10 @@
                 const corresp = (document.getElementById('payCorresp').value || '').replace(/\D/g, '');
                 const inn = (document.getElementById('payInn').value || '').replace(/\D/g, '');
                 const kpp = (document.getElementById('payKpp').value || '').replace(/\D/g, '');
+                const kbk = (document.getElementById('payKbk').value || '').replace(/\D/g, '');
+                const oktmo = (document.getElementById('payOktmo').value || '').replace(/\D/g, '');
                 const sumRub = parseFloat(document.getElementById('paySum').value);
+                const payerFull = (document.getElementById('payPayer').value || '').trim();
                 const purpose = (document.getElementById('payPurpose').value || '').trim();
 
                 const parts = ['ST00012', `Name=${name}`];
@@ -1352,7 +1678,15 @@
                 if (corresp) parts.push(`CorrespAcc=${corresp}`);
                 if (inn) parts.push(`PayeeINN=${inn}`);
                 if (kpp) parts.push(`KPP=${kpp}`);
+                if (kbk) parts.push(`CBC=${kbk}`);
+                if (oktmo) parts.push(`OKTMO=${oktmo}`);
                 if (!isNaN(sumRub) && sumRub > 0) parts.push(`Sum=${Math.round(sumRub * 100)}`);
+                if (payerFull) {
+                    const fio = payerFull.split(/\s+/);
+                    if (fio[0]) parts.push(`LastName=${fio[0]}`);
+                    if (fio[1]) parts.push(`FirstName=${fio[1]}`);
+                    if (fio[2]) parts.push(`MiddleName=${fio.slice(2).join(' ')}`);
+                }
                 if (purpose) parts.push(`Purpose=${purpose}`);
                 return parts.join('|');
             }
@@ -1468,7 +1802,6 @@
                     }
                 }
 
-                // Логотип в центре с белой подложкой
                 if (logoImg) {
                     const boxSize = size * 0.21;
                     const bx = (size - boxSize) / 2;
@@ -1490,7 +1823,7 @@
         }
 
         document.querySelectorAll('input, textarea, select').forEach(el => {
-            if (el.id !== 'logoInput') {
+            if (el.id !== 'logoInput' && el.id !== 'ocrImageInput' && el.id !== 'rawReqText' && el.id !== 'payTemplateSelect') {
                 el.addEventListener('input', renderQr);
             }
         });
@@ -1553,7 +1886,7 @@
             setTimeout(() => URL.revokeObjectURL(url), 4000);
         });
 
-        // Экспорт PDF (страница с чётким QR-кодом)
+        // Экспорт PDF
         document.getElementById('downloadPdfBtn').addEventListener('click', async () => {
             if (typeof PDFLib === 'undefined') {
                 alert('Библиотека PDF не успела загрузиться. Проверьте подключение к интернету.');
@@ -1582,7 +1915,11 @@
             setTimeout(() => URL.revokeObjectURL(url), 4000);
         });
 
-        window.addEventListener('load', renderQr);
+        window.addEventListener('load', () => {
+            refreshTemplatesDropdown();
+            applyQueryParamsOnLoad();
+            renderQr();
+        });
     </script>
 </body>
 </html>
