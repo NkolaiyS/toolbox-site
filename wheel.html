@@ -14,11 +14,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 
     <title>Колесо фортуны онлайн бесплатно — розыгрыш по списку, числам и призам</title>
-    <meta name="description" content="Бесплатное колесо фортуны онлайн для проведения розыгрышей, выбора победителя по списку фамилий или диапазону чисел, распределения призов и заданий. Импорт из TXT/CSV/DOCX/PDF, строгие палитры, карточка итогов для сторис и экспорт в CSV прямо в браузере.">
-    <meta name="keywords" content="колесо фортуны онлайн, рулетка для розыгрыша, колесо рандома по списку, выбрать победителя онлайн бесплатно, розыгрыш по номерам, колесо призов и заданий, загрузка списка участников docx pdf csv, карточка итогов розыгрыша сторис">
+    <meta name="description" content="Бесплатное колесо фортуны онлайн для проведения розыгрышей, выбора победителя по списку фамилий или диапазону чисел, распределения призов и заданий. Импорт из TXT/CSV/DOCX/PDF, брендированная карточка итогов для сторис и экспорт в CSV прямо в браузере.">
+    <meta name="keywords" content="колесо фортуны онлайн, рулетка для розыгрыша, колесо рандома по списку, выбрать победителя онлайн бесплатно, розыгрыш по номерам, колесо призов и заданий, загрузка списка участников docx pdf csv, карточка итогов розыгрыша сторис с логотипом">
 
     <meta property="og:title" content="Колесо фортуны онлайн — розыгрыш по списку, числам и призам">
-    <meta property="og:description" content="Строгое интерактивное колесо для честного выбора победителей: импорт TXT/CSV/DOCX/PDF, диапазон чисел, привязка призов, карточка для сторис и выгрузка отчёта.">
+    <meta property="og:description" content="Строгое интерактивное колесо для честного выбора победителей: импорт TXT/CSV/DOCX/PDF, диапазон чисел, привязка призов, брендированная карточка для сторис и выгрузка отчёта.">
     <meta property="og:type" content="website">
 
     <script type="application/ld+json">
@@ -30,7 +30,7 @@
           "name": "Колесо фортуны онлайн",
           "applicationCategory": "UtilityApplication",
           "operatingSystem": "Web Browser",
-          "description": "Бесплатный браузерный инструмент для проведения розыгрышей и случайного выбора: список участников, импорт TXT/CSV/DOCX/PDF, диапазон чисел, распределение призов/заданий, карточка итогов для соцсетей и сторис и экспорт отчёта в CSV.",
+          "description": "Бесплатный браузерный инструмент для проведения розыгрышей и случайного выбора: список участников, импорт TXT/CSV/DOCX/PDF, диапазон чисел, распределение призов/заданий, брендированная карточка итогов для соцсетей и сторис и экспорт отчёта в CSV.",
           "offers": {
             "@type": "Offer",
             "price": "0",
@@ -58,10 +58,10 @@
             },
             {
               "@type": "Question",
-              "name": "Как красиво поделиться результатами розыгрыша в соцсетях или сторис?",
+              "name": "Как красиво поделиться результатами розыгрыша в соцсетях или сторис со своим логотипом?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Нажмите кнопку «Карточка итогов (Пост / Сторис)» над журналом результатов, введите заголовок розыгрыша, выберите формат 1080×1080 или 1080×1920 и скачайте PNG либо нажмите «Поделиться»."
+                "text": "Нажмите кнопку «Карточка (Пост / Сторис)» над журналом результатов, введите заголовок и описание розыгрыша, выберите свой цвет или фоновое фото, добавьте логотип и название компании, затем скачайте PNG или нажмите «Поделиться»."
               }
             }
           ]
@@ -587,6 +587,22 @@
             font-weight: 600;
         }
 
+        input[type="color"] {
+            width: 100%;
+            height: 36px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--card-bg);
+            cursor: pointer;
+            padding: 2px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
         .tool-btns-row {
             display: flex;
             gap: 6px;
@@ -650,6 +666,15 @@
         }
         @media (max-width: 520px) {
             .two-col { grid-template-columns: 1fr; }
+        }
+
+        .three-col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        @media (max-width: 560px) {
+            .three-col { grid-template-columns: 1fr; }
         }
 
         .range-panel,
@@ -794,10 +819,21 @@
         }
 
         .share-card-modal {
-            max-width: 680px;
+            max-width: 740px;
             max-height: 92vh;
             overflow-y: auto;
             text-align: left;
+        }
+
+        .share-settings-section {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 10px;
         }
 
         .share-preview-wrap {
@@ -813,7 +849,7 @@
 
         canvas#shareCardCanvas {
             max-width: 100%;
-            max-height: 460px;
+            max-height: 440px;
             border-radius: 8px;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
         }
@@ -1072,7 +1108,7 @@
 
         <h1 class="page-title">🎡 Колесо фортуны онлайн для розыгрышей</h1>
         <p class="page-subtitle">
-            Проводите честный выбор победителя по списку фамилий, файлам TXT / CSV / Word / PDF или диапазону номеров (например, от 1 до 100). В режиме «Участник + Приз» система фиксирует порядок выдачи и позволяет создать карточку итогов для поста или сторис.
+            Проводите честный выбор победителя по списку фамилий, файлам TXT / CSV / Word / PDF или диапазону номеров (например, от 1 до 100). В режиме «Участник + Приз» система фиксирует порядок выдачи и позволяет создать брендированную карточку итогов для поста или сторис.
         </p>
 
         <!-- РАБОЧАЯ ОБЛАСТЬ -->
@@ -1256,7 +1292,7 @@
                 <li><strong>Быстрая загрузка больших списков (TXT / CSV / Word / PDF):</strong> если у вас 50–200 участников или длинный список призов, сохраните их в файл и загрузите одной кнопкой — данные разбираются локально в браузере.</li>
                 <li><strong>Розыгрыш по номерам билетов с призами:</strong> на вкладке «Участник + Приз» переключите источник участников на «Числа от 1 до N», сформируйте диапазон и привяжите список призов.</li>
                 <li><strong>Правильный порядок в журнале:</strong> первый разыгранный приз закрепляется под № 1. При желании можно переключить отображение на «Сначала последний», если главный приз разыгрывается в финале.</li>
-                <li><strong>Карточка итогов для сторис и соцсетей:</strong> кнопка «Карточка (Пост / Сторис)» формирует аккуратное изображение 1080×1080 или 1080×1920 в цветовой теме колеса, которым можно поделиться прямо с телефона.</li>
+                <li><strong>Брендированная карточка итогов для сторис и соцсетей:</strong> кнопка «Карточка (Пост / Сторис)» формирует аккуратное изображение 1080×1080 или 1080×1920 с подзаголовком розыгрыша, своим цветом или фоновым фото, логотипом и названием компании.</li>
             </ul>
             <p style="margin-bottom: 0;">
                 Все списки, документы, журнал результатов и генерация карточек обрабатываются исключительно в памяти вашего браузера без отправки данных на сервер.
@@ -1334,17 +1370,95 @@
             <div class="modal-close" id="closeShareCardBtn">&times;</div>
             <h3 style="font-size: 17px; font-weight: 800; margin-bottom: 12px;">🖼️ Карточка итогов для поста или сторис</h3>
 
-            <div class="two-col" style="margin-bottom: 10px;">
-                <div class="control-group">
-                    <label for="shareCardTitle">Заголовок карточки</label>
-                    <input type="text" id="shareCardTitle" value="Итоги розыгрыша" placeholder="Например: Итоги розыгрыша">
+            <!-- ТЕКСТ И ФОРМАТ -->
+            <div class="share-settings-section">
+                <div class="two-col">
+                    <div class="control-group">
+                        <label for="shareCardTitle">Заголовок карточки</label>
+                        <input type="text" id="shareCardTitle" value="Итоги розыгрыша" placeholder="Например: Итоги розыгрыша">
+                    </div>
+                    <div class="control-group">
+                        <label for="shareCardFormat">Формат изображения</label>
+                        <select id="shareCardFormat">
+                            <option value="story" selected>Сторис (1080 × 1920)</option>
+                            <option value="post">Пост / квадрат (1080 × 1080)</option>
+                        </select>
+                    </div>
                 </div>
                 <div class="control-group">
-                    <label for="shareCardFormat">Формат изображения</label>
-                    <select id="shareCardFormat">
-                        <option value="story" selected>Сторис (1080 × 1920)</option>
-                        <option value="post">Пост / квадрат (1080 × 1080)</option>
-                    </select>
+                    <label for="shareCardSubtitle">Какой это был розыгрыш (подзаголовок)</label>
+                    <input type="text" id="shareCardSubtitle" placeholder="Например: Новогодний розыгрыш сертификатов среди подписчиков">
+                </div>
+            </div>
+
+            <!-- ФОН КАРТОЧКИ -->
+            <div class="share-settings-section">
+                <div class="two-col">
+                    <div class="control-group">
+                        <label for="shareBgMode">Фон карточки</label>
+                        <select id="shareBgMode">
+                            <option value="palette" selected>Тема колеса</option>
+                            <option value="customColor">Свой цвет / градиент</option>
+                            <option value="image">Своё изображение (фото / баннер)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="shareTextTheme">Цвет текста</label>
+                        <select id="shareTextTheme">
+                            <option value="light" selected>Светлый (для тёмного фона)</option>
+                            <option value="dark">Тёмный (для светлого фона)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- НАСТРОЙКИ СВОЕГО ЦВЕТА -->
+                <div class="two-col" id="shareCustomColorBox" style="display: none;">
+                    <div class="control-group">
+                        <label for="shareBgColor1">Основной цвет фона</label>
+                        <input type="color" id="shareBgColor1" value="#0F172A">
+                    </div>
+                    <div class="control-group">
+                        <label for="shareBgColor2">Второй цвет (градиент)</label>
+                        <input type="color" id="shareBgColor2" value="#1E3A8A">
+                    </div>
+                </div>
+
+                <!-- НАСТРОЙКИ СВОЕЙ КАРТИНКИ -->
+                <div id="shareCustomImageBox" style="display: none; flex-direction: column; gap: 8px;">
+                    <div class="tool-btns-row">
+                        <label class="btn-mini" for="shareBgImageInput" style="cursor: pointer;">🖼️ Загрузить фон (JPG / PNG)</label>
+                        <input type="file" id="shareBgImageInput" accept="image/*" style="display: none;">
+                        <button type="button" class="btn-mini" id="clearShareBgImgBtn" style="flex: none;">Убрать фото</button>
+                    </div>
+                    <div class="control-group">
+                        <div class="control-header-row">
+                            <label for="shareBgDimRange">Затемнение фонового фото (для читаемости)</label>
+                            <span class="count-badge" id="shareBgDimVal">45%</span>
+                        </div>
+                        <input type="range" id="shareBgDimRange" min="0" max="80" value="45">
+                    </div>
+                </div>
+            </div>
+
+            <!-- БРЕНДИРОВАНИЕ: ЛОГОТИП И НАЗВАНИЕ КОМПАНИИ -->
+            <div class="share-settings-section">
+                <div class="two-col">
+                    <div class="control-group">
+                        <label for="shareCompanyName">Название компании / проекта</label>
+                        <input type="text" id="shareCompanyName" placeholder="Например: Студия «Пример»">
+                    </div>
+                    <div class="control-group">
+                        <label for="shareBrandPos">Расположение лого и названия</label>
+                        <select id="shareBrandPos">
+                            <option value="bottom" selected>Внизу (над «Онлайн-Инструменты PRO»)</option>
+                            <option value="top">Вверху (над датой и заголовком)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="tool-btns-row">
+                    <label class="btn-mini" for="shareLogoInput" style="cursor: pointer;">🏷️ Загрузить логотип (PNG / JPG)</label>
+                    <input type="file" id="shareLogoInput" accept="image/*" style="display: none;">
+                    <button type="button" class="btn-mini" id="clearShareLogoBtn" style="flex: none; display: none;">Убрать лого</button>
                 </div>
             </div>
 
@@ -1434,6 +1548,7 @@
         const STORAGE_ENTRIES_KEY = 'toolbox_wheel_entries_v3';
         const STORAGE_PRIZES_KEY = 'toolbox_wheel_prizes_v3';
         const STORAGE_HISTORY_KEY = 'toolbox_wheel_history_v3';
+        const STORAGE_SHARE_KEY = 'toolbox_wheel_share_prefs_v1';
 
         // Сдержанные «взрослые» палитры
         const PALETTES = {
@@ -1500,9 +1615,25 @@
         const spinPrizeNowBtn = document.getElementById('spinPrizeNowBtn');
         const closeWinnerBtn = document.getElementById('closeWinnerBtn');
 
+        // Элементы карточки итогов
         const shareCardModal = document.getElementById('shareCardModal');
         const shareCardTitle = document.getElementById('shareCardTitle');
+        const shareCardSubtitle = document.getElementById('shareCardSubtitle');
         const shareCardFormat = document.getElementById('shareCardFormat');
+        const shareBgMode = document.getElementById('shareBgMode');
+        const shareTextTheme = document.getElementById('shareTextTheme');
+        const shareCustomColorBox = document.getElementById('shareCustomColorBox');
+        const shareBgColor1 = document.getElementById('shareBgColor1');
+        const shareBgColor2 = document.getElementById('shareBgColor2');
+        const shareCustomImageBox = document.getElementById('shareCustomImageBox');
+        const shareBgImageInput = document.getElementById('shareBgImageInput');
+        const clearShareBgImgBtn = document.getElementById('clearShareBgImgBtn');
+        const shareBgDimRange = document.getElementById('shareBgDimRange');
+        const shareBgDimVal = document.getElementById('shareBgDimVal');
+        const shareCompanyName = document.getElementById('shareCompanyName');
+        const shareBrandPos = document.getElementById('shareBrandPos');
+        const shareLogoInput = document.getElementById('shareLogoInput');
+        const clearShareLogoBtn = document.getElementById('clearShareLogoBtn');
         const shareCardCanvas = document.getElementById('shareCardCanvas');
 
         let appMode = 'list'; // 'list', 'range', 'prizes', 'templates'
@@ -1510,9 +1641,12 @@
         let wheelTarget = 'participants'; // 'participants' или 'prizes'
         let entries = [];
         let prizes = [];
-        let history = []; // хронологический порядок (push): [0] = первый розыгрыш
+        let history = [];
         let pendingParticipantIdx = -1;
-        let sessionStarted = false; // сброс при загрузке, смене режима или импорте
+        let sessionStarted = false;
+
+        let shareBgImg = null;
+        let shareLogoImg = null;
 
         let currentAngle = 0;
         let isSpinning = false;
@@ -1582,6 +1716,44 @@
             } catch {}
         }
 
+        function saveSharePrefs() {
+            try {
+                const prefs = {
+                    title: shareCardTitle.value,
+                    subtitle: shareCardSubtitle.value,
+                    company: shareCompanyName.value,
+                    brandPos: shareBrandPos.value,
+                    bgMode: shareBgMode.value,
+                    textTheme: shareTextTheme.value,
+                    bgColor1: shareBgColor1.value,
+                    bgColor2: shareBgColor2.value,
+                    dim: shareBgDimRange.value
+                };
+                localStorage.setItem(STORAGE_SHARE_KEY, JSON.stringify(prefs));
+            } catch {}
+        }
+
+        function loadSharePrefs() {
+            try {
+                const raw = localStorage.getItem(STORAGE_SHARE_KEY);
+                if (!raw) return;
+                const p = JSON.parse(raw);
+                if (p.title) shareCardTitle.value = p.title;
+                if (p.subtitle !== undefined) shareCardSubtitle.value = p.subtitle;
+                if (p.company !== undefined) shareCompanyName.value = p.company;
+                if (p.brandPos) shareBrandPos.value = p.brandPos;
+                if (p.bgMode) shareBgMode.value = p.bgMode;
+                if (p.textTheme) shareTextTheme.value = p.textTheme;
+                if (p.bgColor1) shareBgColor1.value = p.bgColor1;
+                if (p.bgColor2) shareBgColor2.value = p.bgColor2;
+                if (p.dim !== undefined) {
+                    shareBgDimRange.value = p.dim;
+                    shareBgDimVal.textContent = p.dim + '%';
+                }
+            } catch {}
+            updateShareBgControls();
+        }
+
         function loadInitialState() {
             try {
                 const se = localStorage.getItem(STORAGE_ENTRIES_KEY);
@@ -1594,6 +1766,7 @@
                 prizesInput.value = DEFAULT_PRIZES.join('\n');
                 history = [];
             }
+            loadSharePrefs();
             syncAndDraw();
             renderHistory();
         }
@@ -1705,7 +1878,6 @@
             return Math.floor(relative / sliceAngle) % count;
         }
 
-        // Однократное напоминание очистить журнал перед самым первым вращением сессии
         function requestSpin() {
             const items = getActiveItems();
             if (isSpinning) return;
@@ -1825,7 +1997,6 @@
                 prizesInput.value = prizes.join('\n');
             }
 
-            // Хронологическое добавление (push): 1-й приз всегда под № 1
             history.push({ name: picked, prize: prizeText || '—', time: timeStr });
             if (history.length > 200) history.shift();
 
@@ -1979,7 +2150,6 @@
                 return lines;
             }
 
-            // TXT / CSV
             const text = await file.text();
             return text
                 .split(/\r?\n/)
@@ -2019,8 +2189,69 @@
         });
 
         // =========================================================================
-        // ГЕНЕРАТОР КАРТОЧКИ ИТОГОВ (ПОСТ 1080×1080 И СТОРИС 1080×1920)
+        // ГЕНЕРАТОР БРЕНДИРОВАННОЙ КАРТОЧКИ ИТОГОВ (ПОСТ 1080×1080 / СТОРИС 1080×1920)
         // =========================================================================
+        function updateShareBgControls() {
+            const mode = shareBgMode.value;
+            shareCustomColorBox.style.display = (mode === 'customColor') ? 'grid' : 'none';
+            shareCustomImageBox.style.display = (mode === 'image') ? 'flex' : 'none';
+        }
+
+        function drawCoverImage(cCtx, img, W, H) {
+            const imgRatio = img.width / img.height;
+            const canvasRatio = W / H;
+            let drawW, drawH, offsetX, offsetY;
+            if (imgRatio > canvasRatio) {
+                drawH = H;
+                drawW = img.width * (H / img.height);
+                offsetX = (W - drawW) / 2;
+                offsetY = 0;
+            } else {
+                drawW = W;
+                drawH = img.height * (W / img.width);
+                offsetX = 0;
+                offsetY = (H - drawH) / 2;
+            }
+            cCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
+        }
+
+        function drawBrandBlock(sCtx, W, centerY, isLightText, accentColor) {
+            const company = (shareCompanyName.value || '').trim();
+            const hasLogo = !!shareLogoImg;
+            if (!hasLogo && !company) return 0;
+
+            const logoSize = 68;
+            const gap = (hasLogo && company) ? 20 : 0;
+            sCtx.font = '800 32px Inter, Arial, sans-serif';
+            const textW = company ? Math.min(680, sCtx.measureText(truncateLabel(company, 32)).width) : 0;
+            const totalW = (hasLogo ? logoSize : 0) + gap + textW;
+            let x = (W - totalW) / 2;
+
+            if (hasLogo) {
+                sCtx.save();
+                sCtx.beginPath();
+                sCtx.roundRect(x, centerY - logoSize / 2, logoSize, logoSize, 14);
+                sCtx.clip();
+                const ratio = Math.min(logoSize / shareLogoImg.width, logoSize / shareLogoImg.height);
+                const lw = shareLogoImg.width * ratio;
+                const lh = shareLogoImg.height * ratio;
+                sCtx.fillStyle = isLightText ? 'rgba(255,255,255,0.16)' : 'rgba(15,23,42,0.08)';
+                sCtx.fillRect(x, centerY - logoSize / 2, logoSize, logoSize);
+                sCtx.drawImage(shareLogoImg, x + (logoSize - lw) / 2, centerY - lh / 2, lw, lh);
+                sCtx.restore();
+                x += logoSize + gap;
+            }
+
+            if (company) {
+                sCtx.fillStyle = isLightText ? '#FFFFFF' : '#0F172A';
+                sCtx.textAlign = 'left';
+                sCtx.textBaseline = 'middle';
+                sCtx.font = '800 32px Inter, Arial, sans-serif';
+                sCtx.fillText(truncateLabel(company, 32), x, centerY);
+            }
+            return logoSize + 22;
+        }
+
         function renderShareCardCanvas() {
             const format = shareCardFormat.value;
             const W = 1080;
@@ -2030,60 +2261,96 @@
             const sCtx = shareCardCanvas.getContext('2d');
 
             const palette = PALETTES[paletteSelect.value] || PALETTES.business;
-            const bgDark = palette[0];
-            const accent = palette[1];
-            const highlight = palette[2];
+            const bgMode = shareBgMode.value;
+            const isLightText = (shareTextTheme.value === 'light');
+            const badgeColor = (bgMode === 'customColor') ? shareBgColor2.value : palette[2];
 
-            // Фон с благородным градиентом
-            const grad = sCtx.createLinearGradient(0, 0, W, H);
-            grad.addColorStop(0, bgDark);
-            grad.addColorStop(1, accent);
-            sCtx.fillStyle = grad;
-            sCtx.fillRect(0, 0, W, H);
+            // 1. Фон
+            if (bgMode === 'image' && shareBgImg) {
+                drawCoverImage(sCtx, shareBgImg, W, H);
+                const dimAlpha = parseInt(shareBgDimRange.value, 10) / 100;
+                sCtx.fillStyle = isLightText ? `rgba(15,23,42,${dimAlpha})` : `rgba(255,255,255,${dimAlpha})`;
+                sCtx.fillRect(0, 0, W, H);
+            } else {
+                const c1 = (bgMode === 'customColor') ? shareBgColor1.value : palette[0];
+                const c2 = (bgMode === 'customColor') ? shareBgColor2.value : palette[1];
+                const grad = sCtx.createLinearGradient(0, 0, W, H);
+                grad.addColorStop(0, c1);
+                grad.addColorStop(1, c2);
+                sCtx.fillStyle = grad;
+                sCtx.fillRect(0, 0, W, H);
+            }
 
-            // Декоративная рамка
-            sCtx.strokeStyle = 'rgba(255,255,255,0.18)';
+            // Рамка
+            sCtx.strokeStyle = isLightText ? 'rgba(255,255,255,0.20)' : 'rgba(15,23,42,0.16)';
             sCtx.lineWidth = 4;
             sCtx.strokeRect(48, 48, W - 96, H - 96);
 
-            // Заголовок и дата
-            const title = (shareCardTitle.value || 'Итоги розыгрыша').trim();
+            const brandPos = shareBrandPos.value;
+            const hasBrand = !!(shareLogoImg || (shareCompanyName.value || '').trim());
+
+            let cursorY = (format === 'story') ? 130 : 102;
+
+            // Если лого и компания сверху
+            if (brandPos === 'top' && hasBrand) {
+                drawBrandBlock(sCtx, W, cursorY + 20, isLightText, badgeColor);
+                cursorY += (format === 'story') ? 105 : 88;
+            }
+
+            // Дата
             const dateStr = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
-
-            sCtx.fillStyle = 'rgba(255,255,255,0.68)';
-            sCtx.font = '700 28px Inter, Arial, sans-serif';
+            sCtx.fillStyle = isLightText ? 'rgba(255,255,255,0.72)' : 'rgba(15,23,42,0.65)';
+            sCtx.font = '700 26px Inter, Arial, sans-serif';
             sCtx.textAlign = 'center';
-            sCtx.fillText(dateStr.toUpperCase(), W / 2, format === 'story' ? 140 : 115);
+            sCtx.textBaseline = 'middle';
+            sCtx.fillText(dateStr.toUpperCase(), W / 2, cursorY);
+            cursorY += (format === 'story') ? 68 : 58;
 
-            sCtx.fillStyle = '#FFFFFF';
-            sCtx.font = '800 58px Inter, Arial, sans-serif';
-            sCtx.fillText(truncateLabel(title, 28), W / 2, format === 'story' ? 215 : 185);
+            // Заголовок
+            const title = (shareCardTitle.value || 'Итоги розыгрыша').trim();
+            sCtx.fillStyle = isLightText ? '#FFFFFF' : '#0F172A';
+            sCtx.font = '800 56px Inter, Arial, sans-serif';
+            sCtx.fillText(truncateLabel(title, 28), W / 2, cursorY);
+            cursorY += (format === 'story') ? 54 : 46;
 
-            // Линия-разделитель
-            sCtx.fillStyle = 'rgba(255,255,255,0.35)';
-            sCtx.fillRect(W / 2 - 120, format === 'story' ? 255 : 218, 240, 4);
+            // Подзаголовок («Какой это был розыгрыш»)
+            const subtitle = (shareCardSubtitle.value || '').trim();
+            if (subtitle) {
+                sCtx.fillStyle = isLightText ? 'rgba(255,255,255,0.84)' : 'rgba(15,23,42,0.78)';
+                sCtx.font = '600 28px Inter, Arial, sans-serif';
+                sCtx.fillText(truncateLabel(subtitle, 54), W / 2, cursorY);
+                cursorY += 40;
+            }
+
+            // Разделитель
+            sCtx.fillStyle = isLightText ? 'rgba(255,255,255,0.35)' : 'rgba(15,23,42,0.22)';
+            sCtx.fillRect(W / 2 - 120, cursorY, 240, 4);
+            cursorY += (format === 'story') ? 46 : 36;
+
+            // Резерв места снизу (под бренд + подпись портала)
+            const footerReserved = (brandPos === 'bottom' && hasBrand) ? 205 : 115;
+            const availH = H - cursorY - footerReserved;
 
             // Список победителей
             const indexed = history.map((item, idx) => ({ num: idx + 1, ...item }));
             const rows = (historySortSelect.value === 'desc') ? indexed.reverse() : indexed;
-            const maxRows = (format === 'story') ? 16 : 9;
+            const maxRows = (format === 'story') ? 15 : 8;
             const visible = rows.slice(0, maxRows);
 
-            const startY = (format === 'story') ? 320 : 268;
-            const availH = H - startY - (format === 'story' ? 160 : 120);
-            const rowH = Math.min(88, Math.max(58, Math.floor(availH / Math.max(visible.length, 1))));
+            const rowH = Math.min(86, Math.max(56, Math.floor(availH / Math.max(visible.length, 1))));
+            const cardRowBg = isLightText ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.07)';
 
             visible.forEach((row, i) => {
-                const y = startY + i * rowH;
+                const y = cursorY + i * rowH;
                 const boxH = rowH - 12;
 
-                sCtx.fillStyle = 'rgba(255,255,255,0.10)';
+                sCtx.fillStyle = cardRowBg;
                 sCtx.beginPath();
                 sCtx.roundRect(80, y, W - 160, boxH, 14);
                 sCtx.fill();
 
                 // Номер
-                sCtx.fillStyle = highlight;
+                sCtx.fillStyle = badgeColor;
                 sCtx.beginPath();
                 sCtx.roundRect(96, y + (boxH - 44) / 2, 54, 44, 10);
                 sCtx.fill();
@@ -2094,9 +2361,9 @@
                 sCtx.textBaseline = 'middle';
                 sCtx.fillText(String(row.num), 123, y + boxH / 2);
 
-                // Имя участника
+                // Участник
                 sCtx.textAlign = 'left';
-                sCtx.fillStyle = '#FFFFFF';
+                sCtx.fillStyle = isLightText ? '#FFFFFF' : '#0F172A';
                 sCtx.font = '700 28px Inter, Arial, sans-serif';
                 const hasPrize = row.prize && row.prize !== '—';
                 sCtx.fillText(truncateLabel(row.name, hasPrize ? 22 : 34), 172, y + boxH / 2);
@@ -2104,21 +2371,28 @@
                 // Приз справа
                 if (hasPrize) {
                     sCtx.textAlign = 'right';
-                    sCtx.fillStyle = 'rgba(255,255,255,0.82)';
+                    sCtx.fillStyle = isLightText ? 'rgba(255,255,255,0.84)' : 'rgba(15,23,42,0.75)';
                     sCtx.font = '600 24px Inter, Arial, sans-serif';
                     sCtx.fillText(truncateLabel(row.prize, 22), W - 104, y + boxH / 2);
                 }
             });
 
             if (rows.length > maxRows) {
-                sCtx.fillStyle = 'rgba(255,255,255,0.72)';
-                sCtx.font = '600 24px Inter, Arial, sans-serif';
+                sCtx.fillStyle = isLightText ? 'rgba(255,255,255,0.75)' : 'rgba(15,23,42,0.68)';
+                sCtx.font = '600 23px Inter, Arial, sans-serif';
                 sCtx.textAlign = 'center';
-                sCtx.fillText(`И ещё ${rows.length - maxRows} результат(ов) в полном отчёте`, W / 2, H - 115);
+                sCtx.fillText(`И ещё ${rows.length - maxRows} результат(ов) в полном отчёте`, W / 2, H - footerReserved + 12);
+            }
+
+            // Нижний блок: лого + компания (чуть выше Онлайн-Инструменты PRO)
+            if (brandPos === 'bottom' && hasBrand) {
+                drawBrandBlock(sCtx, W, H - 148, isLightText, badgeColor);
+                sCtx.fillStyle = isLightText ? 'rgba(255,255,255,0.20)' : 'rgba(15,23,42,0.15)';
+                sCtx.fillRect(W / 2 - 180, H - 104, 360, 2);
             }
 
             // Подпись портала внизу
-            sCtx.fillStyle = 'rgba(255,255,255,0.55)';
+            sCtx.fillStyle = isLightText ? 'rgba(255,255,255,0.58)' : 'rgba(15,23,42,0.52)';
             sCtx.font = '600 22px Inter, Arial, sans-serif';
             sCtx.textAlign = 'center';
             sCtx.fillText('Онлайн-Инструменты PRO • Колесо фортуны', W / 2, H - 72);
@@ -2137,8 +2411,67 @@
             shareCardModal.style.display = 'none';
         });
 
-        shareCardTitle.addEventListener('input', renderShareCardCanvas);
-        shareCardFormat.addEventListener('change', renderShareCardCanvas);
+        [shareCardTitle, shareCardSubtitle, shareCompanyName, shareBgColor1, shareBgColor2, shareBgDimRange].forEach(el => {
+            el.addEventListener('input', () => {
+                shareBgDimVal.textContent = shareBgDimRange.value + '%';
+                saveSharePrefs();
+                renderShareCardCanvas();
+            });
+        });
+
+        [shareCardFormat, shareBgMode, shareTextTheme, shareBrandPos].forEach(el => {
+            el.addEventListener('change', () => {
+                updateShareBgControls();
+                saveSharePrefs();
+                renderShareCardCanvas();
+            });
+        });
+
+        shareBgImageInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            e.target.value = '';
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    shareBgImg = img;
+                    renderShareCardCanvas();
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        clearShareBgImgBtn.addEventListener('click', () => {
+            shareBgImg = null;
+            shareBgImageInput.value = '';
+            renderShareCardCanvas();
+        });
+
+        shareLogoInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            e.target.value = '';
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    shareLogoImg = img;
+                    clearShareLogoBtn.style.display = 'inline-flex';
+                    renderShareCardCanvas();
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        clearShareLogoBtn.addEventListener('click', () => {
+            shareLogoImg = null;
+            shareLogoInput.value = '';
+            clearShareLogoBtn.style.display = 'none';
+            renderShareCardCanvas();
+        });
 
         document.getElementById('downloadShareCardBtn').addEventListener('click', () => {
             renderShareCardCanvas();
