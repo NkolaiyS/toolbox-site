@@ -14,11 +14,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 
     <title>Генератор QR-кодов онлайн бесплатно — с логотипом, для оплаты ГОСТ, КБК, ОКТМО, ВК, Telegram, MAX</title>
-    <meta name="description" content="Бесплатный генератор QR-кодов онлайн без регистрации: создать QR-код для ссылки, ВКонтакте, Telegram, MAX, оплаты по реквизитам (ГОСТ Р 56042-2014, КБК, ОКТМО), распознавание реквизитов с фото и текста, Wi-Fi, визитки vCard, телефона, SMS и почты. Логотип в центре, стиль точек и скачивание в PNG, JPG, SVG и PDF.">
-    <meta name="keywords" content="генератор qr кодов, создать qr код онлайн бесплатно, qr код для оплаты по реквизитам, qr код кбк октмо, распознать реквизиты с фото в qr код, qr код с логотипом, qr код вконтакте, qr код telegram, qr код max, qr код для wifi, скачать qr код в svg и pdf">
+    <meta name="description" content="Бесплатный генератор QR-кодов онлайн без регистрации: создать QR-код для ссылки, ВКонтакте, Telegram, MAX, оплаты по реквизитам (ГОСТ Р 56042-2014, КБК, ОКТМО), распознавание реквизитов из PDF, фото и текста, Wi-Fi, визитки vCard, телефона, SMS и почты. Логотип в центре, стиль точек и скачивание в PNG, JPG, SVG и PDF.">
+    <meta name="keywords" content="генератор qr кодов, создать qr код онлайн бесплатно, qr код для оплаты по реквизитам, qr код кбк октмо, распознать реквизиты из pdf в qr код, распознать реквизиты с фото, qr код с логотипом, qr код вконтакте, qr код telegram, qr код max, qr код для wifi, скачать qr код в svg и pdf">
 
-    <meta property="og:title" content="Генератор QR-кодов онлайн — с логотипом, оплатой по ГОСТ и распознаванием с фото">
-    <meta property="og:description" content="Мгновенное создание QR-кодов для ссылок, мессенджеров (ВК, Telegram, MAX), оплаты по реквизитам с КБК и ОКТМО, Wi-Fi и визиток. Автозаполнение по тексту и фото. Скачивание в PNG, JPG, SVG и PDF.">
+    <meta property="og:title" content="Генератор QR-кодов онлайн — с логотипом, оплатой по ГОСТ и распознаванием из PDF и фото">
+    <meta property="og:description" content="Мгновенное создание QR-кодов для ссылок, мессенджеров (ВК, Telegram, MAX), оплаты по реквизитам с КБК и ОКТМО, Wi-Fi и визиток. Автозаполнение по тексту, фото и PDF. Скачивание в PNG, JPG, SVG и PDF.">
     <meta property="og:type" content="website">
 
     <script type="application/ld+json">
@@ -30,7 +30,7 @@
           "name": "Генератор QR-кодов онлайн с логотипом и оплатой по ГОСТ",
           "applicationCategory": "UtilityApplication",
           "operatingSystem": "Web Browser",
-          "description": "Бесплатный браузерный инструмент для создания QR-кодов (ссылки, мессенджеры, оплата ГОСТ Р 56042-2014 с КБК и ОКТМО, распознавание реквизитов с фото и текста, Wi-Fi, визитки vCard, контакты) с логотипом, выбором стиля модулей и экспортом в PNG, JPG, SVG и PDF.",
+          "description": "Бесплатный браузерный инструмент для создания QR-кодов (ссылки, мессенджеры, оплата ГОСТ Р 56042-2014 с КБК и ОКТМО, распознавание реквизитов из PDF, фото и текста, Wi-Fi, визитки vCard, контакты) с логотипом, выбором стиля модулей и экспортом в PNG, JPG, SVG и PDF.",
           "offers": {
             "@type": "Offer",
             "price": "0",
@@ -45,15 +45,15 @@
               "name": "Как создать QR-код для оплаты по реквизитам с КБК и ОКТМО?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Выберите вкладку «Оплата (ГОСТ)», заполните поля вручную, вставьте текст реквизитов или загрузите фото квитанции для распознавания в браузере. Код формируется по стандарту ГОСТ Р 56042-2014 (ST00012) и обычно распознаётся российскими банковскими приложениями."
+                "text": "Выберите вкладку «Оплата (ГОСТ)», заполните поля вручную, вставьте текст реквизитов или загрузите файл PDF либо фото счёта для распознавания в браузере. Код формируется по стандарту ГОСТ Р 56042-2014 (ST00012) и обычно распознаётся российскими банковскими приложениями."
               }
             },
             {
               "@type": "Question",
-              "name": "Можно ли заполнить реквизиты по фотографии квитанции без отправки на сервер?",
+              "name": "Можно ли заполнить реквизиты из PDF-счёта или фотографии без отправки на сервер?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Да, на вкладке «Оплата (ГОСТ)» встроено распознавание текста (OCR) на базе Tesseract.js. Изображение обрабатывается локально в браузере, после чего найденные реквизиты автоматически подставляются в поля."
+                "text": "Да, на вкладке «Оплата (ГОСТ)» встроено извлечение текста из PDF через PDF.js и распознавание изображений (OCR) на базе Tesseract.js. Электронные PDF читаются напрямую, а сканы и фотографии обрабатываются локально в браузере."
               }
             },
             {
@@ -70,9 +70,10 @@
     }
     </script>
 
-    <!-- Библиотека генерации QR-кодов, библиотека сборки PDF и OCR Tesseract.js в браузере -->
+    <!-- Библиотека генерации QR-кодов, сборка PDF, чтение PDF.js и OCR Tesseract.js в браузере -->
     <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" crossorigin="anonymous"></script>
 
     <style>
@@ -879,7 +880,7 @@
 
         <h1 class="page-title">📱 Генератор QR-кодов онлайн (логотип, стиль, ГОСТ-оплата)</h1>
         <p class="page-subtitle">
-            Создавайте QR-коды для ссылок, ВКонтакте, Telegram, MAX, оплаты по реквизитам (ГОСТ Р 56042-2014 с КБК и ОКТМО), Wi-Fi, визиток и контактов. Автозаполнение реквизитов из текста или фото квитанции прямо в браузере, экспорт в PNG, JPG, SVG и PDF.
+            Создавайте QR-коды для ссылок, ВКонтакте, Telegram, MAX, оплаты по реквизитам (ГОСТ Р 56042-2014 с КБК и ОКТМО), Wi-Fi, визиток и контактов. Автозаполнение реквизитов из текста, фото или PDF-счёта прямо в браузере, экспорт в PNG, JPG, SVG и PDF.
         </p>
 
         <!-- РАБОЧАЯ ОБЛАСТЬ -->
@@ -930,21 +931,21 @@
                             Стандарт <strong>ГОСТ Р 56042-2014 (ST00012)</strong> для оплаты квитанций, бюджетных и коммерческих платежей (ИНН, КПП, БИК, КБК, ОКТМО) через банковские приложения.
                         </div>
 
-                        <!-- БЛОК АВТОЗАПОЛНЕНИЯ: ТЕКСТ И ФОТО (OCR) -->
+                        <!-- БЛОК АВТОЗАПОЛНЕНИЯ: ТЕКСТ, ФОТО И PDF -->
                         <div class="smart-box">
-                            <div class="smart-box-title">⚡ Автозаполнение реквизитов (текст или фото)</div>
+                            <div class="smart-box-title">⚡ Автозаполнение реквизитов (текст, фото или PDF)</div>
                             <div class="control-group">
                                 <textarea id="rawReqText" rows="3" placeholder="Вставьте текст с реквизитами организации (ИНН, КПП, БИК, р/с, к/с, КБК, ОКТМО, назначение платежа)..."></textarea>
                             </div>
                             <div class="logo-upload-row">
                                 <button type="button" class="btn btn-primary btn-sm" id="parseTextBtn">📋 Распознать текст</button>
-                                <label class="file-upload-btn" for="ocrImageInput" style="padding: 7px 11px; font-size: 11px;">
-                                    📷 Загрузить фото / скриншот
+                                <label class="file-upload-btn" for="ocrFileInput" style="padding: 7px 11px; font-size: 11px;">
+                                    📷 Загрузить фото / PDF
                                 </label>
-                                <input type="file" id="ocrImageInput" accept="image/*" style="display: none;">
+                                <input type="file" id="ocrFileInput" accept="image/*,application/pdf" style="display: none;">
                             </div>
                             <div class="ocr-status" id="ocrStatus"></div>
-                            <span class="hint-inline">Распознавание работает локально в браузере (Tesseract.js). Всегда проверяйте цифры после автозаполнения.</span>
+                            <span class="hint-inline">Электронные PDF читаются напрямую (PDF.js), сканы и фото распознаются локально в браузере (Tesseract.js). Всегда сверяйте цифры перед оплатой.</span>
                         </div>
 
                         <!-- БЛОК СОХРАНЕНИЯ ШАБЛОНОВ -->
@@ -1192,13 +1193,13 @@
             <h2>Возможности генератора QR-кодов</h2>
             <ul>
                 <li><strong>Оплата по реквизитам (ГОСТ Р 56042-2014):</strong> поддержка полей КБК, ОКТМО, ИНН, КПП, БИК, расчётного и корреспондентского счетов, ФИО плательщика и назначения платежа — сумма автоматически переводится в копейки.</li>
-                <li><strong>Автозаполнение по тексту и фото квитанции:</strong> вставьте скопированный текст реквизитов или загрузите фотографию/скриншот — встроенный OCR-движок (Tesseract.js) распознает данные прямо в браузере и заполнит поля.</li>
+                <li><strong>Автозаполнение из текста, фото и PDF:</strong> вставьте текст реквизитов или загрузите электронный счёт (PDF), скан или фото — текстовые PDF читаются мгновенно через PDF.js, а изображения и сканы распознаются через Tesseract.js.</li>
                 <li><strong>Сохранение шаблонов и ссылка с реквизитами:</strong> часто используемые реквизиты сохраняются в браузере в один клик, а сформированной ссылкой можно поделиться, чтобы форма открывалась уже заполненной.</li>
                 <li><strong>Мессенджеры, дизайн и 4 формата экспорта:</strong> ВКонтакте, Telegram, MAX, WhatsApp, выбор формы точек, логотип в центре и скачивание в PNG, JPG, векторном SVG и PDF.</li>
             </ul>
             <h3>Конфиденциальность</h3>
             <p style="margin-bottom: 0;">
-                Все QR-коды, распознавание текста с фото и шаблоны обрабатываются и хранятся локально в памяти вашего браузера без отправки реквизитов, контактов и изображений на внешние серверы.
+                Все QR-коды, чтение PDF, распознавание текста с фото и шаблоны обрабатываются и хранятся локально в памяти вашего браузера без отправки реквизитов, контактов и файлов на внешние серверы.
             </p>
         </section>
 
@@ -1284,6 +1285,10 @@
     </div>
 
     <script>
+        if (typeof pdfjsLib !== 'undefined') {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+        }
+
         function toggleTheme() {
             const root = document.documentElement;
             if (root.getAttribute('data-theme') === 'dark') {
@@ -1420,11 +1425,32 @@
         });
 
         // =========================================================================
-        // АВТОЗАПОЛНЕНИЕ РЕКВИЗИТОВ (ПАРСЕР ТЕКСТА + OCR ПО ФОТО TESSERACT.JS)
+        // АВТОЗАПОЛНЕНИЕ РЕКВИЗИТОВ: НОРМАЛИЗАЦИЯ, ПАРСЕР, PDF.JS И TESSERACT.JS
         // =========================================================================
+        function normalizeHomoglyphs(str) {
+            // Замена греческих и латинских букв-двойников на кириллицу в ключевых метках счетов
+            const map = {
+                'Α':'А','Β':'В','Ε':'Е','Ζ':'З','Η':'Н','Ι':'И','Κ':'К','Μ':'М','Ν':'Н','Ο':'О','Π':'П','Ρ':'Р','Τ':'Т','Υ':'У','Χ':'Х',
+                'α':'а','β':'в','ε':'е','κ':'к','μ':'м','ο':'о','π':'п','ρ':'р','τ':'т','υ':'у','χ':'х',
+                'A':'А','B':'В','C':'С','E':'Е','H':'Н','K':'К','M':'М','O':'О','P':'Р','T':'Т','X':'Х',
+                'a':'а','c':'с','e':'е','o':'о','p':'р','x':'х'
+            };
+            return str
+                .replace(/ΚΠΠ|KPP|ΚΡΡ/gi, 'КПП')
+                .replace(/ΠΑΟ|PAO/gi, 'ПАО')
+                .replace(/ИHH|ИНH|ИHН|IНН|INN/gi, 'ИНН')
+                .replace(/БMK|БИK|BIK/gi, 'БИК')
+                .replace(/KБK|KBK/gi, 'КБК')
+                .replace(/([А-Яа-яЁё])([A-Za-zΑ-ω])/g, (m, c1, c2) => c1 + (map[c2] || c2))
+                .replace(/([A-Za-zΑ-ω])([А-Яа-яЁё])/g, (m, c1, c2) => (map[c1] || c1) + c2);
+        }
+
         function parseRequisitesText(raw) {
             if (!raw) return 0;
-            const text = raw.replace(/\u00A0/g, ' ').replace(/\r/g, '\n');
+            const text = normalizeHomoglyphs(raw)
+                .replace(/\u00A0/g, ' ')
+                .replace(/\r/g, '\n');
+            const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
             let filled = 0;
 
             const setIfFound = (id, val) => {
@@ -1439,7 +1465,7 @@
                 return m ? m[1].replace(/\D/g, '') : '';
             };
 
-            // ИНН (10 или 12 цифр)
+            // ИНН (первый в счёте — обычно поставщик/получатель)
             setIfFound('payInn', matchDigits(/ИНН\s*[:№-]?\s*(\d{10,12})/i));
             // КПП (9 цифр)
             setIfFound('payKpp', matchDigits(/КПП\s*[:№-]?\s*(\d{9})/i));
@@ -1450,40 +1476,78 @@
             // ОКТМО (8 или 11 цифр)
             setIfFound('payOktmo', matchDigits(/ОКТМО\s*[:№-]?\s*(\d{8,11})/i));
 
-            // Расчётный / казначейский счёт (20 цифр)
+            // Расчётный / казначейский счёт (20 цифр) с явной подписью
             const rs = matchDigits(/(?:р\/с|р\.\s*сч\.?|расч[её]тный\s+сч[её]т|казначейский\s+сч[её]т|номер\s+сч[её]та\s+получателя|сч[её]т\s+получателя)\s*[:№-]?\s*(\d[\d\s]{18,24}\d)/i);
             if (rs.length === 20) setIfFound('payAcc', rs);
 
-            // Корр. / единый казначейский счёт (20 цифр)
+            // Корр. / единый казначейский счёт (20 цифр) с явной подписью
             const ks = matchDigits(/(?:к\/с|к\.\s*сч\.?|корр\.?\s*сч[её]т|единый\s+казначейский\s+сч[её]т|екс)\s*[:№-]?\s*(\d[\d\s]{18,24}\d)/i);
             if (ks.length === 20) setIfFound('payCorresp', ks);
 
-            // Получатель
-            const recMatch = text.match(/(?:получатель|наименование\s+получателя|наименование\s+организации)\s*[:\-]\s*([^\n]+)/i);
-            if (recMatch) setIfFound('payName', recMatch[1]);
-
-            // Банк
-            const bankMatch = text.match(/(?:банк\s+получателя|наименование\s+банка|банк)\s*[:\-]\s*([^\n]+)/i);
-            if (bankMatch) setIfFound('payBank', bankMatch[1]);
-
-            // Назначение платежа
-            const purpMatch = text.match(/(?:назначение\s+платежа|основание\s+платежа)\s*[:\-]\s*([^\n]+)/i);
-            if (purpMatch) setIfFound('payPurpose', purpMatch[1]);
-
-            // Сумма
-            const sumMatch = text.match(/(?:сумма\s*(?:платежа|к\s+оплате)?|итого)\s*[:\-]?\s*(\d+(?:[.,]\d{1,2})?)/i);
-            if (sumMatch) setIfFound('paySum', sumMatch[1].replace(',', '.'));
-
-            // Резервный поиск 20-значных счетов, если рядом не было подписей
+            // Поиск всех 20-значных счетов (включая «Сч. № ...» без р/с и к/с)
+            const all20 = text.match(/\b\d{20}\b/g) || [];
             if (!document.getElementById('payAcc').value) {
-                const all20 = text.match(/\b\d{20}\b/g) || [];
                 const acc20 = all20.find(x => /^(401|405|406|407|408|031|032)/.test(x));
                 if (acc20) setIfFound('payAcc', acc20);
             }
             if (!document.getElementById('payCorresp').value) {
-                const all20 = text.match(/\b\d{20}\b/g) || [];
                 const corr20 = all20.find(x => /^(301|40102)/.test(x));
                 if (corr20) setIfFound('payCorresp', corr20);
+            }
+
+            // Получатель (с двоеточием или форма счёта «Поставщик ...»)
+            let recName = '';
+            const recMatch = text.match(/(?:получатель|наименование\s+получателя|наименование\s+организации)\s*[:\-]\s*([^\n]+)/i);
+            if (recMatch) {
+                recName = recMatch[1];
+            } else {
+                const supplierMatch = text.match(/Поставщик\s+(?:\([^)]+\)\s*:?\s*)?([^,\n]+(?:["»][^"\n]+["»])?)/i);
+                if (supplierMatch) {
+                    recName = supplierMatch[1].trim();
+                } else {
+                    const orgLine = lines.find(l => /^(ООО|ИП|АО|ПАО|ЗАО|ФГБУ|ГБУ|МБУ|ГКУ|МКУ|АНО)\b/i.test(l) && !/покупатель|заказчик/i.test(l));
+                    if (orgLine) recName = orgLine.split(',')[0].trim();
+                }
+            }
+            if (recName) setIfFound('payName', recName);
+
+            // Банк получателя (с двоеточием или строка перед «Банк получателя»)
+            let bankName = '';
+            const bankMatch = text.match(/(?:банк\s+получателя|наименование\s+банка|банк)\s*[:\-]\s*([^\n]+)/i);
+            if (bankMatch && bankMatch[1].trim().length > 2) {
+                bankName = bankMatch[1].trim();
+            } else {
+                const bankLabelIdx = lines.findIndex(l => /^Банк\s+получателя$/i.test(l));
+                if (bankLabelIdx > 0) {
+                    const collected = [];
+                    for (let i = Math.max(0, bankLabelIdx - 3); i < bankLabelIdx; i++) {
+                        if (!/^(ИНН|КПП|БИК|Сч\.|Получатель)/i.test(lines[i])) {
+                            collected.push(lines[i]);
+                        }
+                    }
+                    bankName = collected.join(' ').trim();
+                }
+            }
+            if (bankName) setIfFound('payBank', bankName);
+
+            // Сумма (приоритет: Всего к оплате / Итого / Сумма)
+            const sumMatch = text.match(/(?:всего\s+к\s+оплате|к\s+оплате|итого|сумма\s*(?:платежа)?)\s*[:\-|]?\s*(\d[\d\s]*[.,]\d{2}|\d+(?:[.,]\d{1,2})?)/i);
+            if (sumMatch) {
+                const normalizedSum = sumMatch[1].replace(/\s+/g, '').replace(',', '.');
+                setIfFound('paySum', normalizedSum);
+            }
+
+            // Назначение платежа (с двоеточием или из строки «Счет на оплату ...» + «Основание»)
+            const purpMatch = text.match(/(?:назначение\s+платежа)\s*[:\-]\s*([^\n]+)/i);
+            if (purpMatch) {
+                setIfFound('payPurpose', purpMatch[1]);
+            } else {
+                const invoiceMatch = text.match(/(Сч[её]т\s+на\s+оплату\s*№?\s*[^\n]+)/i);
+                const baseMatch = text.match(/Основание\s*[:\-]\s*([^\n]+)/i);
+                const parts = [];
+                if (invoiceMatch) parts.push(invoiceMatch[1].trim());
+                if (baseMatch) parts.push(baseMatch[1].trim());
+                if (parts.length > 0) setIfFound('payPurpose', parts.join(', '));
             }
 
             renderQr();
@@ -1497,44 +1561,104 @@
             const count = parseRequisitesText(raw);
             ocrStatus.style.display = 'block';
             if (count > 0) {
-                ocrStatus.textContent = `✅ Заполнено полей: ${count}. Проверьте правильность данных перед оплатой.`;
+                ocrStatus.textContent = `✅ Заполнено полей: ${count}. Обязательно сверьте цифры с оригиналом перед оплатой.`;
             } else {
                 ocrStatus.textContent = '⚠️ Не удалось автоматически найти реквизиты в тексте. Попробуйте вставить строки с подписями (ИНН, БИК, КБК и т. д.).';
             }
         });
 
-        // Распознавание фото / скриншота локально в браузере (Tesseract.js)
-        document.getElementById('ocrImageInput').addEventListener('change', async (e) => {
+        async function runTesseractOnSource(source, prefixLabel) {
+            if (typeof Tesseract === 'undefined') {
+                throw new Error('Библиотека распознавания (Tesseract.js) не загрузилась.');
+            }
+            const result = await Tesseract.recognize(source, 'rus', {
+                logger: (m) => {
+                    if (m.status === 'recognizing text') {
+                        ocrStatus.textContent = `⏳ ${prefixLabel}: ${Math.round(m.progress * 100)}%...`;
+                    }
+                }
+            });
+            return result.data && result.data.text ? result.data.text : '';
+        }
+
+        // Извлечение текста из PDF (прямой слой через PDF.js, либо OCR для скана)
+        async function extractTextFromPdfFile(file) {
+            if (typeof pdfjsLib === 'undefined') {
+                throw new Error('Библиотека чтения PDF (PDF.js) не загрузилась.');
+            }
+            const arrayBuffer = await file.arrayBuffer();
+            const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+            let fullText = '';
+
+            // Читаем текстовый слой первых 2 страниц
+            const pagesToRead = Math.min(pdf.numPages, 2);
+            for (let p = 1; p <= pagesToRead; p++) {
+                const page = await pdf.getPage(p);
+                const content = await page.getTextContent();
+                let lastY = null;
+                const pageLines = [];
+                for (const item of content.items) {
+                    const y = Math.round(item.transform[5]);
+                    if (lastY !== null && Math.abs(y - lastY) > 6) {
+                        pageLines.push('\n');
+                    } else if (lastY !== null) {
+                        pageLines.push(' ');
+                    }
+                    pageLines.push(item.str);
+                    lastY = y;
+                }
+                fullText += pageLines.join('') + '\n';
+            }
+
+            if (fullText.trim().length >= 30) {
+                return { text: fullText.trim(), mode: 'pdf-text' };
+            }
+
+            // Если текстового слоя нет — это скан: рендерим 1-ю страницу и запускаем OCR
+            ocrStatus.textContent = '⏳ В PDF не найден текстовый слой — запускаем распознавание скана...';
+            const firstPage = await pdf.getPage(1);
+            const viewport = firstPage.getViewport({ scale: 2.0 });
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = viewport.width;
+            tempCanvas.height = viewport.height;
+            await firstPage.render({ canvasContext: tempCanvas.getContext('2d'), viewport }).promise;
+
+            const ocrText = await runTesseractOnSource(tempCanvas, 'Распознавание PDF-скана');
+            return { text: ocrText.trim(), mode: 'pdf-ocr' };
+        }
+
+        // Загрузка фото / скриншота / PDF-счёта
+        document.getElementById('ocrFileInput').addEventListener('change', async (e) => {
             const file = e.target.files[0];
             if (!file) return;
             e.target.value = '';
 
-            if (typeof Tesseract === 'undefined') {
-                ocrStatus.style.display = 'block';
-                ocrStatus.textContent = '⚠️ Библиотека распознавания (Tesseract.js) не загрузилась. Проверьте подключение к интернету.';
-                return;
-            }
-
             ocrStatus.style.display = 'block';
-            ocrStatus.textContent = '⏳ Подготовка распознавания русского текста в браузере...';
+            const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
 
             try {
-                const result = await Tesseract.recognize(file, 'rus', {
-                    logger: (m) => {
-                        if (m.status === 'recognizing text') {
-                            ocrStatus.textContent = `⏳ Распознавание фото: ${Math.round(m.progress * 100)}%...`;
-                        }
-                    }
-                });
-                const text = result.data && result.data.text ? result.data.text : '';
+                let text = '';
+                let mode = 'image';
+
+                if (isPdf) {
+                    ocrStatus.textContent = '⏳ Чтение PDF-документа в браузере...';
+                    const extracted = await extractTextFromPdfFile(file);
+                    text = extracted.text;
+                    mode = extracted.mode;
+                } else {
+                    ocrStatus.textContent = '⏳ Подготовка распознавания русского текста в браузере...';
+                    text = await runTesseractOnSource(file, 'Распознавание фото');
+                }
+
                 document.getElementById('rawReqText').value = text.trim();
                 const count = parseRequisitesText(text);
+                const sourceLabel = mode === 'pdf-text' ? 'PDF прочитан напрямую' : (mode === 'pdf-ocr' ? 'PDF-скан распознан' : 'Фото распознано');
                 ocrStatus.textContent = count > 0
-                    ? `✅ Фото распознано, заполнено полей: ${count}. Обязательно сверьте цифры с оригиналом.`
-                    : '⚠️ Текст распознан, но реквизиты не определены автоматически. Отредактируйте текст выше и нажмите «Распознать текст».';
+                    ? `✅ ${sourceLabel}, заполнено полей: ${count}. Обязательно сверьте цифры с оригиналом.`
+                    : `⚠️ ${sourceLabel}, но реквизиты не определены автоматически. Отредактируйте текст выше и нажмите «Распознать текст».`;
             } catch (err) {
                 console.error(err);
-                ocrStatus.textContent = '⚠️ Ошибка при распознавании изображения. Попробуйте более чёткое фото или скриншот.';
+                ocrStatus.textContent = '⚠️ Ошибка при обработке файла. Проверьте подключение к интернету или попробуйте более чёткий файл.';
             }
         });
 
@@ -1823,7 +1947,7 @@
         }
 
         document.querySelectorAll('input, textarea, select').forEach(el => {
-            if (el.id !== 'logoInput' && el.id !== 'ocrImageInput' && el.id !== 'rawReqText' && el.id !== 'payTemplateSelect') {
+            if (el.id !== 'logoInput' && el.id !== 'ocrFileInput' && el.id !== 'rawReqText' && el.id !== 'payTemplateSelect') {
                 el.addEventListener('input', renderQr);
             }
         });
