@@ -13,12 +13,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 
-    <title>Генератор случайных чисел онлайн бесплатно — без повторов, из списка, жеребьёвка</title>
-    <meta name="description" content="Бесплатный генератор случайных чисел онлайн: выбор числа из диапазона от и до, генерация нескольких чисел без повторов, исключение чисел, случайный выбор из списка и жеребьёвка очерёдности. История и копирование прямо в браузере.">
-    <meta name="keywords" content="генератор случайных чисел онлайн, рандомайзер чисел, случайное число без повторов, генератор чисел от 1 до 100, случайный выбор из списка, жеребьёвка онлайн бесплатно">
+    <title>Генератор случайных чисел онлайн бесплатно — без повторов, из списка, с призами и отчётом</title>
+    <meta name="description" content="Бесплатный генератор случайных чисел онлайн: выбор числа из диапазона от и до без повторов, исключение чисел, импорт списков и призов из TXT/CSV/DOCX/PDF, жеребьёвка, журнал победителей, экспорт CSV и брендированная карточка итогов для сторис.">
+    <meta name="keywords" content="генератор случайных чисел онлайн, рандомайзер чисел, случайное число без повторов, генератор чисел от 1 до 100, случайный выбор из списка, розыгрыш с призами, жеребьёвка онлайн бесплатно, карточка итогов розыгрыша сторис">
 
-    <meta property="og:title" content="Генератор случайных чисел онлайн бесплатно — рандомайзер и жеребьёвка">
-    <meta property="og:description" content="Точный генератор случайных чисел без повторов, исключение чисел, выбор из списка и жеребьёвка очерёдности без регистрации.">
+    <meta property="og:title" content="Генератор случайных чисел онлайн — рандомайзер, призы и карточка итогов">
+    <meta property="og:description" content="Точный генератор случайных чисел без повторов, импорт TXT/CSV/DOCX/PDF, распределение призов, журнал результатов и карточка для соцсетей без регистрации.">
     <meta property="og:type" content="website">
 
     <script type="application/ld+json">
@@ -30,7 +30,7 @@
           "name": "Генератор случайных чисел онлайн",
           "applicationCategory": "UtilityApplication",
           "operatingSystem": "Web Browser",
-          "description": "Бесплатный браузерный инструмент для генерации случайных чисел в диапазоне с исключением и без повторов, случайного выбора из списка и жеребьёвки.",
+          "description": "Бесплатный браузерный инструмент для генерации случайных чисел, выбора из списка (TXT/CSV/DOCX/PDF), распределения призов/заданий, жеребьёвки, ведения журнала результатов и создания карточек итогов для сторис и постов.",
           "offers": {
             "@type": "Offer",
             "price": "0",
@@ -50,18 +50,18 @@
             },
             {
               "@type": "Question",
-              "name": "Можно ли исключить определённые числа из генерации?",
+              "name": "Можно ли загрузить список участников или призов из Word, PDF или таблицы?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Да, введите ненужные числа в поле «Исключить числа» через запятую или пробел — они не попадут в итоговую выборку."
+                "text": "Да, нажмите «Файл» рядом со списком участников или призов и выберите документ TXT, CSV, DOCX или PDF — чтение выполняется локально в браузере."
               }
             },
             {
               "@type": "Question",
-              "name": "Подходит ли инструмент для жеребьёвки и случайного выбора из списка?",
+              "name": "Как красиво оформить итоги розыгрыша для соцсетей или сторис?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Да, переключитесь на вкладку «Из списка» или «Жеребьёвка», вставьте фамилии или варианты (либо загрузите файл TXT/CSV) и запустите распределение."
+                "text": "Нажмите кнопку «Карточка (Пост / Сторис)» над журналом результатов, введите название и описание розыгрыша, при желании добавьте логотип, название компании и свой фон, затем скачайте PNG или нажмите «Поделиться»."
               }
             }
           ]
@@ -69,6 +69,10 @@
       ]
     }
     </script>
+
+    <!-- Библиотеки для чтения Word (.docx) и PDF (.pdf) локально в браузере -->
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" crossorigin="anonymous"></script>
 
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -264,7 +268,7 @@
         }
 
         .container {
-            max-width: 1180px;
+            max-width: 1240px;
             margin: 18px auto 40px;
             padding: 0 16px;
             width: 100%;
@@ -300,7 +304,7 @@
             font-size: 14px;
             color: var(--text-muted);
             margin-bottom: 20px;
-            max-width: 820px;
+            max-width: 880px;
         }
 
         .workspace-card {
@@ -348,11 +352,11 @@
 
         .rng-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1.05fr 0.95fr;
             gap: 24px;
             align-items: start;
         }
-        @media (max-width: 880px) {
+        @media (max-width: 900px) {
             .rng-grid {
                 grid-template-columns: 1fr;
             }
@@ -368,6 +372,16 @@
             gap: 14px;
         }
 
+        .prize-panel {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
         .result-box {
             background: var(--canvas-bg);
             border: 1px solid var(--border-color);
@@ -376,8 +390,10 @@
             display: flex;
             flex-direction: column;
             gap: 16px;
-            min-height: 290px;
+            min-height: 330px;
             justify-content: space-between;
+            position: sticky;
+            top: 120px;
         }
 
         .result-display {
@@ -385,8 +401,9 @@
             border: 1px solid var(--border-color);
             border-radius: 12px;
             padding: 24px 16px;
-            min-height: 170px;
+            min-height: 190px;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
@@ -399,13 +416,25 @@
             box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.04);
         }
         .result-display.big-single {
-            font-size: 54px;
+            font-size: 56px;
             letter-spacing: -1px;
         }
         .result-display.empty {
             color: var(--text-muted);
             font-size: 14px;
             font-weight: 600;
+        }
+
+        .result-prize-banner {
+            display: none;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent-emerald);
+            background: rgba(4, 120, 87, 0.10);
+            border: 1px solid rgba(4, 120, 87, 0.25);
+            padding: 8px 14px;
+            border-radius: 8px;
+            text-align: center;
         }
 
         .control-group {
@@ -453,10 +482,24 @@
             font-weight: 600;
         }
         textarea {
-            min-height: 155px;
+            min-height: 135px;
             resize: vertical;
             font-weight: 500;
             line-height: 1.5;
+        }
+        input[type="color"] {
+            width: 100%;
+            height: 36px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--card-bg);
+            cursor: pointer;
+            padding: 2px;
+        }
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--primary);
+            cursor: pointer;
         }
         input:focus, select:focus, textarea:focus {
             border-color: var(--primary);
@@ -466,7 +509,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 600;
             color: var(--text-main);
             cursor: pointer;
@@ -475,18 +518,30 @@
             width: 16px;
             height: 16px;
             accent-color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .import-status {
+            display: none;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 7px 10px;
+            border-radius: 8px;
+            background: var(--primary-soft);
+            color: var(--text-main);
+            border: 1px solid rgba(30, 58, 138, 0.2);
         }
 
         .tool-btns-row {
             display: flex;
-            gap: 8px;
+            gap: 6px;
             flex-wrap: wrap;
         }
 
         .btn-mini {
             flex: 1;
-            min-width: 88px;
-            padding: 8px 10px;
+            min-width: 84px;
+            padding: 7px 9px;
             border-radius: 8px;
             border: 1px solid var(--border-color);
             background: var(--card-bg);
@@ -496,6 +551,10 @@
             font-weight: 700;
             cursor: pointer;
             text-align: center;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
             transition: all 0.15s;
         }
         .btn-mini:hover {
@@ -509,12 +568,12 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
-            padding: 13px 18px;
+            padding: 12px 16px;
             background-color: #0F172A;
             color: #FFFFFF;
             border-radius: 10px;
             font-weight: 800;
-            font-size: 13px;
+            font-size: 12.5px;
             text-transform: uppercase;
             letter-spacing: 0.4px;
             border: none;
@@ -526,6 +585,7 @@
         }
         .btn:hover { opacity: 0.92; }
         .btn-emerald { background-color: var(--accent-emerald); }
+        .btn-orange { background-color: var(--accent-orange); }
         .btn-outline {
             background-color: transparent;
             border: 1.5px solid var(--border-color);
@@ -546,6 +606,7 @@
             border-radius: 99px;
         }
 
+        /* ЖУРНАЛ РЕЗУЛЬТАТОВ (ТАБЛИЦА) */
         .history-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
@@ -557,35 +618,108 @@
             gap: 10px;
         }
 
-        .history-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            max-height: 240px;
+        .history-table-wrap {
+            overflow-x: auto;
+            max-height: 290px;
             overflow-y: auto;
         }
 
-        .history-item {
-            background: var(--input-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 9px 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
+        table.history-table {
+            width: 100%;
+            border-collapse: collapse;
             font-size: 13px;
         }
-        .history-item-val {
-            font-weight: 700;
-            color: var(--text-main);
-            word-break: break-word;
-            flex: 1;
+        table.history-table th,
+        table.history-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
         }
-        .history-item-meta {
+        table.history-table th {
             font-size: 11px;
+            text-transform: uppercase;
             color: var(--text-muted);
-            white-space: nowrap;
+            font-weight: 700;
+            background: var(--input-bg);
+            position: sticky;
+            top: 0;
+        }
+
+        /* МОДАЛЬНЫЕ ОКНА */
+        .winner-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3500;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .winner-card {
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            border-radius: 16px;
+            padding: 26px 22px;
+            max-width: 470px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .winner-label {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .winner-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .share-card-modal {
+            max-width: 740px;
+            max-height: 92vh;
+            overflow-y: auto;
+            text-align: left;
+        }
+
+        .share-settings-section {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .share-preview-wrap {
+            background: var(--canvas-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 12px 0;
+        }
+
+        canvas#shareCardCanvas {
+            max-width: 100%;
+            max-height: 440px;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
         }
 
         .info-banner-card {
@@ -800,9 +934,9 @@
             <span>Генератор случайных чисел</span>
         </div>
 
-        <h1 class="page-title">🔢 Генератор случайных чисел онлайн</h1>
+        <h1 class="page-title">🔢 Генератор случайных чисел и розыгрышей</h1>
         <p class="page-subtitle">
-            Получайте одно или сразу несколько случайных чисел в заданном диапазоне с исключением лишних значений и без повторов, выбирайте победителей из списка или проводите жеребьёвку очерёдности прямо в браузере.
+            Получайте случайные числа без повторов, загружайте списки участников и призов из TXT / CSV / Word / PDF, проводите жеребьёвку и оформляйте итоги в таблицу CSV или брендированную карточку для поста и сторис.
         </p>
 
         <!-- РАБОЧАЯ ОБЛАСТЬ -->
@@ -864,7 +998,7 @@
 
                         <label class="checkbox-label">
                             <input type="checkbox" id="numUnique" checked>
-                            Без повторов (каждое число выпадает только 1 раз)
+                            Без повторов внутри одного запуска
                         </label>
                     </div>
 
@@ -879,8 +1013,8 @@
                         </div>
 
                         <div class="tool-btns-row">
-                            <label class="btn-mini" for="listFileInput" style="cursor: pointer;">📂 TXT / CSV</label>
-                            <input type="file" id="listFileInput" accept=".txt,.csv,text/plain,text/csv" style="display: none;">
+                            <label class="btn-mini" for="listFileInput" style="cursor: pointer;" title="Поддерживаются TXT, CSV, DOCX (Word), PDF">📂 Файл</label>
+                            <input type="file" id="listFileInput" accept=".txt,.csv,.docx,.pdf,text/plain,text/csv,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display: none;">
                             <button type="button" class="btn-mini" id="dedupeListBtn">🧹 Дубли</button>
                             <button type="button" class="btn-mini" id="clearListBtn">🗑️ Очистить</button>
                         </div>
@@ -919,7 +1053,43 @@
                         </div>
                     </div>
 
-                    <button type="button" class="btn btn-primary-action" id="generateBtn" style="width: 100%; margin-top: 4px;">
+                    <!-- ОПЦИЯ ПРИВЯЗКИ ПРИЗОВ / ЗАДАНИЙ -->
+                    <div class="prize-panel" id="prizeBox">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="enablePrizesCheck">
+                            Привязывать приз / задание к результату
+                        </label>
+                        <div id="prizesInner" style="display: none; flex-direction: column; gap: 10px;">
+                            <div class="control-group">
+                                <div class="control-header-row">
+                                    <label for="prizesInput">Список призов / заданий</label>
+                                    <span class="count-badge" id="prizesCountBadge">0 шт.</span>
+                                </div>
+                                <textarea id="prizesInput" style="min-height: 105px;" placeholder="По одному призу или заданию на строку..."></textarea>
+                            </div>
+                            <div class="tool-btns-row">
+                                <label class="btn-mini" for="prizesFileInput" style="cursor: pointer;">📂 Загрузить призы (файл)</label>
+                                <input type="file" id="prizesFileInput" accept=".txt,.csv,.docx,.pdf,text/plain,text/csv,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display: none;">
+                                <button type="button" class="btn-mini" id="clearPrizesBtn">🗑️ Очистить</button>
+                            </div>
+                            <div class="control-group">
+                                <label for="prizeAssignMode">Порядок выдачи призов</label>
+                                <select id="prizeAssignMode">
+                                    <option value="sequential" selected>По порядку из списка (1-й приз → 1-му победителю)</option>
+                                    <option value="random">Случайный приз из списка (без повтора)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="import-status" id="importStatus"></div>
+
+                    <label class="checkbox-label" id="autoExcludeRow">
+                        <input type="checkbox" id="autoExcludeCheck">
+                        Автоматически исключать выпавшее число / участника
+                    </label>
+
+                    <button type="button" class="btn btn-primary-action" id="generateBtn" style="width: 100%; margin-top: 2px;">
                         Сгенерировать
                     </button>
                 </div>
@@ -931,7 +1101,10 @@
                         <span class="count-badge" id="resultMetaBadge">Готово к запуску</span>
                     </div>
 
-                    <div class="result-display empty" id="resultDisplay">Нажмите «Сгенерировать», чтобы получить случайный результат</div>
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <div class="result-display empty" id="resultDisplay">Нажмите «Сгенерировать», чтобы получить случайный результат</div>
+                        <div class="result-prize-banner" id="resultPrizeBanner"></div>
+                    </div>
 
                     <div class="tool-btns-row">
                         <button type="button" class="btn btn-emerald" id="copyResultBtn" style="flex: 1; padding: 10px 14px; font-size: 12px;">📋 Копировать</button>
@@ -941,14 +1114,37 @@
 
             </div>
 
-            <!-- ИСТОРИЯ ГЕНЕРАЦИЙ -->
+            <!-- ЖУРНАЛ РЕЗУЛЬТАТОВ (ТАБЛИЦА + СОРТИРОВКА + КАРТОЧКА + CSV) -->
             <div class="history-card">
-                <div class="control-header-row">
-                    <span style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px;">🕒 История генераций</span>
-                    <button type="button" class="btn-mini" id="clearHistoryBtn" style="flex: none;">Очистить историю</button>
+                <div class="control-header-row" style="flex-wrap: wrap;">
+                    <span style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-main);">🏆 Журнал результатов (кому что выдавать)</span>
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
+                        <select id="historySortSelect" style="width: auto; padding: 6px 10px; font-size: 11.5px;">
+                            <option value="asc" selected>Сначала первый (1, 2, 3…)</option>
+                            <option value="desc">Сначала последний (свежие сверху)</option>
+                        </select>
+                        <button type="button" class="btn-mini" id="openShareCardBtn" style="flex: none; background: var(--primary-soft); color: var(--primary); border-color: var(--primary);">🖼️ Карточка (Пост / Сторис)</button>
+                        <button type="button" class="btn-mini" id="copyHistoryBtn" style="flex: none;">📋 Копировать</button>
+                        <button type="button" class="btn-mini" id="exportCsvBtn" style="flex: none;">⬇️ CSV</button>
+                        <button type="button" class="btn-mini" id="clearHistoryBtn" style="flex: none;">Очистить</button>
+                    </div>
                 </div>
-                <div class="history-list" id="historyList">
-                    <div style="font-size: 12.5px; color: var(--text-muted); text-align: center; padding: 10px;">История пока пуста</div>
+                <div class="history-table-wrap">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 48px;">№</th>
+                                <th>Участник / Число</th>
+                                <th>Приз / Задание</th>
+                                <th style="width: 96px;">Время</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <tr>
+                                <td colspan="4" style="color: var(--text-muted); text-align: center; padding: 14px;">Пока нет результатов — нажмите «Сгенерировать»</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
 
@@ -956,11 +1152,12 @@
 
         <!-- SEO-БЛОК -->
         <section class="info-banner-card">
-            <h2>Где используется генератор случайных чисел и жеребьёвка</h2>
+            <h2>Где используется генератор случайных чисел и розыгрышей</h2>
             <ul>
-                <li><strong>Розыгрыши и конкурсы:</strong> быстро выберите одно или несколько случайных чисел (номеров билетов или комментариев) без повторений и с исключением недействительных номеров.</li>
-                <li><strong>Случайный выбор из списка:</strong> загрузите готовый список фамилий, команд или тем из файла <code>.txt</code> / <code>.csv</code> и выберите нужного победителя в один клик.</li>
-                <li><strong>Жеребьёвка и очерёдность выступлений:</strong> перемешайте участников или диапазон чисел в случайный нумерованный порядок для соревнований, собраний и учебных заданий.</li>
+                <li><strong>Розыгрыши по номерам и билетам:</strong> выберите диапазон, включите привязку призов и автоисключение выпавших чисел — каждый победитель и его приз сразу попадут в журнал по порядку.</li>
+                <li><strong>Большие списки из TXT / CSV / Word / PDF:</strong> загрузите участников или список призов одной кнопкой — файлы разбираются локально прямо в браузере.</li>
+                <li><strong>Жеребьёвка и очерёдность:</strong> перемешайте участников или диапазон чисел в случайный нумерованный порядок и выгрузите итог в CSV или TXT.</li>
+                <li><strong>Карточка итогов для сторис и соцсетей:</strong> кнопка «Карточка (Пост / Сторис)» формирует готовый PNG 1080×1080 или 1080×1920 с описанием розыгрыша, своим фоном, логотипом и названием компании.</li>
             </ul>
             <p style="margin-bottom: 0;">
                 Генерация использует встроенный криптографически стойкий источник случайных чисел браузера (<code>crypto.getRandomValues</code> при доступности) и полностью выполняется локально на вашем устройстве.
@@ -1001,6 +1198,131 @@
             &copy; <script>document.write(new Date().getFullYear())</script> Онлайн-Инструменты PRO. Все вычисления выполняются локально в браузере.
         </div>
     </footer>
+
+    <!-- ОКНО НАПОМИНАНИЯ ПЕРЕД СТАРТОМ РОЗЫГРЫША -->
+    <div class="winner-modal" id="confirmClearModal">
+        <div class="winner-card">
+            <div class="winner-label">Проверка перед стартом</div>
+            <div style="font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 10px;" id="confirmClearTitle">В журнале остались прошлые результаты</div>
+            <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 20px;">
+                Очистить журнал перед началом нового розыгрыша, чтобы старые записи не перемешались с новыми?
+            </p>
+            <div class="winner-actions">
+                <button type="button" class="btn btn-orange" id="confirmClearAndGoBtn">Очистить и начать</button>
+                <button type="button" class="btn btn-outline" id="confirmKeepAndGoBtn">Продолжить текущий</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО КАРТОЧКИ ИТОГОВ (ПОСТ / СТОРИС) -->
+    <div class="winner-modal" id="shareCardModal">
+        <div class="winner-card share-card-modal">
+            <div class="modal-close" id="closeShareCardBtn">&times;</div>
+            <h3 style="font-size: 17px; font-weight: 800; margin-bottom: 12px;">🖼️ Карточка итогов для поста или сторис</h3>
+
+            <!-- ТЕКСТ И ФОРМАТ -->
+            <div class="share-settings-section">
+                <div class="two-col">
+                    <div class="control-group">
+                        <label for="shareCardTitle">Заголовок карточки</label>
+                        <input type="text" id="shareCardTitle" value="Итоги розыгрыша" placeholder="Например: Итоги розыгрыша">
+                    </div>
+                    <div class="control-group">
+                        <label for="shareCardFormat">Формат изображения</label>
+                        <select id="shareCardFormat">
+                            <option value="story" selected>Сторис (1080 × 1920)</option>
+                            <option value="post">Пост / квадрат (1080 × 1080)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label for="shareCardSubtitle">Какой это был розыгрыш (подзаголовок)</label>
+                    <input type="text" id="shareCardSubtitle" placeholder="Например: Розыгрыш сертификатов среди подписчиков">
+                </div>
+            </div>
+
+            <!-- ФОН КАРТОЧКИ -->
+            <div class="share-settings-section">
+                <div class="two-col">
+                    <div class="control-group">
+                        <label for="shareBgMode">Фон карточки</label>
+                        <select id="shareBgMode">
+                            <option value="business" selected>Деловая (Графит + Синий)</option>
+                            <option value="emeraldGold">Премиум (Изумруд + Янтарь)</option>
+                            <option value="burgundy">Бордо и сланец</option>
+                            <option value="mono">Монохром (Минимализм)</option>
+                            <option value="customColor">Свой цвет / градиент</option>
+                            <option value="image">Своё изображение (фото / баннер)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="shareTextTheme">Цвет текста</label>
+                        <select id="shareTextTheme">
+                            <option value="light" selected>Светлый (для тёмного фона)</option>
+                            <option value="dark">Тёмный (для светлого фона)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="two-col" id="shareCustomColorBox" style="display: none;">
+                    <div class="control-group">
+                        <label for="shareBgColor1">Основной цвет фона</label>
+                        <input type="color" id="shareBgColor1" value="#0F172A">
+                    </div>
+                    <div class="control-group">
+                        <label for="shareBgColor2">Второй цвет (градиент)</label>
+                        <input type="color" id="shareBgColor2" value="#1E3A8A">
+                    </div>
+                </div>
+
+                <div id="shareCustomImageBox" style="display: none; flex-direction: column; gap: 8px;">
+                    <div class="tool-btns-row">
+                        <label class="btn-mini" for="shareBgImageInput" style="cursor: pointer;">🖼️ Загрузить фон (JPG / PNG)</label>
+                        <input type="file" id="shareBgImageInput" accept="image/*" style="display: none;">
+                        <button type="button" class="btn-mini" id="clearShareBgImgBtn" style="flex: none;">Убрать фото</button>
+                    </div>
+                    <div class="control-group">
+                        <div class="control-header-row">
+                            <label for="shareBgDimRange">Затемнение фонового фото (для читаемости)</label>
+                            <span class="count-badge" id="shareBgDimVal">45%</span>
+                        </div>
+                        <input type="range" id="shareBgDimRange" min="0" max="80" value="45">
+                    </div>
+                </div>
+            </div>
+
+            <!-- БРЕНДИРОВАНИЕ: ЛОГОТИП И НАЗВАНИЕ КОМПАНИИ -->
+            <div class="share-settings-section">
+                <div class="two-col">
+                    <div class="control-group">
+                        <label for="shareCompanyName">Название компании / проекта</label>
+                        <input type="text" id="shareCompanyName" placeholder="Например: Студия «Пример»">
+                    </div>
+                    <div class="control-group">
+                        <label for="shareBrandPos">Расположение лого и названия</label>
+                        <select id="shareBrandPos">
+                            <option value="bottom" selected>Внизу (над «Онлайн-Инструменты PRO»)</option>
+                            <option value="top">Вверху (над датой и заголовком)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="tool-btns-row">
+                    <label class="btn-mini" for="shareLogoInput" style="cursor: pointer;">🏷️ Загрузить логотип (PNG / JPG)</label>
+                    <input type="file" id="shareLogoInput" accept="image/*" style="display: none;">
+                    <button type="button" class="btn-mini" id="clearShareLogoBtn" style="flex: none; display: none;">Убрать лого</button>
+                </div>
+            </div>
+
+            <div class="share-preview-wrap">
+                <canvas id="shareCardCanvas" width="1080" height="1920"></canvas>
+            </div>
+
+            <div class="winner-actions" style="justify-content: flex-end;">
+                <button type="button" class="btn btn-outline" id="shareCardSystemBtn">📤 Поделиться</button>
+                <button type="button" class="btn btn-emerald" id="downloadShareCardBtn">⬇️ Скачать PNG</button>
+            </div>
+        </div>
+    </div>
 
     <!-- МОДАЛЬНОЕ ОКНО КАТАЛОГА -->
     <div class="modal" id="pagesModal">
@@ -1049,6 +1371,10 @@
     </div>
 
     <script>
+        if (typeof pdfjsLib !== 'undefined') {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+        }
+
         function toggleTheme() {
             const root = document.documentElement;
             if (root.getAttribute('data-theme') === 'dark') {
@@ -1070,12 +1396,24 @@
             if (e.target === document.getElementById('pagesModal')) closePagesModal();
         });
 
-        const STORAGE_LIST_KEY = 'toolbox_rng_list_v1';
-        const STORAGE_HISTORY_KEY = 'toolbox_rng_history_v1';
+        const STORAGE_LIST_KEY = 'toolbox_rng_list_v2';
+        const STORAGE_PRIZES_KEY = 'toolbox_rng_prizes_v2';
+        const STORAGE_HISTORY_KEY = 'toolbox_rng_history_v2';
+        const STORAGE_SHARE_KEY = 'toolbox_rng_share_prefs_v1';
+
+        const PALETTES = {
+            business: ['#0F172A', '#1E3A8A', '#2563EB'],
+            emeraldGold: ['#064E3B', '#047857', '#B45309'],
+            burgundy: ['#450A0A', '#7F1D1D', '#334155'],
+            mono: ['#111827', '#374151', '#4B5563']
+        };
 
         let activeMode = 'numbers'; // 'numbers', 'list', 'shuffle'
         let lastOutputText = '';
-        let history = [];
+        let history = []; // хронологический порядок (push)
+        let sessionStarted = false;
+        let shareBgImg = null;
+        let shareLogoImg = null;
 
         const modeTabs = document.getElementById('modeTabs');
         const panelNumbers = document.getElementById('panelNumbers');
@@ -1087,11 +1425,46 @@
 
         const listInput = document.getElementById('listInput');
         const listCountBadge = document.getElementById('listCountBadge');
+        const enablePrizesCheck = document.getElementById('enablePrizesCheck');
+        const prizesInner = document.getElementById('prizesInner');
+        const prizesInput = document.getElementById('prizesInput');
+        const prizesCountBadge = document.getElementById('prizesCountBadge');
+        const prizeAssignMode = document.getElementById('prizeAssignMode');
+        const autoExcludeCheck = document.getElementById('autoExcludeCheck');
+        const importStatus = document.getElementById('importStatus');
+
         const resultDisplay = document.getElementById('resultDisplay');
         const resultMetaBadge = document.getElementById('resultMetaBadge');
-        const historyList = document.getElementById('historyList');
+        const resultPrizeBanner = document.getElementById('resultPrizeBanner');
 
-        // Криптографически стойкий генератор целого числа в диапазоне [min, max]
+        const historySortSelect = document.getElementById('historySortSelect');
+        const historyTableBody = document.getElementById('historyTableBody');
+
+        const confirmClearModal = document.getElementById('confirmClearModal');
+        const confirmClearTitle = document.getElementById('confirmClearTitle');
+        const confirmClearAndGoBtn = document.getElementById('confirmClearAndGoBtn');
+        const confirmKeepAndGoBtn = document.getElementById('confirmKeepAndGoBtn');
+
+        const shareCardModal = document.getElementById('shareCardModal');
+        const shareCardTitle = document.getElementById('shareCardTitle');
+        const shareCardSubtitle = document.getElementById('shareCardSubtitle');
+        const shareCardFormat = document.getElementById('shareCardFormat');
+        const shareBgMode = document.getElementById('shareBgMode');
+        const shareTextTheme = document.getElementById('shareTextTheme');
+        const shareCustomColorBox = document.getElementById('shareCustomColorBox');
+        const shareBgColor1 = document.getElementById('shareBgColor1');
+        const shareBgColor2 = document.getElementById('shareBgColor2');
+        const shareCustomImageBox = document.getElementById('shareCustomImageBox');
+        const shareBgImageInput = document.getElementById('shareBgImageInput');
+        const clearShareBgImgBtn = document.getElementById('clearShareBgImgBtn');
+        const shareBgDimRange = document.getElementById('shareBgDimRange');
+        const shareBgDimVal = document.getElementById('shareBgDimVal');
+        const shareCompanyName = document.getElementById('shareCompanyName');
+        const shareBrandPos = document.getElementById('shareBrandPos');
+        const shareLogoInput = document.getElementById('shareLogoInput');
+        const clearShareLogoBtn = document.getElementById('clearShareLogoBtn');
+        const shareCardCanvas = document.getElementById('shareCardCanvas');
+
         function secureRandomInt(min, max) {
             const range = max - min + 1;
             if (range <= 1) return min;
@@ -1117,13 +1490,14 @@
             return copy;
         }
 
-        function parseList() {
-            return listInput.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        function parseLines(raw) {
+            return String(raw || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
         }
 
-        function updateListCount() {
-            listCountBadge.textContent = `${parseList().length} шт.`;
-            try { localStorage.setItem(STORAGE_LIST_KEY, listInput.value); } catch {}
+        function truncateLabel(text, maxChars) {
+            const s = String(text || '');
+            if (s.length <= maxChars) return s;
+            return s.slice(0, maxChars - 1) + '…';
         }
 
         function escapeHtml(str) {
@@ -1134,97 +1508,171 @@
                 .replace(/"/g, '&quot;');
         }
 
+        function showImportMsg(msg) {
+            importStatus.style.display = 'block';
+            importStatus.textContent = msg;
+        }
+
+        function saveLists() {
+            try {
+                localStorage.setItem(STORAGE_LIST_KEY, listInput.value);
+                localStorage.setItem(STORAGE_PRIZES_KEY, prizesInput.value);
+            } catch {}
+        }
+
+        function saveHistory() {
+            try {
+                localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(history));
+            } catch {}
+        }
+
+        function updateCounts() {
+            listCountBadge.textContent = `${parseLines(listInput.value).length} шт.`;
+            prizesCountBadge.textContent = `${parseLines(prizesInput.value).length} шт.`;
+            saveLists();
+        }
+
         function renderHistory() {
             if (history.length === 0) {
-                historyList.innerHTML = '<div style="font-size: 12.5px; color: var(--text-muted); text-align: center; padding: 10px;">История пока пуста</div>';
+                historyTableBody.innerHTML = '<tr><td colspan="4" style="color: var(--text-muted); text-align: center; padding: 14px;">Пока нет результатов — нажмите «Сгенерировать»</td></tr>';
                 return;
             }
-            historyList.innerHTML = history.map(h => `
-                <div class="history-item">
-                    <div class="history-item-val">${escapeHtml(h.preview)}</div>
-                    <div class="history-item-meta">${escapeHtml(h.label)} • ${escapeHtml(h.time)}</div>
-                </div>
+            const indexed = history.map((item, idx) => ({ num: idx + 1, ...item }));
+            const rowsToShow = (historySortSelect.value === 'desc') ? indexed.reverse() : indexed;
+            historyTableBody.innerHTML = rowsToShow.map(item => `
+                <tr>
+                    <td>${item.num}</td>
+                    <td><strong>${escapeHtml(item.name)}</strong></td>
+                    <td>${escapeHtml(item.prize || '—')}</td>
+                    <td style="color: var(--text-muted); font-size: 12px;">${escapeHtml(item.time)}</td>
+                </tr>
             `).join('');
         }
 
-        function pushHistory(label, text) {
+        function pushHistoryEntry(name, prize) {
             const time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            const flat = text.replace(/\s+/g, ' ').trim();
-            const preview = flat.length > 90 ? flat.slice(0, 89) + '…' : flat;
-            history.unshift({ label, preview, time });
-            if (history.length > 30) history.pop();
-            try { localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(history)); } catch {}
+            history.push({ name: String(name), prize: prize || '—', time });
+            if (history.length > 250) history.shift();
+            saveHistory();
             renderHistory();
         }
 
-        function showResult(text, meta, isBigSingle) {
-            lastOutputText = text;
+        function showResult(text, meta, isBigSingle, prizeText = '') {
+            lastOutputText = prizeText ? `${text} — ${prizeText}` : text;
             resultDisplay.classList.remove('empty', 'big-single');
             if (isBigSingle) resultDisplay.classList.add('big-single');
             resultDisplay.textContent = text;
             resultMetaBadge.textContent = meta;
+
+            if (prizeText) {
+                resultPrizeBanner.style.display = 'block';
+                resultPrizeBanner.textContent = `Приз / задание: ${prizeText}`;
+            } else {
+                resultPrizeBanner.style.display = 'none';
+            }
         }
 
-        modeTabs.addEventListener('click', (e) => {
-            const tab = e.target.closest('.mode-tab');
-            if (!tab) return;
-            modeTabs.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
-            tab.classList.add('active');
-            activeMode = tab.getAttribute('data-mode');
+        function takeNextPrize() {
+            if (!enablePrizesCheck.checked) return '';
+            const prizes = parseLines(prizesInput.value);
+            if (prizes.length === 0) return '';
+            let idx = 0;
+            if (prizeAssignMode.value === 'random') {
+                idx = secureRandomInt(0, prizes.length - 1);
+            }
+            const chosen = prizes.splice(idx, 1)[0];
+            prizesInput.value = prizes.join('\n');
+            updateCounts();
+            return chosen;
+        }
 
-            panelNumbers.style.display = (activeMode === 'numbers') ? 'flex' : 'none';
-            panelList.style.display = (activeMode === 'list' || activeMode === 'shuffle') ? 'flex' : 'none';
-            listSelectOpts.style.display = (activeMode === 'list') ? 'grid' : 'none';
-            shuffleOpts.style.display = (activeMode === 'shuffle') ? 'flex' : 'none';
-        });
+        // =========================================================================
+        // ИМПОРТ ФАЙЛОВ: TXT, CSV, DOCX (MAMMOTH.JS), PDF (PDF.JS)
+        // =========================================================================
+        async function extractLinesFromFile(file) {
+            const name = file.name.toLowerCase();
+            if (name.endsWith('.docx')) {
+                if (typeof mammoth === 'undefined') throw new Error('Библиотека чтения Word (.docx) не загрузилась.');
+                const arrayBuffer = await file.arrayBuffer();
+                const result = await mammoth.extractRawText({ arrayBuffer });
+                return parseLines(result.value || '');
+            }
+            if (name.endsWith('.pdf')) {
+                if (typeof pdfjsLib === 'undefined') throw new Error('Библиотека чтения PDF не загрузилась.');
+                const arrayBuffer = await file.arrayBuffer();
+                const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+                const lines = [];
+                for (let p = 1; p <= pdf.numPages; p++) {
+                    const page = await pdf.getPage(p);
+                    const content = await page.getTextContent();
+                    let lastY = null;
+                    let currentLine = '';
+                    for (const item of content.items) {
+                        const y = Math.round(item.transform[5]);
+                        if (lastY !== null && Math.abs(y - lastY) > 6) {
+                            if (currentLine.trim()) lines.push(currentLine.trim());
+                            currentLine = item.str;
+                        } else {
+                            currentLine += (currentLine ? ' ' : '') + item.str;
+                        }
+                        lastY = y;
+                    }
+                    if (currentLine.trim()) lines.push(currentLine.trim());
+                }
+                return lines;
+            }
+            const text = await file.text();
+            return text.split(/\r?\n/).map(line => line.split(';')[0].trim()).filter(Boolean);
+        }
 
-        shuffleSource.addEventListener('change', () => {
-            shuffleRangeBox.style.display = (shuffleSource.value === 'range') ? 'grid' : 'none';
-        });
-
-        listInput.addEventListener('input', updateListCount);
-
-        document.getElementById('listFileInput').addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            e.target.value = '';
+        async function handleFileImport(file, targetTextarea, label) {
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                const lines = String(ev.target.result || '')
-                    .split(/\r?\n/)
-                    .map(l => l.split(';')[0].trim())
-                    .filter(Boolean);
+            try {
+                showImportMsg(`⏳ Чтение файла «${file.name}»...`);
+                const lines = await extractLinesFromFile(file);
                 if (lines.length === 0) {
-                    alert('В файле не найдено ни одной непустой строки.');
+                    showImportMsg('⚠️ В файле не найдено ни одной непустой строки.');
                     return;
                 }
-                listInput.value = lines.join('\n');
-                updateListCount();
-            };
-            reader.readAsText(file, 'UTF-8');
+                targetTextarea.value = lines.join('\n');
+                sessionStarted = false;
+                updateCounts();
+                showImportMsg(`✅ Загружено (${label}): ${lines.length} шт. из «${file.name}».`);
+            } catch (err) {
+                console.error(err);
+                showImportMsg(`⚠️ Ошибка чтения «${file.name}». Попробуйте формат TXT или CSV.`);
+            }
+        }
+
+        // =========================================================================
+        // ГЕНЕРАЦИЯ С ОДНОКРАТНЫМ НАПОМИНАНИЕМ ПЕРЕД СТАРТОМ
+        // =========================================================================
+        function requestGenerate() {
+            if (!sessionStarted && history.length > 0) {
+                confirmClearTitle.textContent = `В журнале остались прошлые результаты (${history.length} шт.)`;
+                confirmClearModal.style.display = 'flex';
+                return;
+            }
+            sessionStarted = true;
+            executeGenerate();
+        }
+
+        confirmClearAndGoBtn.addEventListener('click', () => {
+            history = [];
+            sessionStarted = true;
+            saveHistory();
+            renderHistory();
+            confirmClearModal.style.display = 'none';
+            executeGenerate();
         });
 
-        document.getElementById('dedupeListBtn').addEventListener('click', () => {
-            const seen = new Set();
-            const unique = [];
-            parseList().forEach(item => {
-                const key = item.toLowerCase();
-                if (!seen.has(key)) {
-                    seen.add(key);
-                    unique.push(item);
-                }
-            });
-            listInput.value = unique.join('\n');
-            updateListCount();
+        confirmKeepAndGoBtn.addEventListener('click', () => {
+            sessionStarted = true;
+            confirmClearModal.style.display = 'none';
+            executeGenerate();
         });
 
-        document.getElementById('clearListBtn').addEventListener('click', () => {
-            if (!confirm('Очистить список?')) return;
-            listInput.value = '';
-            updateListCount();
-        });
-
-        document.getElementById('generateBtn').addEventListener('click', () => {
+        function executeGenerate() {
             if (activeMode === 'numbers') {
                 const min = parseInt(document.getElementById('numMin').value, 10);
                 const max = parseInt(document.getElementById('numMax').value, 10);
@@ -1243,18 +1691,17 @@
                     return;
                 }
 
-                const excludeSet = new Set(
-                    (document.getElementById('numExclude').value || '')
-                        .split(/[\s,;]+/)
-                        .map(s => parseInt(s, 10))
-                        .filter(n => !isNaN(n))
-                );
+                const excludeInputEl = document.getElementById('numExclude');
+                const excludeArr = (excludeInputEl.value || '')
+                    .split(/[\s,;]+/)
+                    .map(s => parseInt(s, 10))
+                    .filter(n => !isNaN(n));
+                const excludeSet = new Set(excludeArr);
 
                 const totalSpan = max - min + 1;
                 let results = [];
 
                 if (unique) {
-                    // Если диапазон небольшой — строим пул; если огромный — набираем через Set
                     if (totalSpan <= 50000) {
                         const pool = [];
                         for (let n = min; n <= max; n++) {
@@ -1297,15 +1744,31 @@
                 if (sortMode === 'asc') results.sort((a, b) => a - b);
                 if (sortMode === 'desc') results.sort((a, b) => b - a);
 
-                const outText = results.join(sep);
-                const isSingle = (results.length === 1 && String(results[0]).length <= 8);
-                showResult(outText, `Числа (${min}…${max}) • ${results.length} шт.`, isSingle);
-                pushHistory(`Числа ${min}…${max}`, outText);
+                if (autoExcludeCheck.checked) {
+                    results.forEach(n => excludeSet.add(n));
+                    excludeInputEl.value = Array.from(excludeSet).join(', ');
+                }
+
+                if (results.length === 1) {
+                    const prize = takeNextPrize();
+                    showResult(String(results[0]), `Число (${min}…${max})`, String(results[0]).length <= 8, prize);
+                    pushHistoryEntry(`№ ${results[0]}`, prize);
+                } else {
+                    const assignedPrizes = [];
+                    results.forEach(n => {
+                        const p = takeNextPrize();
+                        if (p) assignedPrizes.push(p);
+                        pushHistoryEntry(`№ ${n}`, p);
+                    });
+                    const outText = results.join(sep);
+                    const prizeSummary = assignedPrizes.length > 0 ? `Выдано призов: ${assignedPrizes.length}` : '';
+                    showResult(outText, `Числа (${min}…${max}) • ${results.length} шт.`, false, prizeSummary);
+                }
                 return;
             }
 
             if (activeMode === 'list') {
-                const items = parseList();
+                const items = parseLines(listInput.value);
                 if (items.length === 0) {
                     alert('Добавьте хотя бы одну строку в список.');
                     return;
@@ -1318,14 +1781,36 @@
                     return;
                 }
 
-                const picked = unique
-                    ? fisherYatesShuffle(items).slice(0, count)
-                    : Array.from({ length: count }, () => items[secureRandomInt(0, items.length - 1)]);
+                const pickedIndices = [];
+                if (unique) {
+                    const idxs = fisherYatesShuffle(items.map((_, i) => i));
+                    pickedIndices.push(...idxs.slice(0, count));
+                } else {
+                    for (let i = 0; i < count; i++) pickedIndices.push(secureRandomInt(0, items.length - 1));
+                }
 
-                const outText = picked.length === 1 ? picked[0] : picked.map((p, i) => `${i + 1}. ${p}`).join('\n');
-                const isSingle = (picked.length === 1 && picked[0].length <= 18);
-                showResult(outText, `Выбор из списка • ${picked.length} шт.`, isSingle);
-                pushHistory(`Список (${items.length} шт.)`, outText);
+                const pickedValues = pickedIndices.map(i => items[i]);
+
+                if (autoExcludeCheck.checked) {
+                    const toRemove = new Set(pickedIndices);
+                    const remaining = items.filter((_, i) => !toRemove.has(i));
+                    listInput.value = remaining.join('\n');
+                    updateCounts();
+                }
+
+                if (pickedValues.length === 1) {
+                    const prize = takeNextPrize();
+                    showResult(pickedValues[0], `Выбор из списка`, pickedValues[0].length <= 18, prize);
+                    pushHistoryEntry(pickedValues[0], prize);
+                } else {
+                    const outLines = [];
+                    pickedValues.forEach((val, idx) => {
+                        const prize = takeNextPrize();
+                        pushHistoryEntry(val, prize);
+                        outLines.push(prize ? `${idx + 1}. ${val} — ${prize}` : `${idx + 1}. ${val}`);
+                    });
+                    showResult(outLines.join('\n'), `Выбрано: ${pickedValues.length} шт.`, false, '');
+                }
                 return;
             }
 
@@ -1338,9 +1823,9 @@
                         alert('Проверьте диапазон (не более 1000 чисел).');
                         return;
                     }
-                    for (let i = from; i <= to; i++) pool.push(String(i));
+                    for (let i = from; i <= to; i++) pool.push(`№ ${i}`);
                 } else {
-                    pool = parseList();
+                    pool = parseLines(listInput.value);
                     if (pool.length < 2) {
                         alert('Добавьте хотя бы 2 строки для жеребьёвки.');
                         return;
@@ -1348,11 +1833,318 @@
                 }
 
                 const shuffled = fisherYatesShuffle(pool);
-                const outText = shuffled.map((val, idx) => `${idx + 1}. ${val}`).join('\n');
-                showResult(outText, `Жеребьёвка • ${shuffled.length} поз.`, false);
-                pushHistory(`Жеребьёвка (${shuffled.length} шт.)`, outText);
+                const outLines = [];
+                shuffled.forEach((val, idx) => {
+                    const prize = takeNextPrize();
+                    pushHistoryEntry(val, prize);
+                    outLines.push(prize ? `${idx + 1}. ${val} — ${prize}` : `${idx + 1}. ${val}`);
+                });
+                showResult(outLines.join('\n'), `Жеребьёвка • ${shuffled.length} поз.`, false, '');
             }
+        }
+
+        // =========================================================================
+        // ГЕНЕРАТОР БРЕНДИРОВАННОЙ КАРТОЧКИ ИТОГОВ (ПОСТ 1080×1080 / СТОРИС 1080×1920)
+        // =========================================================================
+        function saveSharePrefs() {
+            try {
+                const prefs = {
+                    title: shareCardTitle.value,
+                    subtitle: shareCardSubtitle.value,
+                    company: shareCompanyName.value,
+                    brandPos: shareBrandPos.value,
+                    bgMode: shareBgMode.value,
+                    textTheme: shareTextTheme.value,
+                    bgColor1: shareBgColor1.value,
+                    bgColor2: shareBgColor2.value,
+                    dim: shareBgDimRange.value
+                };
+                localStorage.setItem(STORAGE_SHARE_KEY, JSON.stringify(prefs));
+            } catch {}
+        }
+
+        function loadSharePrefs() {
+            try {
+                const raw = localStorage.getItem(STORAGE_SHARE_KEY);
+                if (!raw) return;
+                const p = JSON.parse(raw);
+                if (p.title) shareCardTitle.value = p.title;
+                if (p.subtitle !== undefined) shareCardSubtitle.value = p.subtitle;
+                if (p.company !== undefined) shareCompanyName.value = p.company;
+                if (p.brandPos) shareBrandPos.value = p.brandPos;
+                if (p.bgMode) shareBgMode.value = p.bgMode;
+                if (p.textTheme) shareTextTheme.value = p.textTheme;
+                if (p.bgColor1) shareBgColor1.value = p.bgColor1;
+                if (p.bgColor2) shareBgColor2.value = p.bgColor2;
+                if (p.dim !== undefined) {
+                    shareBgDimRange.value = p.dim;
+                    shareBgDimVal.textContent = p.dim + '%';
+                }
+            } catch {}
+            updateShareBgControls();
+        }
+
+        function updateShareBgControls() {
+            const mode = shareBgMode.value;
+            shareCustomColorBox.style.display = (mode === 'customColor') ? 'grid' : 'none';
+            shareCustomImageBox.style.display = (mode === 'image') ? 'flex' : 'none';
+        }
+
+        function drawCoverImage(cCtx, img, W, H) {
+            const imgRatio = img.width / img.height;
+            const canvasRatio = W / H;
+            let drawW, drawH, offsetX, offsetY;
+            if (imgRatio > canvasRatio) {
+                drawH = H;
+                drawW = img.width * (H / img.height);
+                offsetX = (W - drawW) / 2;
+                offsetY = 0;
+            } else {
+                drawW = W;
+                drawH = img.height * (W / img.width);
+                offsetX = 0;
+                offsetY = (H - drawH) / 2;
+            }
+            cCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
+        }
+
+        function drawBrandBlock(sCtx, W, centerY, isLightText) {
+            const company = (shareCompanyName.value || '').trim();
+            const hasLogo = !!shareLogoImg;
+            if (!hasLogo && !company) return;
+
+            const logoSize = 68;
+            const gap = (hasLogo && company) ? 20 : 0;
+            sCtx.font = '800 32px Inter, Arial, sans-serif';
+            const textW = company ? Math.min(680, sCtx.measureText(truncateLabel(company, 32)).width) : 0;
+            const totalW = (hasLogo ? logoSize : 0) + gap + textW;
+            let x = (W - totalW) / 2;
+
+            if (hasLogo) {
+                sCtx.save();
+                sCtx.beginPath();
+                sCtx.roundRect(x, centerY - logoSize / 2, logoSize, logoSize, 14);
+                sCtx.clip();
+                const ratio = Math.min(logoSize / shareLogoImg.width, logoSize / shareLogoImg.height);
+                const lw = shareLogoImg.width * ratio;
+                const lh = shareLogoImg.height * ratio;
+                sCtx.fillStyle = isLightText ? 'rgba(255,255,255,0.16)' : 'rgba(15,23,42,0.08)';
+                sCtx.fillRect(x, centerY - logoSize / 2, logoSize, logoSize);
+                sCtx.drawImage(shareLogoImg, x + (logoSize - lw) / 2, centerY - lh / 2, lw, lh);
+                sCtx.restore();
+                x += logoSize + gap;
+            }
+
+            if (company) {
+                sCtx.fillStyle = isLightText ? '#FFFFFF' : '#0F172A';
+                sCtx.textAlign = 'left';
+                sCtx.textBaseline = 'middle';
+                sCtx.font = '800 32px Inter, Arial, sans-serif';
+                sCtx.fillText(truncateLabel(company, 32), x, centerY);
+            }
+        }
+
+        function renderShareCardCanvas() {
+            const format = shareCardFormat.value;
+            const W = 1080;
+            const H = (format === 'story') ? 1920 : 1080;
+            shareCardCanvas.width = W;
+            shareCardCanvas.height = H;
+            const sCtx = shareCardCanvas.getContext('2d');
+
+            const bgMode = shareBgMode.value;
+            const isLightText = (shareTextTheme.value === 'light');
+            const pal = PALETTES[bgMode] || PALETTES.business;
+            const badgeColor = (bgMode === 'customColor') ? shareBgColor2.value : pal[2];
+
+            if (bgMode === 'image' && shareBgImg) {
+                drawCoverImage(sCtx, shareBgImg, W, H);
+                const dimAlpha = parseInt(shareBgDimRange.value, 10) / 100;
+                sCtx.fillStyle = isLightText ? `rgba(15,23,42,${dimAlpha})` : `rgba(255,255,255,${dimAlpha})`;
+                sCtx.fillRect(0, 0, W, H);
+            } else {
+                const c1 = (bgMode === 'customColor') ? shareBgColor1.value : pal[0];
+                const c2 = (bgMode === 'customColor') ? shareBgColor2.value : pal[1];
+                const grad = sCtx.createLinearGradient(0, 0, W, H);
+                grad.addColorStop(0, c1);
+                grad.addColorStop(1, c2);
+                sCtx.fillStyle = grad;
+                sCtx.fillRect(0, 0, W, H);
+            }
+
+            sCtx.strokeStyle = isLightText ? 'rgba(255,255,255,0.20)' : 'rgba(15,23,42,0.16)';
+            sCtx.lineWidth = 4;
+            sCtx.strokeRect(48, 48, W - 96, H - 96);
+
+            const brandPos = shareBrandPos.value;
+            const hasBrand = !!(shareLogoImg || (shareCompanyName.value || '').trim());
+            let cursorY = (format === 'story') ? 130 : 102;
+
+            if (brandPos === 'top' && hasBrand) {
+                drawBrandBlock(sCtx, W, cursorY + 20, isLightText);
+                cursorY += (format === 'story') ? 105 : 88;
+            }
+
+            const dateStr = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+            sCtx.fillStyle = isLightText ? 'rgba(255,255,255,0.72)' : 'rgba(15,23,42,0.65)';
+            sCtx.font = '700 26px Inter, Arial, sans-serif';
+            sCtx.textAlign = 'center';
+            sCtx.textBaseline = 'middle';
+            sCtx.fillText(dateStr.toUpperCase(), W / 2, cursorY);
+            cursorY += (format === 'story') ? 68 : 58;
+
+            const title = (shareCardTitle.value || 'Итоги розыгрыша').trim();
+            sCtx.fillStyle = isLightText ? '#FFFFFF' : '#0F172A';
+            sCtx.font = '800 56px Inter, Arial, sans-serif';
+            sCtx.fillText(truncateLabel(title, 28), W / 2, cursorY);
+            cursorY += (format === 'story') ? 54 : 46;
+
+            const subtitle = (shareCardSubtitle.value || '').trim();
+            if (subtitle) {
+                sCtx.fillStyle = isLightText ? 'rgba(255,255,255,0.84)' : 'rgba(15,23,42,0.78)';
+                sCtx.font = '600 28px Inter, Arial, sans-serif';
+                sCtx.fillText(truncateLabel(subtitle, 54), W / 2, cursorY);
+                cursorY += 40;
+            }
+
+            sCtx.fillStyle = isLightText ? 'rgba(255,255,255,0.35)' : 'rgba(15,23,42,0.22)';
+            sCtx.fillRect(W / 2 - 120, cursorY, 240, 4);
+            cursorY += (format === 'story') ? 46 : 36;
+
+            const footerReserved = (brandPos === 'bottom' && hasBrand) ? 205 : 115;
+            const availH = H - cursorY - footerReserved;
+
+            const indexed = history.map((item, idx) => ({ num: idx + 1, ...item }));
+            const rows = (historySortSelect.value === 'desc') ? indexed.reverse() : indexed;
+            const maxRows = (format === 'story') ? 15 : 8;
+            const visible = rows.slice(0, maxRows);
+
+            const rowH = Math.min(86, Math.max(56, Math.floor(availH / Math.max(visible.length, 1))));
+            const cardRowBg = isLightText ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.07)';
+
+            visible.forEach((row, i) => {
+                const y = cursorY + i * rowH;
+                const boxH = rowH - 12;
+
+                sCtx.fillStyle = cardRowBg;
+                sCtx.beginPath();
+                sCtx.roundRect(80, y, W - 160, boxH, 14);
+                sCtx.fill();
+
+                sCtx.fillStyle = badgeColor;
+                sCtx.beginPath();
+                sCtx.roundRect(96, y + (boxH - 44) / 2, 54, 44, 10);
+                sCtx.fill();
+
+                sCtx.fillStyle = '#FFFFFF';
+                sCtx.font = '800 24px Inter, Arial, sans-serif';
+                sCtx.textAlign = 'center';
+                sCtx.textBaseline = 'middle';
+                sCtx.fillText(String(row.num), 123, y + boxH / 2);
+
+                sCtx.textAlign = 'left';
+                sCtx.fillStyle = isLightText ? '#FFFFFF' : '#0F172A';
+                sCtx.font = '700 28px Inter, Arial, sans-serif';
+                const hasPrize = row.prize && row.prize !== '—';
+                sCtx.fillText(truncateLabel(row.name, hasPrize ? 22 : 34), 172, y + boxH / 2);
+
+                if (hasPrize) {
+                    sCtx.textAlign = 'right';
+                    sCtx.fillStyle = isLightText ? 'rgba(255,255,255,0.84)' : 'rgba(15,23,42,0.75)';
+                    sCtx.font = '600 24px Inter, Arial, sans-serif';
+                    sCtx.fillText(truncateLabel(row.prize, 22), W - 104, y + boxH / 2);
+                }
+            });
+
+            if (rows.length > maxRows) {
+                sCtx.fillStyle = isLightText ? 'rgba(255,255,255,0.75)' : 'rgba(15,23,42,0.68)';
+                sCtx.font = '600 23px Inter, Arial, sans-serif';
+                sCtx.textAlign = 'center';
+                sCtx.fillText(`И ещё ${rows.length - maxRows} результат(ов) в полном отчёте`, W / 2, H - footerReserved + 12);
+            }
+
+            if (brandPos === 'bottom' && hasBrand) {
+                drawBrandBlock(sCtx, W, H - 148, isLightText);
+                sCtx.fillStyle = isLightText ? 'rgba(255,255,255,0.20)' : 'rgba(15,23,42,0.15)';
+                sCtx.fillRect(W / 2 - 180, H - 104, 360, 2);
+            }
+
+            sCtx.fillStyle = isLightText ? 'rgba(255,255,255,0.58)' : 'rgba(15,23,42,0.52)';
+            sCtx.font = '600 22px Inter, Arial, sans-serif';
+            sCtx.textAlign = 'center';
+            sCtx.fillText('Онлайн-Инструменты PRO • Генератор случайных чисел', W / 2, H - 72);
+        }
+
+        // =========================================================================
+        // ОБРАБОТЧИКИ СОБЫТИЙ
+        // =========================================================================
+        modeTabs.addEventListener('click', (e) => {
+            const tab = e.target.closest('.mode-tab');
+            if (!tab) return;
+            modeTabs.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            activeMode = tab.getAttribute('data-mode');
+            sessionStarted = false;
+
+            panelNumbers.style.display = (activeMode === 'numbers') ? 'flex' : 'none';
+            panelList.style.display = (activeMode === 'list' || activeMode === 'shuffle') ? 'flex' : 'none';
+            listSelectOpts.style.display = (activeMode === 'list') ? 'grid' : 'none';
+            shuffleOpts.style.display = (activeMode === 'shuffle') ? 'flex' : 'none';
+            document.getElementById('autoExcludeRow').style.display = (activeMode === 'shuffle') ? 'none' : 'flex';
         });
+
+        shuffleSource.addEventListener('change', () => {
+            shuffleRangeBox.style.display = (shuffleSource.value === 'range') ? 'grid' : 'none';
+        });
+
+        enablePrizesCheck.addEventListener('change', () => {
+            prizesInner.style.display = enablePrizesCheck.checked ? 'flex' : 'none';
+        });
+
+        listInput.addEventListener('input', updateCounts);
+        prizesInput.addEventListener('input', updateCounts);
+        historySortSelect.addEventListener('change', renderHistory);
+
+        document.getElementById('listFileInput').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            e.target.value = '';
+            handleFileImport(file, listInput, 'участники');
+        });
+
+        document.getElementById('prizesFileInput').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            e.target.value = '';
+            handleFileImport(file, prizesInput, 'призы');
+        });
+
+        document.getElementById('dedupeListBtn').addEventListener('click', () => {
+            const seen = new Set();
+            const unique = [];
+            parseLines(listInput.value).forEach(item => {
+                const key = item.toLowerCase();
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    unique.push(item);
+                }
+            });
+            listInput.value = unique.join('\n');
+            updateCounts();
+        });
+
+        document.getElementById('clearListBtn').addEventListener('click', () => {
+            if (!confirm('Очистить список участников?')) return;
+            listInput.value = '';
+            sessionStarted = false;
+            updateCounts();
+        });
+
+        document.getElementById('clearPrizesBtn').addEventListener('click', () => {
+            if (!confirm('Очистить список призов / заданий?')) return;
+            prizesInput.value = '';
+            updateCounts();
+        });
+
+        document.getElementById('generateBtn').addEventListener('click', requestGenerate);
 
         document.getElementById('copyResultBtn').addEventListener('click', () => {
             if (!lastOutputText) return;
@@ -1376,19 +2168,161 @@
             setTimeout(() => URL.revokeObjectURL(url), 4000);
         });
 
+        document.getElementById('copyHistoryBtn').addEventListener('click', () => {
+            if (history.length === 0) return;
+            const indexed = history.map((h, i) => ({ num: i + 1, ...h }));
+            const rows = (historySortSelect.value === 'desc') ? indexed.reverse() : indexed;
+            const text = rows.map(h => `${h.num}. ${h.name} | ${h.prize} | ${h.time}`).join('\n');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => alert('Журнал результатов скопирован в буфер обмена.'));
+            } else {
+                prompt('Скопируйте итоги:', text);
+            }
+        });
+
+        document.getElementById('exportCsvBtn').addEventListener('click', () => {
+            if (history.length === 0) return;
+            const header = '№;Участник / Число;Приз / Задание;Время\n';
+            const rows = history.map((h, i) => `${i + 1};"${String(h.name).replace(/"/g, '""')}";"${String(h.prize).replace(/"/g, '""')}";${h.time}`).join('\n');
+            const blob = new Blob(['\uFEFF' + header + rows], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `results_${Date.now()}.csv`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+        });
+
         document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+            if (!confirm('Очистить журнал результатов?')) return;
             history = [];
-            try { localStorage.removeItem(STORAGE_HISTORY_KEY); } catch {}
+            sessionStarted = false;
+            saveHistory();
             renderHistory();
+        });
+
+        // Карточка итогов
+        document.getElementById('openShareCardBtn').addEventListener('click', () => {
+            if (history.length === 0) {
+                alert('Журнал пуст — сначала выполните хотя бы одну генерацию.');
+                return;
+            }
+            renderShareCardCanvas();
+            shareCardModal.style.display = 'flex';
+        });
+
+        document.getElementById('closeShareCardBtn').addEventListener('click', () => {
+            shareCardModal.style.display = 'none';
+        });
+
+        [shareCardTitle, shareCardSubtitle, shareCompanyName, shareBgColor1, shareBgColor2, shareBgDimRange].forEach(el => {
+            el.addEventListener('input', () => {
+                shareBgDimVal.textContent = shareBgDimRange.value + '%';
+                saveSharePrefs();
+                renderShareCardCanvas();
+            });
+        });
+
+        [shareCardFormat, shareBgMode, shareTextTheme, shareBrandPos].forEach(el => {
+            el.addEventListener('change', () => {
+                updateShareBgControls();
+                saveSharePrefs();
+                renderShareCardCanvas();
+            });
+        });
+
+        shareBgImageInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            e.target.value = '';
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    shareBgImg = img;
+                    renderShareCardCanvas();
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        clearShareBgImgBtn.addEventListener('click', () => {
+            shareBgImg = null;
+            shareBgImageInput.value = '';
+            renderShareCardCanvas();
+        });
+
+        shareLogoInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            e.target.value = '';
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    shareLogoImg = img;
+                    clearShareLogoBtn.style.display = 'inline-flex';
+                    renderShareCardCanvas();
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        clearShareLogoBtn.addEventListener('click', () => {
+            shareLogoImg = null;
+            shareLogoInput.value = '';
+            clearShareLogoBtn.style.display = 'none';
+            renderShareCardCanvas();
+        });
+
+        document.getElementById('downloadShareCardBtn').addEventListener('click', () => {
+            renderShareCardCanvas();
+            const link = document.createElement('a');
+            link.download = `itogi_${shareCardFormat.value}_${Date.now()}.png`;
+            link.href = shareCardCanvas.toDataURL('image/png');
+            link.click();
+        });
+
+        document.getElementById('shareCardSystemBtn').addEventListener('click', () => {
+            renderShareCardCanvas();
+            shareCardCanvas.toBlob(async (blob) => {
+                if (!blob) return;
+                const file = new File([blob], 'itogi.png', { type: 'image/png' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    try {
+                        await navigator.share({
+                            title: shareCardTitle.value || 'Итоги розыгрыша',
+                            files: [file]
+                        });
+                    } catch {}
+                } else {
+                    const link = document.createElement('a');
+                    link.download = `itogi_${shareCardFormat.value}_${Date.now()}.png`;
+                    link.href = URL.createObjectURL(blob);
+                    link.click();
+                    setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+                }
+            }, 'image/png');
+        });
+
+        [confirmClearModal, shareCardModal].forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.style.display = 'none';
+            });
         });
 
         window.addEventListener('load', () => {
             try {
                 const savedList = localStorage.getItem(STORAGE_LIST_KEY);
-                listInput.value = savedList !== null ? savedList : 'Вариант 1\nВариант 2\nВариант 3\nВариант 4\nВариант 5';
+                listInput.value = savedList !== null ? savedList : 'Участник 1\nУчастник 2\nУчастник 3\nУчастник 4\nУчастник 5';
+                const savedPrizes = localStorage.getItem(STORAGE_PRIZES_KEY);
+                prizesInput.value = savedPrizes !== null ? savedPrizes : 'Главный приз\nПодарочный сертификат\nПамятный сувенир';
                 history = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || '[]');
             } catch {}
-            updateListCount();
+            loadSharePrefs();
+            updateCounts();
             renderHistory();
         });
     </script>
