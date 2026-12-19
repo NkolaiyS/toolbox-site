@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <script>
+        const savedTheme = localStorage.getItem('toolbox_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <title>Колесо фортуны онлайн бесплатно — рулетка для розыгрышей и выбора победителя</title>
+    <meta name="description" content="Бесплатное колесо фортуны онлайн для проведения розыгрышей, конкурсов и случайного выбора по списку. Плавная анимация, звук, конфетти, удаление дублей, исключение победителей и история результатов прямо в браузере.">
+    <meta name="keywords" content="колесо фортуны онлайн, рулетка для розыгрыша, колесо рандома по списку, выбрать победителя онлайн бесплатно, крутить колесо решений, генератор случайного выбора">
+
+    <meta property="og:title" content="Колесо фортуны онлайн бесплатно — рулетка для розыгрышей и выбора победителя">
+    <meta property="og:description" content="Интерактивное колесо удачи со списком участников, звуком, конфетти и историей победителей без регистрации.">
+    <meta property="og:type" content="website">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Колесо фортуны онлайн",
+          "applicationCategory": "UtilityApplication",
+          "operatingSystem": "Web Browser",
+          "description": "Бесплатный браузерный инструмент для проведения розыгрышей, конкурсов и случайного выбора варианта по списку с плавной анимацией и историей победителей.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "RUB"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Как выбрать победителя розыгрыша с помощью колеса фортуны?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Вставьте список участников или вариантов (каждый с новой строки), при необходимости нажмите «Убрать дубли» и «Перемешать», затем нажмите «Крутить колесо». Рулетка плавно остановится на случайном секторе."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Можно ли исключить уже выпавшего участника из следующего раунда?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Да, в окне с результатом есть кнопка «Убрать победителя», а также доступна автоматическая опция исключения выпавшего участника перед следующим вращением."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Сохраняется ли список участников после обновления страницы?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Да, введённый список и история победителей сохраняются локально в памяти вашего браузера без отправки данных на сервер."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-main: #F4F6FA;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --primary: #2563EB;
+            --primary-hover: #1D4ED8;
+            --primary-soft: rgba(37, 99, 235, 0.10);
+            --accent-emerald: #059669;
+            --accent-orange: #EA580C;
+            --accent-purple: #7C3AED;
+            --border-color: #E2E8F0;
+            --card-bg: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.90);
+            --footer-bg: #0F172A;
+            --input-bg: #F8FAFC;
+            --canvas-bg: #EEF2F7;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0F172A;
+            --text-main: #F1F5F9;
+            --text-muted: #94A3B8;
+            --primary: #3B82F6;
+            --primary-hover: #60A5FA;
+            --primary-soft: rgba(59, 130, 246, 0.16);
+            --accent-emerald: #10B981;
+            --accent-orange: #F97316;
+            --accent-purple: #A78BFA;
+            --border-color: #1E293B;
+            --card-bg: #1E293B;
+            --glass-bg: rgba(15, 23, 42, 0.90);
+            --footer-bg: #090D16;
+            --input-bg: #0F172A;
+            --canvas-bg: #0B1120;
+        }
+
+        *, *:before, *:after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.55;
+            transition: background-color 0.25s, color 0.25s;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .glass-header {
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            width: 100%;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-title {
+            color: var(--text-main);
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+        }
+
+        .header-seo-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: none;
+        }
+        @media (min-width: 992px) {
+            .header-seo-text { display: block; }
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            transition: border-color 0.2s;
+        }
+        .theme-toggle:hover {
+            border-color: var(--primary);
+        }
+
+        .quick-nav {
+            display: flex;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+            padding: 10px 16px;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            gap: 10px;
+            position: sticky;
+            top: 61px;
+            z-index: 1999;
+            align-items: center;
+            width: 100%;
+            -webkit-overflow-scrolling: touch;
+        }
+        .quick-nav::-webkit-scrollbar { display: none; }
+
+        .quick-nav a, .quick-nav button {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+            background: transparent;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            flex-shrink: 0;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.15s;
+        }
+        .quick-nav a:hover, .quick-nav button:hover {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .quick-nav-catalog-btn {
+            background: var(--primary-soft) !important;
+            color: var(--primary) !important;
+            border-color: rgba(37, 99, 235, 0.25) !important;
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1220px;
+            margin: 18px auto 40px;
+            padding: 0 16px;
+            width: 100%;
+        }
+
+        .breadcrumbs {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .breadcrumbs a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        .page-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            max-width: 820px;
+        }
+
+        .workspace-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            margin-bottom: 28px;
+        }
+
+        .wheel-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 920px) {
+            .wheel-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ЗОНА КОЛЕСА */
+        .wheel-stage {
+            background: var(--canvas-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 26px 18px 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            position: relative;
+        }
+
+        .wheel-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 460px;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 16px solid transparent;
+            border-right: 16px solid transparent;
+            border-top: 30px solid #EF4444;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+            z-index: 10;
+        }
+
+        canvas#wheelCanvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
+            display: block;
+            cursor: pointer;
+        }
+
+        .center-spin-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            border: 4px solid #FFFFFF;
+            background: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
+            z-index: 8;
+            transition: transform 0.15s;
+        }
+        .center-spin-btn:hover:not(:disabled) {
+            transform: translate(-50%, -50%) scale(1.06);
+        }
+        .center-spin-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .spin-main-btn {
+            width: 100%;
+            max-width: 340px;
+            padding: 14px 20px;
+            background: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+            transition: opacity 0.18s;
+        }
+        .spin-main-btn:hover:not(:disabled) {
+            opacity: 0.92;
+        }
+        .spin-main-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ПРАВАЯ ПАНЕЛЬ */
+        .controls-box {
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .control-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .control-group label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
+        }
+
+        .count-badge {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--primary);
+            background: var(--primary-soft);
+            padding: 2px 8px;
+            border-radius: 99px;
+        }
+
+        textarea#entriesInput {
+            width: 100%;
+            min-height: 190px;
+            padding: 11px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 13.5px;
+            line-height: 1.5;
+            resize: vertical;
+        }
+        textarea#entriesInput:focus {
+            border-color: var(--primary);
+        }
+
+        .tool-btns-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .btn-mini {
+            flex: 1;
+            min-width: 96px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-mini:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 520px) {
+            .two-col { grid-template-columns: 1fr; }
+        }
+
+        .control-group select {
+            width: 100%;
+            padding: 9px 11px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+        .checkbox-label input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        /* ИСТОРИЯ ПОБЕДИТЕЛЕЙ */
+        .history-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .history-list {
+            max-height: 150px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 10px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 7px;
+            font-size: 12.5px;
+        }
+        .history-item strong {
+            color: var(--text-main);
+            word-break: break-word;
+            padding-right: 8px;
+        }
+        .history-time {
+            font-size: 11px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 11px 16px;
+            background-color: var(--primary);
+            color: #FFFFFF;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 12.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: opacity 0.18s;
+        }
+        .btn:hover { opacity: 0.92; }
+        .btn-emerald { background-color: var(--accent-emerald); }
+        .btn-orange { background-color: var(--accent-orange); }
+        .btn-outline {
+            background-color: transparent;
+            border: 1.5px solid var(--border-color);
+            color: var(--text-main);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        /* МОДАЛЬНОЕ ОКНО ПОБЕДИТЕЛЯ */
+        .winner-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3500;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .winner-card {
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            border-radius: 18px;
+            padding: 28px 24px;
+            max-width: 440px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
+            position: relative;
+            z-index: 3502;
+        }
+
+        .winner-trophy {
+            font-size: 46px;
+            margin-bottom: 8px;
+        }
+
+        .winner-label {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .winner-name {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 20px;
+            word-break: break-word;
+            line-height: 1.25;
+        }
+
+        .winner-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        canvas#confettiCanvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 3501;
+            display: none;
+        }
+
+        .info-banner-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 28px;
+        }
+        .info-banner-card h2 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+        .info-banner-card p, .info-banner-card li {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .info-banner-card ul {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            color: #CBD5E1;
+            padding: 32px 16px 22px;
+            margin-top: auto;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto 24px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+        @media (min-width: 768px) {
+            .footer-content { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .footer-column h4 {
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 6px;
+        }
+
+        .footer-column a {
+            color: #93C5FD;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        .footer-column a:hover {
+            color: #FFFFFF;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 12px;
+            color: #64748B;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 680px;
+            padding: 22px 18px;
+            position: relative;
+            border-radius: 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            max-height: 88vh;
+            color: var(--text-main);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+            line-height: 1;
+        }
+
+        .pages-scroll-body {
+            overflow-y: auto;
+            flex-grow: 1;
+            padding-right: 4px;
+        }
+
+        .pages-cat-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--primary);
+            font-weight: 800;
+            margin: 16px 0 8px;
+            border-left: 3px solid var(--primary);
+            padding-left: 8px;
+        }
+        .pages-cat-title:first-child { margin-top: 0; }
+
+        .pages-link-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+        @media (min-width: 520px) {
+            .pages-link-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .pages-link-item {
+            padding: 10px 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+        .pages-link-item:hover {
+            border-color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        @media (max-width: 600px) {
+            .glass-header { padding: 10px 14px; }
+            .logo-title { font-size: 17px; }
+            .page-title { font-size: 21px; }
+            .center-spin-btn { width: 64px; height: 64px; font-size: 11.5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header class="glass-header">
+        <a href="index.html" class="logo-container">
+            <span class="logo-badge">PRO</span>
+            <span class="logo-title">Онлайн-Инструменты</span>
+        </a>
+
+        <div class="header-seo-text">Фото • PDF • Генераторы • Калькуляторы • Текст</div>
+
+        <div class="header-right">
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌓 Тема</button>
+        </div>
+    </header>
+
+    <!-- БЫСТРАЯ НАВИГАЦИЯ -->
+    <nav class="quick-nav">
+        <a href="index.html">🏠 На главную</a>
+        <a href="watermark.html">💧 Водяной знак</a>
+        <a href="photo-doc.html">🪪 Фото на документы</a>
+        <a href="image-convert.html">🔄 Конвертер фото</a>
+        <a href="image-resize.html">✂️ Сжатие и обрезка</a>
+        <a href="img-to-pdf.html">📸 Фото в PDF</a>
+        <a href="pdf-merge.html">📑 Объединить PDF</a>
+        <a href="pdf-compress.html">🗜️ Сжать PDF</a>
+        <a href="pdf-watermark.html">🛡️ Знак на PDF</a>
+        <a href="qr-gen.html">📱 Генератор QR</a>
+        <a href="wheel.html" style="background: var(--primary-soft); color: var(--primary);">🎡 Колесо фортуны</a>
+        <a href="kubatura.html">🪵 Кубатура</a>
+        <a href="speller.html">✍️ Орфография</a>
+        <button onclick="openPagesModal()" class="quick-nav-catalog-btn">
+            🗂 Все инструменты ▾
+        </button>
+    </nav>
+
+    <main class="container">
+
+        <div class="breadcrumbs">
+            <a href="index.html">Главная</a>
+            <span>→</span>
+            <a href="index.html#sec-gen">Генераторы и рандомайзеры</a>
+            <span>→</span>
+            <span>Колесо фортуны</span>
+        </div>
+
+        <h1 class="page-title">🎡 Колесо фортуны онлайн для розыгрышей</h1>
+        <p class="page-subtitle">
+            Введите список участников или вариантов (по одному в строке), настройте палитру и длительность вращения и запустите честный случайный выбор победителя прямо в браузере.
+        </p>
+
+        <!-- РАБОЧАЯ ОБЛАСТЬ -->
+        <div class="workspace-card">
+            <div class="wheel-grid">
+
+                <!-- ЛЕВАЯ ЧАСТЬ: КОЛЕСО -->
+                <div class="wheel-stage">
+                    <div class="wheel-wrap">
+                        <div class="wheel-pointer" aria-hidden="true"></div>
+                        <canvas id="wheelCanvas" width="600" height="600"></canvas>
+                        <button type="button" class="center-spin-btn" id="centerSpinBtn">Старт</button>
+                    </div>
+
+                    <button type="button" class="spin-main-btn" id="mainSpinBtn">🎲 Крутить колесо</button>
+                </div>
+
+                <!-- ПРАВАЯ ЧАСТЬ: СПИСОК И НАСТРОЙКИ -->
+                <div class="controls-box">
+                    <div class="control-group">
+                        <div class="control-header-row">
+                            <label for="entriesInput">Список участников / вариантов</label>
+                            <span class="count-badge" id="entriesCount">0 шт.</span>
+                        </div>
+                        <textarea id="entriesInput" placeholder="Введите по одному варианту на строку..."></textarea>
+                    </div>
+
+                    <div class="tool-btns-row">
+                        <button type="button" class="btn-mini" id="shuffleBtn">🔀 Перемешать</button>
+                        <button type="button" class="btn-mini" id="dedupeBtn">🧹 Убрать дубли</button>
+                        <button type="button" class="btn-mini" id="clearEntriesBtn">🗑️ Очистить</button>
+                    </div>
+
+                    <div class="two-col">
+                        <div class="control-group">
+                            <label for="paletteSelect">Цветовая палитра</label>
+                            <select id="paletteSelect">
+                                <option value="classic" selected>Яркая классика</option>
+                                <option value="ocean">Сине-изумрудная</option>
+                                <option value="sunset">Тёплый закат</option>
+                                <option value="pastel">Спокойная пастель</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="durationSelect">Длительность вращения</label>
+                            <select id="durationSelect">
+                                <option value="3000">3 секунды (быстро)</option>
+                                <option value="5000" selected>5 секунд (стандарт)</option>
+                                <option value="8000">8 секунд (интрига)</option>
+                                <option value="12000">12 секунд (финал)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="soundCheck" checked>
+                        Звук щелчка секторов и сигнал победителя
+                    </label>
+
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="autoRemoveCheck">
+                        Автоматически убирать выпавшего победителя со списка
+                    </label>
+
+                    <div class="history-card">
+                        <div class="control-header-row">
+                            <label style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-muted);">🏆 История победителей</label>
+                            <button type="button" id="clearHistoryBtn" style="background: none; border: none; color: var(--primary); font-size: 11.5px; font-weight: 700; cursor: pointer;">Очистить</button>
+                        </div>
+                        <div class="history-list" id="historyList">
+                            <div style="font-size: 12px; color: var(--text-muted);">Пока нет результатов</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SEO-БЛОК -->
+        <section class="info-banner-card">
+            <h2>Где пригодится колесо фортуны онлайн</h2>
+            <ul>
+                <li><strong>Розыгрыши и конкурсы в соцсетях:</strong> быстро определите победителя среди подписчиков, комментаторов или номеров билетов прямо во время записи экрана или прямой трансляции.</li>
+                <li><strong>Выбор в команде и на занятиях:</strong> случайное распределение заданий, тем выступлений или очерёдности участников.</li>
+                <li><strong>Повседневные решения:</strong> когда сложно выбрать фильм на вечер, маршрут поездки или вариант подарка.</li>
+            </ul>
+            <p style="margin-bottom: 0;">
+                Все вычисления случайного угла и сохранение списка выполняются локально в вашем браузере без отправки данных на сервер.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>О портале</h4>
+                <div style="font-size: 13px; line-height: 1.55; opacity: 0.85;">
+                    Бесплатный набор веб-утилит для повседневной работы: наложение водяных знаков, фото на документы, конвертеры форматов, работа с PDF-документами, генераторы QR-кодов, паролей, колеса фортуны и калькуляторы.
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>Навигация и документы</h4>
+                <button class="btn btn-outline" onclick="openPagesModal()" style="margin-bottom: 12px; color: #FFFFFF; border-color: rgba(255,255,255,0.25); width: 100%;">
+                    🗂 Открыть полный каталог ▾
+                </button>
+                <a href="index.html">Главная страница портала</a>
+                <a href="policy.html">Политика конфиденциальности</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Разделы инструментов</h4>
+                <a href="qr-gen.html">Генератор QR-кодов</a>
+                <a href="wheel.html">Колесо фортуны онлайн</a>
+                <a href="random.html">Генератор случайных чисел</a>
+                <a href="password.html">Генератор паролей по словам</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; <script>document.write(new Date().getFullYear())</script> Онлайн-Инструменты PRO. Все вычисления выполняются локально в браузере.
+        </div>
+    </footer>
+
+    <!-- КОНФЕТТИ И ОКНО ПОБЕДИТЕЛЯ -->
+    <canvas id="confettiCanvas"></canvas>
+    <div class="winner-modal" id="winnerModal">
+        <div class="winner-card">
+            <div class="winner-trophy">🏆</div>
+            <div class="winner-label">Выпавший победитель</div>
+            <div class="winner-name" id="winnerNameText">—</div>
+            <div class="winner-actions">
+                <button type="button" class="btn btn-orange" id="removeWinnerBtn">Убрать из списка</button>
+                <button type="button" class="btn btn-emerald" id="closeWinnerBtn">Продолжить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО КАТАЛОГА -->
+    <div class="modal" id="pagesModal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closePagesModal()">&times;</div>
+            <h3 style="font-size: 17px; font-weight: 800; margin-bottom: 12px;">Каталог онлайн-инструментов</h3>
+
+            <div class="pages-scroll-body">
+
+                <div class="pages-cat-title">Фото и изображения</div>
+                <div class="pages-link-grid">
+                    <a href="watermark.html" class="pages-link-item"><span>💧 Водяной знак на фото</span> ➔</a>
+                    <a href="photo-doc.html" class="pages-link-item"><span>🪪 Фото на документы (3×4, 35×45)</span> ➔</a>
+                    <a href="image-convert.html" class="pages-link-item"><span>🔄 Конвертер PNG ↔ JPG ↔ WEBP</span> ➔</a>
+                    <a href="image-resize.html" class="pages-link-item"><span>✂️ Сжатие и обрезка фото</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Работа с PDF</div>
+                <div class="pages-link-grid">
+                    <a href="img-to-pdf.html" class="pages-link-item"><span>📸 Фото в PDF</span> ➔</a>
+                    <a href="pdf-merge.html" class="pages-link-item"><span>📑 Объединить и разделить PDF</span> ➔</a>
+                    <a href="pdf-compress.html" class="pages-link-item"><span>🗜️ Сжать PDF онлайн</span> ➔</a>
+                    <a href="pdf-watermark.html" class="pages-link-item"><span>🛡️ Водяной знак на PDF</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Генераторы и розыгрыши</div>
+                <div class="pages-link-grid">
+                    <a href="password.html" class="pages-link-item"><span>🔐 Генератор паролей по словам</span> ➔</a>
+                    <a href="qr-gen.html" class="pages-link-item"><span>📱 Генератор QR-кодов</span> ➔</a>
+                    <a href="wheel.html" class="pages-link-item"><span>🎡 Колесо фортуны</span> ➔</a>
+                    <a href="random.html" class="pages-link-item"><span>🔢 Генератор случайных чисел</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Калькуляторы и текст</div>
+                <div class="pages-link-grid">
+                    <a href="percent.html" class="pages-link-item"><span>💰 Кредитный и денежный расчет</span> ➔</a>
+                    <a href="kubatura.html" class="pages-link-item"><span>🪵 Кубатура пиломатериалов</span> ➔</a>
+                    <a href="imt.html" class="pages-link-item"><span>⚖️ Калькулятор ИМТ</span> ➔</a>
+                    <a href="alco.html" class="pages-link-item"><span>⏱️ Алкогольный калькулятор</span> ➔</a>
+                    <a href="speller.html" class="pages-link-item"><span>✍️ Проверка орфографии</span> ➔</a>
+                    <a href="text-count.html" class="pages-link-item"><span>📊 Подсчет символов и SEO</span> ➔</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const root = document.documentElement;
+            if (root.getAttribute('data-theme') === 'dark') {
+                root.setAttribute('data-theme', 'light');
+                localStorage.setItem('toolbox_theme', 'light');
+            } else {
+                root.setAttribute('data-theme', 'dark');
+                localStorage.setItem('toolbox_theme', 'dark');
+            }
+        }
+
+        function openPagesModal() {
+            document.getElementById('pagesModal').style.display = 'flex';
+        }
+        function closePagesModal() {
+            document.getElementById('pagesModal').style.display = 'none';
+        }
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('pagesModal')) closePagesModal();
+        });
+
+        const STORAGE_ENTRIES_KEY = 'toolbox_wheel_entries_v1';
+        const STORAGE_HISTORY_KEY = 'toolbox_wheel_history_v1';
+
+        const PALETTES = {
+            classic: ['#2563EB', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#EC4899', '#06B6D4', '#F97316'],
+            ocean: ['#1D4ED8', '#0284C7', '#0891B2', '#0D9488', '#059669', '#2563EB', '#38BDF8', '#14B8A6'],
+            sunset: ['#DC2626', '#EA580C', '#D97706', '#CA8A04', '#E11D48', '#F97316', '#F59E0B', '#BE123C'],
+            pastel: ['#60A5FA', '#34D399', '#FBBF24', '#F87171', '#A78BFA', '#F472B6', '#38BDF8', '#FB923C']
+        };
+
+        const DEFAULT_ENTRIES = [
+            'Вариант 1',
+            'Вариант 2',
+            'Вариант 3',
+            'Вариант 4',
+            'Вариант 5',
+            'Вариант 6'
+        ];
+
+        const wheelCanvas = document.getElementById('wheelCanvas');
+        const ctx = wheelCanvas.getContext('2d');
+        const entriesInput = document.getElementById('entriesInput');
+        const entriesCount = document.getElementById('entriesCount');
+        const paletteSelect = document.getElementById('paletteSelect');
+        const durationSelect = document.getElementById('durationSelect');
+        const soundCheck = document.getElementById('soundCheck');
+        const autoRemoveCheck = document.getElementById('autoRemoveCheck');
+
+        const centerSpinBtn = document.getElementById('centerSpinBtn');
+        const mainSpinBtn = document.getElementById('mainSpinBtn');
+        const historyList = document.getElementById('historyList');
+
+        const winnerModal = document.getElementById('winnerModal');
+        const winnerNameText = document.getElementById('winnerNameText');
+        const removeWinnerBtn = document.getElementById('removeWinnerBtn');
+        const closeWinnerBtn = document.getElementById('closeWinnerBtn');
+
+        let entries = [];
+        let history = [];
+        let currentAngle = 0; // в радианах
+        let isSpinning = false;
+        let lastWinnerIndex = -1;
+        let lastTickIndex = -1;
+        let audioCtx = null;
+
+        function ensureAudio() {
+            if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new Ctx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+        }
+
+        function playTickSound() {
+            if (!soundCheck.checked || !audioCtx) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(620, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.045);
+            } catch {}
+        }
+
+        function playWinSound() {
+            if (!soundCheck.checked || !audioCtx) return;
+            try {
+                const notes = [523.25, 659.25, 783.99, 1046.5];
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    const t = audioCtx.currentTime + idx * 0.09;
+                    osc.frequency.setValueAtTime(freq, t);
+                    gain.gain.setValueAtTime(0.08, t);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(t);
+                    osc.stop(t + 0.26);
+                });
+            } catch {}
+        }
+
+        function parseEntries() {
+            return entriesInput.value
+                .split('\n')
+                .map(line => line.trim())
+                .filter(Boolean);
+        }
+
+        function saveEntries() {
+            try {
+                localStorage.setItem(STORAGE_ENTRIES_KEY, entriesInput.value);
+            } catch {}
+        }
+
+        function loadInitialState() {
+            try {
+                const savedEntries = localStorage.getItem(STORAGE_ENTRIES_KEY);
+                entriesInput.value = (savedEntries !== null && savedEntries.trim().length > 0)
+                    ? savedEntries
+                    : DEFAULT_ENTRIES.join('\n');
+            } catch {
+                entriesInput.value = DEFAULT_ENTRIES.join('\n');
+            }
+
+            try {
+                history = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || '[]');
+            } catch {
+                history = [];
+            }
+
+            syncEntriesAndDraw();
+            renderHistory();
+        }
+
+        function syncEntriesAndDraw() {
+            entries = parseEntries();
+            entriesCount.textContent = `${entries.length} шт.`;
+            saveEntries();
+            drawWheel();
+        }
+
+        function truncateLabel(text, maxChars) {
+            if (text.length <= maxChars) return text;
+            return text.slice(0, maxChars - 1) + '…';
+        }
+
+        function drawWheel() {
+            const w = wheelCanvas.width;
+            const h = wheelCanvas.height;
+            const cx = w / 2;
+            const cy = h / 2;
+            const radius = Math.min(cx, cy) - 10;
+
+            ctx.clearRect(0, 0, w, h);
+
+            if (entries.length === 0) {
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+                ctx.fillStyle = '#CBD5E1';
+                ctx.fill();
+                ctx.fillStyle = '#334155';
+                ctx.font = 'bold 24px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('Добавьте варианты справа', cx, cy);
+                return;
+            }
+
+            const sliceAngle = (Math.PI * 2) / entries.length;
+            const colors = PALETTES[paletteSelect.value] || PALETTES.classic;
+            const fontSize = Math.max(12, Math.min(24, Math.floor(380 / Math.max(entries.length, 6))));
+            const maxChars = entries.length > 24 ? 12 : (entries.length > 14 ? 16 : 22);
+
+            for (let i = 0; i < entries.length; i++) {
+                const startA = currentAngle + i * sliceAngle;
+                const endA = startA + sliceAngle;
+
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, radius, startA, endA);
+                ctx.closePath();
+                ctx.fillStyle = colors[i % colors.length];
+                ctx.fill();
+                ctx.lineWidth = entries.length > 35 ? 1 : 2.5;
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.stroke();
+
+                // Текст внутри сектора
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(startA + sliceAngle / 2);
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = `700 ${fontSize}px Inter, sans-serif`;
+                ctx.shadowColor = 'rgba(0,0,0,0.35)';
+                ctx.shadowBlur = 4;
+                ctx.fillText(truncateLabel(entries[i], maxChars), radius - 22, 0);
+                ctx.restore();
+            }
+
+            // Внешняя окантовка колеса
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.lineWidth = 8;
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.stroke();
+        }
+
+        function getWinnerIndexForAngle(angleRad) {
+            const count = entries.length;
+            if (count === 0) return -1;
+            const sliceAngle = (Math.PI * 2) / count;
+            // Указатель находится строго сверху (-Math.PI / 2)
+            const pointerAngle = -Math.PI / 2;
+            const relative = ((pointerAngle - angleRad) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+            return Math.floor(relative / sliceAngle) % count;
+        }
+
+        function spinWheel() {
+            if (isSpinning) return;
+            if (entries.length < 2) {
+                alert('Добавьте хотя бы 2 варианта для вращения колеса.');
+                return;
+            }
+
+            ensureAudio();
+            isSpinning = true;
+            centerSpinBtn.disabled = true;
+            mainSpinBtn.disabled = true;
+
+            const durationMs = parseInt(durationSelect.value, 10) || 5000;
+            const startAngle = currentAngle;
+            const extraSpins = 6 + Math.floor(Math.random() * 5); // 6–10 полных оборотов
+            const randomOffset = Math.random() * Math.PI * 2;
+            const targetAngle = startAngle + extraSpins * Math.PI * 2 + randomOffset;
+            const startTime = performance.now();
+            lastTickIndex = getWinnerIndexForAngle(currentAngle);
+
+            function easeOutQuart(t) {
+                return 1 - Math.pow(1 - t, 4);
+            }
+
+            function animate(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(1, elapsed / durationMs);
+                const eased = easeOutQuart(progress);
+                currentAngle = startAngle + (targetAngle - startAngle) * eased;
+                drawWheel();
+
+                const currentIdx = getWinnerIndexForAngle(currentAngle);
+                if (currentIdx !== lastTickIndex) {
+                    lastTickIndex = currentIdx;
+                    playTickSound();
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    isSpinning = false;
+                    centerSpinBtn.disabled = false;
+                    mainSpinBtn.disabled = false;
+                    lastWinnerIndex = getWinnerIndexForAngle(currentAngle);
+                    const winner = entries[lastWinnerIndex];
+                    onWinnerSelected(winner);
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        function onWinnerSelected(name) {
+            playWinSound();
+            launchConfetti();
+
+            const timeStr = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            history.unshift({ name, time: timeStr });
+            if (history.length > 50) history.pop();
+            try {
+                localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(history));
+            } catch {}
+            renderHistory();
+
+            winnerNameText.textContent = name;
+            removeWinnerBtn.style.display = autoRemoveCheck.checked ? 'none' : 'inline-flex';
+            winnerModal.style.display = 'flex';
+
+            if (autoRemoveCheck.checked) {
+                removeLastWinnerFromList();
+            }
+        }
+
+        function removeLastWinnerFromList() {
+            if (lastWinnerIndex < 0 || lastWinnerIndex >= entries.length) return;
+            entries.splice(lastWinnerIndex, 1);
+            lastWinnerIndex = -1;
+            entriesInput.value = entries.join('\n');
+            syncEntriesAndDraw();
+        }
+
+        function renderHistory() {
+            if (history.length === 0) {
+                historyList.innerHTML = '<div style="font-size: 12px; color: var(--text-muted);">Пока нет результатов</div>';
+                return;
+            }
+            historyList.innerHTML = history.map((item, idx) => `
+                <div class="history-item">
+                    <strong>${idx + 1}. ${escapeHtml(item.name)}</strong>
+                    <span class="history-time">${item.time}</span>
+                </div>
+            `).join('');
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // Лёгкое конфетти на Canvas без библиотек
+        function launchConfetti() {
+            const canvas = document.getElementById('confettiCanvas');
+            const cCtx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            canvas.style.display = 'block';
+
+            const colors = ['#2563EB', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#EC4899'];
+            const pieces = Array.from({ length: 90 }, () => ({
+                x: Math.random() * canvas.width,
+                y: -20 - Math.random() * 140,
+                size: 6 + Math.random() * 7,
+                vy: 3 + Math.random() * 5,
+                vx: (Math.random() - 0.5) * 4,
+                rot: Math.random() * Math.PI * 2,
+                vRot: (Math.random() - 0.5) * 0.2,
+                color: colors[Math.floor(Math.random() * colors.length)]
+            }));
+
+            let frame = 0;
+            function step() {
+                frame++;
+                cCtx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.rot += p.vRot;
+                    cCtx.save();
+                    cCtx.translate(p.x, p.y);
+                    cCtx.rotate(p.rot);
+                    cCtx.fillStyle = p.color;
+                    cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                    cCtx.restore();
+                });
+                if (frame < 130) {
+                    requestAnimationFrame(step);
+                } else {
+                    cCtx.clearRect(0, 0, canvas.width, canvas.height);
+                    canvas.style.display = 'none';
+                }
+            }
+            requestAnimationFrame(step);
+        }
+
+        // Обработчики событий
+        entriesInput.addEventListener('input', syncEntriesAndDraw);
+        paletteSelect.addEventListener('change', drawWheel);
+        centerSpinBtn.addEventListener('click', spinWheel);
+        mainSpinBtn.addEventListener('click', spinWheel);
+        wheelCanvas.addEventListener('click', spinWheel);
+
+        document.getElementById('shuffleBtn').addEventListener('click', () => {
+            const list = parseEntries();
+            for (let i = list.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [list[i], list[j]] = [list[j], list[i]];
+            }
+            entriesInput.value = list.join('\n');
+            syncEntriesAndDraw();
+        });
+
+        document.getElementById('dedupeBtn').addEventListener('click', () => {
+            const seen = new Set();
+            const unique = [];
+            parseEntries().forEach(item => {
+                const key = item.toLowerCase();
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    unique.push(item);
+                }
+            });
+            entriesInput.value = unique.join('\n');
+            syncEntriesAndDraw();
+        });
+
+        document.getElementById('clearEntriesBtn').addEventListener('click', () => {
+            if (!confirm('Очистить весь список участников?')) return;
+            entriesInput.value = '';
+            syncEntriesAndDraw();
+        });
+
+        document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+            history = [];
+            try { localStorage.removeItem(STORAGE_HISTORY_KEY); } catch {}
+            renderHistory();
+        });
+
+        closeWinnerBtn.addEventListener('click', () => {
+            winnerModal.style.display = 'none';
+        });
+
+        removeWinnerBtn.addEventListener('click', () => {
+            removeLastWinnerFromList();
+            winnerModal.style.display = 'none';
+        });
+
+        winnerModal.addEventListener('click', (e) => {
+            if (e.target === winnerModal) winnerModal.style.display = 'none';
+        });
+
+        window.addEventListener('load', loadInitialState);
+    </script>
+</body>
+</html>
