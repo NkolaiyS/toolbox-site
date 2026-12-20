@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <script>
+        const savedTheme = localStorage.getItem('toolbox_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <title>Калькулятор ИМТ онлайн — индекс массы тела, норма веса по росту и калории</title>
+    <meta name="description" content="Бесплатный калькулятор ИМТ (индекса массы тела) онлайн: расчёт по росту и весу, наглядная шкала ВОЗ, диапазон идеального веса и ориентировочная суточная норма калорий по формуле Миффлина — Сан Жеора.">
+    <meta name="keywords" content="калькулятор ИМТ, индекс массы тела онлайн, норма веса по росту, таблица ИМТ ВОЗ, расчёт калорий Миффлина Сан Жеора, идеальный вес">
+
+    <meta property="og:title" content="Калькулятор ИМТ онлайн — индекс массы тела и норма веса">
+    <meta property="og:description" content="Узнайте свой индекс массы тела, диапазон нормального веса по ВОЗ и суточную норму калорий прямо в браузере.">
+    <meta property="og:type" content="website">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Калькулятор ИМТ онлайн",
+          "applicationCategory": "HealthApplication",
+          "operatingSystem": "Web Browser",
+          "description": "Бесплатный браузерный инструмент для расчёта индекса массы тела (ИМТ) по росту и весу, определения диапазона нормального веса по классификации ВОЗ и расчёта ориентировочной нормы калорий.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "RUB"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Как рассчитывается индекс массы тела (ИМТ)?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "ИМТ равен весу в килограммах, делённому на квадрат роста в метрах. Например, при весе 80 кг и росте 1,80 м ИМТ составляет 80 / (1,8 × 1,8) ≈ 24,7."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Какой ИМТ считается нормой?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "По классификации Всемирной организации здравоохранения (ВОЗ) для взрослых нормальным считается диапазон ИМТ от 18,5 до 24,9."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Учитывает ли ИМТ мышечную массу?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Нет, ИМТ — это ориентировочный показатель. У людей с развитой мышечной массой индекс может быть повышен без избытка жировой ткани, а пожилым людям и подросткам требуется индивидуальная оценка."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-main: #F4F6FA;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --primary: #1E3A8A;
+            --primary-hover: #172554;
+            --primary-soft: rgba(30, 58, 138, 0.08);
+            --accent-emerald: #047857;
+            --accent-orange: #B45309;
+            --accent-red: #B91C1C;
+            --accent-blue: #0284C7;
+            --border-color: #E2E8F0;
+            --card-bg: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.92);
+            --footer-bg: #0F172A;
+            --input-bg: #F8FAFC;
+            --canvas-bg: #EDF1F6;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0F172A;
+            --text-main: #F1F5F9;
+            --text-muted: #94A3B8;
+            --primary: #3B82F6;
+            --primary-hover: #60A5FA;
+            --primary-soft: rgba(59, 130, 246, 0.16);
+            --accent-emerald: #10B981;
+            --accent-orange: #D97706;
+            --accent-red: #EF4444;
+            --accent-blue: #38BDF8;
+            --border-color: #1E293B;
+            --card-bg: #1E293B;
+            --glass-bg: rgba(15, 23, 42, 0.92);
+            --footer-bg: #090D16;
+            --input-bg: #0F172A;
+            --canvas-bg: #0B1120;
+        }
+
+        *, *:before, *:after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.55;
+            transition: background-color 0.25s, color 0.25s;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .glass-header {
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            width: 100%;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-title {
+            color: var(--text-main);
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+        }
+
+        .header-seo-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: none;
+        }
+        @media (min-width: 992px) {
+            .header-seo-text { display: block; }
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            transition: border-color 0.2s;
+        }
+        .theme-toggle:hover {
+            border-color: var(--primary);
+        }
+
+        .quick-nav {
+            display: flex;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+            padding: 10px 16px;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            gap: 10px;
+            position: sticky;
+            top: 61px;
+            z-index: 1999;
+            align-items: center;
+            width: 100%;
+            -webkit-overflow-scrolling: touch;
+        }
+        .quick-nav::-webkit-scrollbar { display: none; }
+
+        .quick-nav a, .quick-nav button {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+            background: transparent;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            flex-shrink: 0;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.15s;
+        }
+        .quick-nav a:hover, .quick-nav button:hover {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .quick-nav-catalog-btn {
+            background: var(--primary-soft) !important;
+            color: var(--primary) !important;
+            border-color: rgba(37, 99, 235, 0.25) !important;
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 18px auto 40px;
+            padding: 0 16px;
+            width: 100%;
+        }
+
+        .breadcrumbs {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .breadcrumbs a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        .page-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            max-width: 840px;
+        }
+
+        .workspace-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            margin-bottom: 28px;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 24px;
+            align-items: start;
+        }
+        @media (max-width: 880px) {
+            .calc-grid { grid-template-columns: 1fr; }
+        }
+
+        .controls-box {
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .result-box {
+            background: var(--canvas-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .control-group label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 520px) {
+            .two-col { grid-template-columns: 1fr; }
+        }
+
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        input:focus, select:focus {
+            border-color: var(--primary);
+        }
+
+        .divider-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary);
+            border-top: 1px dashed var(--border-color);
+            padding-top: 12px;
+            margin-top: 2px;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 480px) {
+            .stat-grid { grid-template-columns: 1fr; }
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+        .stat-card.highlight {
+            grid-column: 1 / -1;
+            border-color: var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .stat-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .stat-val {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+        .stat-card.highlight .stat-val {
+            font-size: 32px;
+            color: var(--primary);
+            line-height: 1.1;
+        }
+
+        .bmi-badge {
+            padding: 6px 12px;
+            border-radius: 99px;
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #FFFFFF;
+            background: var(--accent-emerald);
+        }
+
+        /* ШКАЛА ИМТ */
+        .scale-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .scale-track-wrap {
+            position: relative;
+            padding-top: 14px;
+        }
+
+        .scale-track {
+            width: 100%;
+            height: 14px;
+            border-radius: 99px;
+            overflow: hidden;
+            display: flex;
+        }
+        .seg-under { width: 14%; background: #0284C7; }
+        .seg-norm  { width: 26%; background: #059669; }
+        .seg-over  { width: 20%; background: #D97706; }
+        .seg-ob1   { width: 20%; background: #EA580C; }
+        .seg-ob2   { width: 20%; background: #B91C1C; }
+
+        .scale-marker {
+            position: absolute;
+            top: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 7px solid transparent;
+            border-right: 7px solid transparent;
+            border-top: 11px solid var(--text-main);
+            transition: left 0.25s;
+        }
+
+        .scale-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .bmi-comment {
+            font-size: 13px;
+            color: var(--text-main);
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px 16px;
+            background-color: #0F172A;
+            color: #FFFFFF;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 12.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.18s;
+        }
+        [data-theme="dark"] .btn-primary-action {
+            background-color: var(--primary);
+        }
+        .btn:hover { opacity: 0.92; }
+        .btn-emerald { background-color: var(--accent-emerald); }
+        .btn-outline {
+            background-color: transparent;
+            border: 1.5px solid var(--border-color);
+            color: var(--text-main);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        /* ТАБЛИЦА ВОЗ */
+        .table-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px;
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+        table.who-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        table.who-table th,
+        table.who-table td {
+            padding: 9px 12px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+        }
+        table.who-table th {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 700;
+            background: var(--input-bg);
+        }
+        table.who-table tr.active-row {
+            background: var(--primary-soft);
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .info-banner-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 28px;
+        }
+        .info-banner-card h2 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+        .info-banner-card p, .info-banner-card li {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .info-banner-card ul {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            color: #CBD5E1;
+            padding: 32px 16px 22px;
+            margin-top: auto;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto 24px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+        @media (min-width: 768px) {
+            .footer-content { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .footer-column h4 {
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 6px;
+        }
+
+        .footer-column a {
+            color: #93C5FD;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        .footer-column a:hover {
+            color: #FFFFFF;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 12px;
+            color: #64748B;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 680px;
+            padding: 22px 18px;
+            position: relative;
+            border-radius: 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            max-height: 88vh;
+            color: var(--text-main);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+            line-height: 1;
+        }
+
+        .pages-scroll-body {
+            overflow-y: auto;
+            flex-grow: 1;
+            padding-right: 4px;
+        }
+
+        .pages-cat-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--primary);
+            font-weight: 800;
+            margin: 16px 0 8px;
+            border-left: 3px solid var(--primary);
+            padding-left: 8px;
+        }
+        .pages-cat-title:first-child { margin-top: 0; }
+
+        .pages-link-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+        @media (min-width: 520px) {
+            .pages-link-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .pages-link-item {
+            padding: 10px 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+        .pages-link-item:hover {
+            border-color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        @media (max-width: 600px) {
+            .glass-header { padding: 10px 14px; }
+            .logo-title { font-size: 17px; }
+            .page-title { font-size: 21px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header class="glass-header">
+        <a href="index.html" class="logo-container">
+            <span class="logo-badge">PRO</span>
+            <span class="logo-title">Онлайн-Инструменты</span>
+        </a>
+
+        <div class="header-seo-text">Фото • PDF • Генераторы • Калькуляторы • Текст</div>
+
+        <div class="header-right">
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌓 Тема</button>
+        </div>
+    </header>
+
+    <!-- БЫСТРАЯ НАВИГАЦИЯ -->
+    <nav class="quick-nav">
+        <a href="index.html">🏠 На главную</a>
+        <a href="watermark.html">💧 Водяной знак</a>
+        <a href="photo-doc.html">🪪 Фото на документы</a>
+        <a href="image-convert.html">🔄 Конвертер фото</a>
+        <a href="image-resize.html">✂️ Сжатие и обрезка</a>
+        <a href="img-to-pdf.html">📸 Фото в PDF</a>
+        <a href="pdf-merge.html">📑 Объединить PDF</a>
+        <a href="pdf-compress.html">🗜️ Сжать PDF</a>
+        <a href="pdf-watermark.html">🛡️ Знак на PDF</a>
+        <a href="qr-gen.html">📱 Генератор QR</a>
+        <a href="wheel.html">🎡 Колесо фортуны</a>
+        <a href="random.html">🔢 Случайные числа</a>
+        <a href="password.html">🔐 Пароли</a>
+        <a href="percent.html">💰 Кредит и %</a>
+        <a href="kubatura.html">🪵 Кубатура</a>
+        <a href="imt.html" style="background: var(--primary-soft); color: var(--primary);">⚖️ Калькулятор ИМТ</a>
+        <a href="alco.html">⏱️ Алкогольный</a>
+        <a href="speller.html">✍️ Орфография</a>
+        <button onclick="openPagesModal()" class="quick-nav-catalog-btn">
+            🗂 Все инструменты ▾
+        </button>
+    </nav>
+
+    <main class="container">
+
+        <div class="breadcrumbs">
+            <a href="index.html">Главная</a>
+            <span>→</span>
+            <a href="index.html#sec-calc">Калькуляторы</a>
+            <span>→</span>
+            <span>Калькулятор ИМТ</span>
+        </div>
+
+        <h1 class="page-title">⚖️ Калькулятор ИМТ (индекса массы тела)</h1>
+        <p class="page-subtitle">
+            Рассчитайте индекс массы тела по росту и весу, узнайте диапазон нормального веса по классификации ВОЗ и ориентировочную суточную потребность в калориях.
+        </p>
+
+        <div class="workspace-card">
+            <div class="calc-grid">
+
+                <!-- ВВОД ДАННЫХ -->
+                <div class="controls-box">
+                    <div class="two-col">
+                        <div class="control-group">
+                            <label for="bmiHeight">Рост (см)</label>
+                            <input type="number" id="bmiHeight" value="175" min="100" max="250" step="1">
+                        </div>
+                        <div class="control-group">
+                            <label for="bmiWeight">Вес (кг)</label>
+                            <input type="number" id="bmiWeight" value="72" min="25" max="300" step="0.5">
+                        </div>
+                    </div>
+
+                    <div class="divider-label">Для расчёта нормы калорий (необязательно)</div>
+
+                    <div class="two-col">
+                        <div class="control-group">
+                            <label for="bmiGender">Пол</label>
+                            <select id="bmiGender">
+                                <option value="m" selected>Мужской</option>
+                                <option value="f">Женский</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="bmiAge">Возраст (лет)</label>
+                            <input type="number" id="bmiAge" value="35" min="14" max="100" step="1">
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="bmiActivity">Уровень физической активности</label>
+                        <select id="bmiActivity">
+                            <option value="1.2">Минимальная (сидячая работа)</option>
+                            <option value="1.375" selected>Низкая (прогулки, 1–2 тренировки в неделю)</option>
+                            <option value="1.55">Средняя (тренировки 3–4 раза в неделю)</option>
+                            <option value="1.725">Высокая (ежедневные нагрузки / физический труд)</option>
+                            <option value="1.9">Очень высокая (спорт / тяжёлый труд)</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="btn btn-primary-action" id="calcBmiBtn" style="width: 100%;">
+                        Рассчитать ИМТ
+                    </button>
+                </div>
+
+                <!-- РЕЗУЛЬТАТ -->
+                <div class="result-box">
+                    <div class="stat-grid">
+                        <div class="stat-card highlight">
+                            <div>
+                                <div class="stat-label">Ваш индекс массы тела (ИМТ)</div>
+                                <div class="stat-val" id="bmiValue">—</div>
+                            </div>
+                            <span class="bmi-badge" id="bmiBadge">—</span>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-label">Норма веса для роста</div>
+                            <div class="stat-val" id="bmiNormRange">—</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-label">Суточная норма калорий</div>
+                            <div class="stat-val" id="bmiTdee">—</div>
+                        </div>
+
+                        <div class="stat-card" style="grid-column: 1 / -1;">
+                            <div class="stat-label">Базовый обмен (в покое, BMR)</div>
+                            <div class="stat-val" id="bmiBmr" style="font-size: 16px;">—</div>
+                        </div>
+                    </div>
+
+                    <div class="scale-box">
+                        <div class="scale-track-wrap">
+                            <div class="scale-marker" id="bmiMarker"></div>
+                            <div class="scale-track">
+                                <div class="seg-under" title="Дефицит массы"></div>
+                                <div class="seg-norm" title="Норма"></div>
+                                <div class="seg-over" title="Избыточная масса"></div>
+                                <div class="seg-ob1" title="Ожирение I ст."></div>
+                                <div class="seg-ob2" title="Ожирение II–III ст."></div>
+                            </div>
+                        </div>
+                        <div class="scale-labels">
+                            <span>15</span>
+                            <span>18,5</span>
+                            <span>25</span>
+                            <span>30</span>
+                            <span>35</span>
+                            <span>40+</span>
+                        </div>
+                    </div>
+
+                    <div class="bmi-comment" id="bmiComment">Введите рост и вес для расчёта.</div>
+
+                    <button type="button" class="btn btn-emerald" id="copyBmiBtn" style="width: 100%; padding: 11px 14px; font-size: 12px;">
+                        📋 Копировать результат
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- ТАБЛИЦА КЛАССИФИКАЦИИ ВОЗ -->
+            <div class="table-card">
+                <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 10px;">
+                    Классификация ИМТ (ВОЗ)
+                </div>
+                <table class="who-table">
+                    <thead>
+                        <tr>
+                            <th>Значение ИМТ</th>
+                            <th>Категория</th>
+                        </tr>
+                    </thead>
+                    <tbody id="whoTableBody">
+                        <tr data-cat="under2"><td>Менее 16,0</td><td>Выраженный дефицит массы тела</td></tr>
+                        <tr data-cat="under1"><td>16,0 – 18,4</td><td>Недостаточная масса тела</td></tr>
+                        <tr data-cat="norm"><td>18,5 – 24,9</td><td>Нормальная масса тела</td></tr>
+                        <tr data-cat="over"><td>25,0 – 29,9</td><td>Избыточная масса тела (предожирение)</td></tr>
+                        <tr data-cat="ob1"><td>30,0 – 34,9</td><td>Ожирение I степени</td></tr>
+                        <tr data-cat="ob2"><td>35,0 – 39,9</td><td>Ожирение II степени</td></tr>
+                        <tr data-cat="ob3"><td>40,0 и более</td><td>Ожирение III степени</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <section class="info-banner-card">
+            <h2>Важно учитывать</h2>
+            <ul>
+                <li><strong>ИМТ — справочный ориентир:</strong> он не разделяет мышечную и жировую ткань. У спортсменов с большой мышечной массой показатель может быть выше 25 при нормальном проценте жира.</li>
+                <li>Расчёт выполняется для взрослых людей. Для детей, подростков и беременных женщин используются отдельные таблицы и рекомендации врача.</li>
+                <li>Все данные обрабатываются локально в вашем браузере и никуда не отправляются.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>О портале</h4>
+                <div style="font-size: 13px; line-height: 1.55; opacity: 0.85;">
+                    Бесплатный набор веб-утилит для повседневной работы: наложение водяных знаков, фото на документы, конвертеры форматов, работа с PDF-документами, генераторы QR-кодов, паролей, колеса фортуны и калькуляторы.
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>Навигация и документы</h4>
+                <button class="btn btn-outline" onclick="openPagesModal()" style="margin-bottom: 12px; color: #FFFFFF; border-color: rgba(255,255,255,0.25); width: 100%;">
+                    🗂 Открыть полный каталог ▾
+                </button>
+                <a href="index.html">Главная страница портала</a>
+                <a href="policy.html">Политика конфиденциальности</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Разделы инструментов</h4>
+                <a href="percent.html">Кредитный и денежный расчет</a>
+                <a href="kubatura.html">Кубатура пиломатериалов</a>
+                <a href="imt.html">Калькулятор ИМТ</a>
+                <a href="alco.html">Алкогольный калькулятор</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; <script>document.write(new Date().getFullYear())</script> Онлайн-Инструменты PRO. Все вычисления выполняются локально в браузере.
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО КАТАЛОГА -->
+    <div class="modal" id="pagesModal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closePagesModal()">&times;</div>
+            <h3 style="font-size: 17px; font-weight: 800; margin-bottom: 12px;">Каталог онлайн-инструментов</h3>
+
+            <div class="pages-scroll-body">
+
+                <div class="pages-cat-title">Фото и изображения</div>
+                <div class="pages-link-grid">
+                    <a href="watermark.html" class="pages-link-item"><span>💧 Водяной знак на фото</span> ➔</a>
+                    <a href="photo-doc.html" class="pages-link-item"><span>🪪 Фото на документы (3×4, 35×45)</span> ➔</a>
+                    <a href="image-convert.html" class="pages-link-item"><span>🔄 Конвертер PNG ↔ JPG ↔ WEBP</span> ➔</a>
+                    <a href="image-resize.html" class="pages-link-item"><span>✂️ Сжатие и обрезка фото</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Работа с PDF</div>
+                <div class="pages-link-grid">
+                    <a href="img-to-pdf.html" class="pages-link-item"><span>📸 Фото в PDF</span> ➔</a>
+                    <a href="pdf-merge.html" class="pages-link-item"><span>📑 Объединить и разделить PDF</span> ➔</a>
+                    <a href="pdf-compress.html" class="pages-link-item"><span>🗜️ Сжать PDF онлайн</span> ➔</a>
+                    <a href="pdf-watermark.html" class="pages-link-item"><span>🛡️ Водяной знак на PDF</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Генераторы и розыгрыши</div>
+                <div class="pages-link-grid">
+                    <a href="password.html" class="pages-link-item"><span>🔐 Генератор паролей по словам</span> ➔</a>
+                    <a href="qr-gen.html" class="pages-link-item"><span>📱 Генератор QR-кодов</span> ➔</a>
+                    <a href="wheel.html" class="pages-link-item"><span>🎡 Колесо фортуны</span> ➔</a>
+                    <a href="random.html" class="pages-link-item"><span>🔢 Генератор случайных чисел</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Калькуляторы и текст</div>
+                <div class="pages-link-grid">
+                    <a href="percent.html" class="pages-link-item"><span>💰 Кредитный и денежный расчет</span> ➔</a>
+                    <a href="kubatura.html" class="pages-link-item"><span>🪵 Кубатура пиломатериалов</span> ➔</a>
+                    <a href="imt.html" class="pages-link-item"><span>⚖️ Калькулятор ИМТ</span> ➔</a>
+                    <a href="alco.html" class="pages-link-item"><span>⏱️ Алкогольный калькулятор</span> ➔</a>
+                    <a href="speller.html" class="pages-link-item"><span>✍️ Проверка орфографии</span> ➔</a>
+                    <a href="text-count.html" class="pages-link-item"><span>📊 Подсчет символов и SEO</span> ➔</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const root = document.documentElement;
+            if (root.getAttribute('data-theme') === 'dark') {
+                root.setAttribute('data-theme', 'light');
+                localStorage.setItem('toolbox_theme', 'light');
+            } else {
+                root.setAttribute('data-theme', 'dark');
+                localStorage.setItem('toolbox_theme', 'dark');
+            }
+        }
+
+        function openPagesModal() {
+            document.getElementById('pagesModal').style.display = 'flex';
+        }
+        function closePagesModal() {
+            document.getElementById('pagesModal').style.display = 'none';
+        }
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('pagesModal')) closePagesModal();
+        });
+
+        let lastSummary = '';
+
+        function calcBmi() {
+            const hCm = parseFloat(document.getElementById('bmiHeight').value) || 0;
+            const wKg = parseFloat(document.getElementById('bmiWeight').value) || 0;
+            const gender = document.getElementById('bmiGender').value;
+            const age = parseFloat(document.getElementById('bmiAge').value) || 30;
+            const act = parseFloat(document.getElementById('bmiActivity').value) || 1.375;
+
+            if (hCm <= 0 || wKg <= 0) return;
+
+            const hM = hCm / 100;
+            const bmi = wKg / (hM * hM);
+            const minNorm = 18.5 * hM * hM;
+            const maxNorm = 24.9 * hM * hM;
+
+            // Формула Миффлина — Сан Жеора
+            const bmr = (10 * wKg) + (6.25 * hCm) - (5 * age) + (gender === 'm' ? 5 : -161);
+            const tdee = bmr * act;
+
+            let cat = 'norm';
+            let label = 'Норма';
+            let color = '#059669';
+            let comment = 'Ваш вес находится в пределах нормы по классификации ВОЗ.';
+
+            if (bmi < 16) {
+                cat = 'under2';
+                label = 'Выраженный дефицит';
+                color = '#0284C7';
+                comment = `До нижней границы нормы не хватает примерно ${(minNorm - wKg).toFixed(1)} кг.`;
+            } else if (bmi < 18.5) {
+                cat = 'under1';
+                label = 'Недостаточный вес';
+                color = '#0284C7';
+                comment = `До нижней границы нормы не хватает примерно ${(minNorm - wKg).toFixed(1)} кг.`;
+            } else if (bmi < 25) {
+                cat = 'norm';
+                label = 'Нормальный вес';
+                color = '#059669';
+                comment = `Вес в пределах нормы для вашего роста (${minNorm.toFixed(1)} – ${maxNorm.toFixed(1)} кг).`;
+            } else if (bmi < 30) {
+                cat = 'over';
+                label = 'Избыточный вес';
+                color = '#D97706';
+                comment = `До верхней границы нормы примерно ${(wKg - maxNorm).toFixed(1)} кг.`;
+            } else if (bmi < 35) {
+                cat = 'ob1';
+                label = 'Ожирение I ст.';
+                color = '#EA580C';
+                comment = `До верхней границы нормы примерно ${(wKg - maxNorm).toFixed(1)} кг.`;
+            } else if (bmi < 40) {
+                cat = 'ob2';
+                label = 'Ожирение II ст.';
+                color = '#DC2626';
+                comment = `До верхней границы нормы примерно ${(wKg - maxNorm).toFixed(1)} кг.`;
+            } else {
+                cat = 'ob3';
+                label = 'Ожирение III ст.';
+                color = '#B91C1C';
+                comment = `До верхней границы нормы примерно ${(wKg - maxNorm).toFixed(1)} кг.`;
+            }
+
+            document.getElementById('bmiValue').textContent = bmi.toFixed(1).replace('.', ',');
+            const badge = document.getElementById('bmiBadge');
+            badge.textContent = label;
+            badge.style.backgroundColor = color;
+
+            document.getElementById('bmiNormRange').textContent = `${minNorm.toFixed(1)} – ${maxNorm.toFixed(1)} кг`;
+            document.getElementById('bmiTdee').textContent = `~${Math.round(tdee)} ккал/сут.`;
+            document.getElementById('bmiBmr').textContent = `~${Math.round(bmr)} ккал/сут. (поддержание основных функций организма)`;
+
+            const commentEl = document.getElementById('bmiComment');
+            commentEl.textContent = comment;
+            commentEl.style.borderLeftColor = color;
+
+            // Позиция маркера на шкале 15..40
+            const clamped = Math.max(15, Math.min(40, bmi));
+            const pct = ((clamped - 15) / (40 - 15)) * 100;
+            document.getElementById('bmiMarker').style.left = `${pct}%`;
+
+            // Подсветка строки в таблице ВОЗ
+            document.querySelectorAll('#whoTableBody tr').forEach(tr => {
+                tr.classList.toggle('active-row', tr.getAttribute('data-cat') === cat);
+            });
+
+            lastSummary =
+                `Рост: ${hCm} см, вес: ${wKg} кг\n` +
+                `ИМТ: ${bmi.toFixed(1).replace('.', ',')} (${label})\n` +
+                `Норма веса для роста: ${minNorm.toFixed(1)} – ${maxNorm.toFixed(1)} кг\n` +
+                `Базовый обмен (BMR): ~${Math.round(bmr)} ккал/сут.\n` +
+                `Суточная норма калорий: ~${Math.round(tdee)} ккал/сут.`;
+        }
+
+        document.getElementById('calcBmiBtn').addEventListener('click', calcBmi);
+        ['bmiHeight', 'bmiWeight', 'bmiGender', 'bmiAge', 'bmiActivity'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calcBmi);
+            document.getElementById(id).addEventListener('change', calcBmi);
+        });
+
+        document.getElementById('copyBmiBtn').addEventListener('click', () => {
+            if (!lastSummary) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(lastSummary).then(() => alert('Результат скопирован в буфер обмена.'));
+            } else {
+                prompt('Скопируйте результат:', lastSummary);
+            }
+        });
+
+        window.addEventListener('load', calcBmi);
+    </script>
+</body>
+</html>
