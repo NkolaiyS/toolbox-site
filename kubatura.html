@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <script>
+        const savedTheme = localStorage.getItem('toolbox_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <title>Калькулятор кубатуры пиломатериалов онлайн — доска, брус, бревно, штук в кубе</title>
+    <meta name="description" content="Бесплатный калькулятор кубатуры пиломатериалов онлайн: расчёт объёма доски, бруса и круглого леса в м³, сколько штук в кубе, площадь покрытия и цена. Спецификация заказа с выгрузкой в CSV.">
+    <meta name="keywords" content="калькулятор кубатуры, кубатура доски, кубатура бруса, сколько досок в кубе, расчёт пиломатериалов, объём бревна, калькулятор леса онлайн">
+
+    <meta property="og:title" content="Калькулятор кубатуры пиломатериалов онлайн — доска, брус, бревно">
+    <meta property="og:description" content="Точный расчёт кубатуры пиломатериалов, штук в кубе, площади и стоимости с выгрузкой спецификации в CSV.">
+    <meta property="og:type" content="website">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Калькулятор кубатуры пиломатериалов онлайн",
+          "applicationCategory": "UtilityApplication",
+          "operatingSystem": "Web Browser",
+          "description": "Бесплатный браузерный инструмент для расчёта кубатуры обрезной доски, бруса и круглого леса, количества штук в 1 м³, площади покрытия и стоимости заказа с экспортом в CSV.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "RUB"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Как рассчитать кубатуру доски или бруса?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Переведите толщину и ширину из миллиметров в метры, умножьте на длину в метрах и на количество штук. Например, доска 50×150×6000 мм имеет объём 0,05 × 0,15 × 6 = 0,045 м³."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Как узнать, сколько досок в одном кубе?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Разделите 1 м³ на объём одной доски. Например, для доски 50×150×6 м (0,045 м³) в одном кубе получается примерно 22,22 штуки (22 полные доски)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Можно ли посчитать сразу несколько позиций в одном заказе?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Да, после расчёта нажмите кнопку «Добавить в спецификацию» — все позиции соберутся в итоговую таблицу с общим объёмом и стоимостью, которую можно скопировать или скачать в CSV."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-main: #F4F6FA;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --primary: #1E3A8A;
+            --primary-hover: #172554;
+            --primary-soft: rgba(30, 58, 138, 0.08);
+            --accent-emerald: #047857;
+            --accent-orange: #B45309;
+            --border-color: #E2E8F0;
+            --card-bg: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.92);
+            --footer-bg: #0F172A;
+            --input-bg: #F8FAFC;
+            --canvas-bg: #EDF1F6;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0F172A;
+            --text-main: #F1F5F9;
+            --text-muted: #94A3B8;
+            --primary: #3B82F6;
+            --primary-hover: #60A5FA;
+            --primary-soft: rgba(59, 130, 246, 0.16);
+            --accent-emerald: #10B981;
+            --accent-orange: #D97706;
+            --border-color: #1E293B;
+            --card-bg: #1E293B;
+            --glass-bg: rgba(15, 23, 42, 0.92);
+            --footer-bg: #090D16;
+            --input-bg: #0F172A;
+            --canvas-bg: #0B1120;
+        }
+
+        *, *:before, *:after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.55;
+            transition: background-color 0.25s, color 0.25s;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .glass-header {
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            width: 100%;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-title {
+            color: var(--text-main);
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+        }
+
+        .header-seo-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: none;
+        }
+        @media (min-width: 992px) {
+            .header-seo-text { display: block; }
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            transition: border-color 0.2s;
+        }
+        .theme-toggle:hover {
+            border-color: var(--primary);
+        }
+
+        .quick-nav {
+            display: flex;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+            padding: 10px 16px;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            gap: 10px;
+            position: sticky;
+            top: 61px;
+            z-index: 1999;
+            align-items: center;
+            width: 100%;
+            -webkit-overflow-scrolling: touch;
+        }
+        .quick-nav::-webkit-scrollbar { display: none; }
+
+        .quick-nav a, .quick-nav button {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+            background: transparent;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            flex-shrink: 0;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.15s;
+        }
+        .quick-nav a:hover, .quick-nav button:hover {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .quick-nav-catalog-btn {
+            background: var(--primary-soft) !important;
+            color: var(--primary) !important;
+            border-color: rgba(37, 99, 235, 0.25) !important;
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 18px auto 40px;
+            padding: 0 16px;
+            width: 100%;
+        }
+
+        .breadcrumbs {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .breadcrumbs a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        .page-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            max-width: 840px;
+        }
+
+        .workspace-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            margin-bottom: 28px;
+        }
+
+        .mode-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            background: var(--input-bg);
+            padding: 6px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+        @media (max-width: 600px) {
+            .mode-tabs { grid-template-columns: 1fr; }
+        }
+
+        .mode-tab {
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .mode-tab.active {
+            background: var(--card-bg);
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+        @media (max-width: 880px) {
+            .calc-grid { grid-template-columns: 1fr; }
+        }
+
+        .controls-box {
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .result-box {
+            background: var(--canvas-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .presets-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .preset-btn {
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .preset-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .control-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .control-group label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .three-col {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        @media (max-width: 520px) {
+            .two-col, .three-col { grid-template-columns: 1fr; }
+        }
+
+        input[type="number"],
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        input:focus, select:focus {
+            border-color: var(--primary);
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 480px) {
+            .stat-grid { grid-template-columns: 1fr; }
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+        .stat-card.highlight {
+            grid-column: 1 / -1;
+            border-color: var(--primary);
+        }
+        .stat-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .stat-val {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+        .stat-card.highlight .stat-val {
+            font-size: 27px;
+            color: var(--primary);
+        }
+        .stat-val.emerald { color: var(--accent-emerald); }
+        .stat-val.orange { color: var(--accent-orange); }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px 16px;
+            background-color: #0F172A;
+            color: #FFFFFF;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 12.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.18s;
+        }
+        [data-theme="dark"] .btn-primary-action {
+            background-color: var(--primary);
+        }
+        .btn:hover { opacity: 0.92; }
+        .btn-emerald { background-color: var(--accent-emerald); }
+        .btn-outline {
+            background-color: transparent;
+            border: 1.5px solid var(--border-color);
+            color: var(--text-main);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        .btn-mini {
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-mini:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        .spec-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px;
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .spec-wrap {
+            overflow-x: auto;
+        }
+
+        table.spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+        table.spec-table th,
+        table.spec-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: right;
+        }
+        table.spec-table th:first-child,
+        table.spec-table td:first-child,
+        table.spec-table th:nth-child(2),
+        table.spec-table td:nth-child(2) {
+            text-align: left;
+        }
+        table.spec-table th {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 700;
+            background: var(--input-bg);
+        }
+        table.spec-table tfoot td {
+            font-weight: 800;
+            background: var(--input-bg);
+            border-top: 2px solid var(--border-color);
+            border-bottom: none;
+        }
+
+        .note-box {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            background: var(--input-bg);
+            border-left: 3px solid var(--accent-orange);
+            padding: 10px 12px;
+            border-radius: 6px;
+        }
+
+        .info-banner-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 28px;
+        }
+        .info-banner-card h2 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+        .info-banner-card p, .info-banner-card li {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .info-banner-card ul {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            color: #CBD5E1;
+            padding: 32px 16px 22px;
+            margin-top: auto;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto 24px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+        @media (min-width: 768px) {
+            .footer-content { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .footer-column h4 {
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 6px;
+        }
+
+        .footer-column a {
+            color: #93C5FD;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        .footer-column a:hover {
+            color: #FFFFFF;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 12px;
+            color: #64748B;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 680px;
+            padding: 22px 18px;
+            position: relative;
+            border-radius: 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            max-height: 88vh;
+            color: var(--text-main);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+            line-height: 1;
+        }
+
+        .pages-scroll-body {
+            overflow-y: auto;
+            flex-grow: 1;
+            padding-right: 4px;
+        }
+
+        .pages-cat-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--primary);
+            font-weight: 800;
+            margin: 16px 0 8px;
+            border-left: 3px solid var(--primary);
+            padding-left: 8px;
+        }
+        .pages-cat-title:first-child { margin-top: 0; }
+
+        .pages-link-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+        @media (min-width: 520px) {
+            .pages-link-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .pages-link-item {
+            padding: 10px 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+        .pages-link-item:hover {
+            border-color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        @media (max-width: 600px) {
+            .glass-header { padding: 10px 14px; }
+            .logo-title { font-size: 17px; }
+            .page-title { font-size: 21px; }
+            .stat-card.highlight .stat-val { font-size: 23px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header class="glass-header">
+        <a href="index.html" class="logo-container">
+            <span class="logo-badge">PRO</span>
+            <span class="logo-title">Онлайн-Инструменты</span>
+        </a>
+
+        <div class="header-seo-text">Фото • PDF • Генераторы • Калькуляторы • Текст</div>
+
+        <div class="header-right">
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌓 Тема</button>
+        </div>
+    </header>
+
+    <!-- БЫСТРАЯ НАВИГАЦИЯ -->
+    <nav class="quick-nav">
+        <a href="index.html">🏠 На главную</a>
+        <a href="watermark.html">💧 Водяной знак</a>
+        <a href="photo-doc.html">🪪 Фото на документы</a>
+        <a href="image-convert.html">🔄 Конвертер фото</a>
+        <a href="image-resize.html">✂️ Сжатие и обрезка</a>
+        <a href="img-to-pdf.html">📸 Фото в PDF</a>
+        <a href="pdf-merge.html">📑 Объединить PDF</a>
+        <a href="pdf-compress.html">🗜️ Сжать PDF</a>
+        <a href="pdf-watermark.html">🛡️ Знак на PDF</a>
+        <a href="qr-gen.html">📱 Генератор QR</a>
+        <a href="wheel.html">🎡 Колесо фортуны</a>
+        <a href="random.html">🔢 Случайные числа</a>
+        <a href="password.html">🔐 Пароли</a>
+        <a href="percent.html">💰 Кредит и %</a>
+        <a href="kubatura.html" style="background: var(--primary-soft); color: var(--primary);">🪵 Кубатура</a>
+        <a href="speller.html">✍️ Орфография</a>
+        <button onclick="openPagesModal()" class="quick-nav-catalog-btn">
+            🗂 Все инструменты ▾
+        </button>
+    </nav>
+
+    <main class="container">
+
+        <div class="breadcrumbs">
+            <a href="index.html">Главная</a>
+            <span>→</span>
+            <a href="index.html#sec-calc">Калькуляторы</a>
+            <span>→</span>
+            <span>Кубатура пиломатериалов</span>
+        </div>
+
+        <h1 class="page-title">🪵 Калькулятор кубатуры пиломатериалов</h1>
+        <p class="page-subtitle">
+            Рассчитайте объём доски, бруса и круглого леса в кубометрах (м³), узнайте количество штук в кубе, площадь покрытия и стоимость заказа. Собирайте несколько позиций в общую спецификацию и выгружайте в CSV.
+        </p>
+
+        <div class="workspace-card">
+
+            <div class="mode-tabs" id="modeTabs">
+                <button type="button" class="mode-tab active" data-mode="lumber">🪵 Доска и брус</button>
+                <button type="button" class="mode-tab" data-mode="reverse">🔄 Из кубов в штуки</button>
+                <button type="button" class="mode-tab" data-mode="log">🌲 Круглый лес (брёвна)</button>
+            </div>
+
+            <!-- РЕЖИМ 1: ДОСКА И БРУС -->
+            <div id="panelLumber">
+                <div class="calc-grid">
+                    <div class="controls-box">
+                        <div class="control-group">
+                            <label>Популярные размеры (быстрый выбор)</label>
+                            <div class="presets-row">
+                                <button type="button" class="preset-btn" data-t="25" data-w="100" data-l="6">25×100×6</button>
+                                <button type="button" class="preset-btn" data-t="25" data-w="150" data-l="6">25×150×6</button>
+                                <button type="button" class="preset-btn" data-t="40" data-w="150" data-l="6">40×150×6</button>
+                                <button type="button" class="preset-btn" data-t="50" data-w="150" data-l="6">50×150×6</button>
+                                <button type="button" class="preset-btn" data-t="50" data-w="200" data-l="6">50×200×6</button>
+                                <button type="button" class="preset-btn" data-t="100" data-w="100" data-l="6">100×100×6</button>
+                                <button type="button" class="preset-btn" data-t="150" data-w="150" data-l="6">150×150×6</button>
+                                <button type="button" class="preset-btn" data-t="200" data-w="200" data-l="6">200×200×6</button>
+                            </div>
+                        </div>
+
+                        <div class="three-col">
+                            <div class="control-group">
+                                <label for="lThick">Толщина (мм)</label>
+                                <input type="number" id="lThick" value="50" min="1" step="1">
+                            </div>
+                            <div class="control-group">
+                                <label for="lWidth">Ширина (мм)</label>
+                                <input type="number" id="lWidth" value="150" min="1" step="1">
+                            </div>
+                            <div class="control-group">
+                                <label for="lLen">Длина (м)</label>
+                                <input type="number" id="lLen" value="6" min="0.1" step="0.1">
+                            </div>
+                        </div>
+
+                        <div class="three-col">
+                            <div class="control-group">
+                                <label for="lQty">Количество (шт.)</label>
+                                <input type="number" id="lQty" value="20" min="1" step="1">
+                            </div>
+                            <div class="control-group">
+                                <label for="lPrice">Цена (₽)</label>
+                                <input type="number" id="lPrice" value="18000" min="0" step="100">
+                            </div>
+                            <div class="control-group">
+                                <label for="lPriceType">Цена указана за</label>
+                                <select id="lPriceType">
+                                    <option value="m3" selected>за 1 м³</option>
+                                    <option value="pcs">за 1 шт.</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-primary-action" id="addLumberSpecBtn" style="width: 100%;">
+                            + Добавить в спецификацию
+                        </button>
+                    </div>
+
+                    <div class="result-box">
+                        <div class="stat-grid">
+                            <div class="stat-card highlight">
+                                <div class="stat-label">Общий объём</div>
+                                <div class="stat-val" id="lTotalVol">—</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Объём 1 штуки</div>
+                                <div class="stat-val" id="lOneVol">—</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Штук в 1 м³</div>
+                                <div class="stat-val emerald" id="lPerCube">—</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Площадь покрытия</div>
+                                <div class="stat-val" id="lArea">—</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Цена 1 штуки</div>
+                                <div class="stat-val orange" id="lOnePrice">—</div>
+                            </div>
+                            <div class="stat-card" style="grid-column: 1 / -1;">
+                                <div class="stat-label">Итоговая стоимость</div>
+                                <div class="stat-val emerald" id="lTotalCost">—</div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-outline" id="copyLumberBtn" style="width: 100%; padding: 10px 14px; font-size: 12px;">📋 Копировать расчёт</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- РЕЖИМ 2: ИЗ КУБОВ В ШТУКИ -->
+            <div id="panelReverse" style="display: none;">
+                <div class="calc-grid">
+                    <div class="controls-box">
+                        <div class="control-group">
+                            <label for="rVol">Нужный объём (м³)</label>
+                            <input type="number" id="rVol" value="5" min="0.01" step="0.1">
+                        </div>
+
+                        <div class="three-col">
+                            <div class="control-group">
+                                <label for="rThick">Толщина (мм)</label>
+                                <input type="number" id="rThick" value="50" min="1" step="1">
+                            </div>
+                            <div class="control-group">
+                                <label for="rWidth">Ширина (мм)</label>
+                                <input type="number" id="rWidth" value="150" min="1" step="1">
+                            </div>
+                            <div class="control-group">
+                                <label for="rLen">Длина (м)</label>
+                                <input type="number" id="rLen" value="6" min="0.1" step="0.1">
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="rPriceM3">Цена за 1 м³ (₽)</label>
+                            <input type="number" id="rPriceM3" value="18000" min="0" step="100">
+                        </div>
+                    </div>
+
+                    <div class="result-box">
+                        <div class="stat-grid">
+                            <div class="stat-card highlight">
+                                <div class="stat-label">Количество штук (с запасом)</div>
+                                <div class="stat-val" id="rPcsVal">—</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Полных штук</div>
+                                <div class="stat-val" id="rFullPcs">—</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Площадь покрытия</div>
+                                <div class="stat-val emerald" id="rArea">—</div>
+                            </div>
+                            <div class="stat-card" style="grid-column: 1 / -1;">
+                                <div class="stat-label">Ориентировочная стоимость</div>
+                                <div class="stat-val orange" id="rCost">—</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- РЕЖИМ 3: КРУГЛЫЙ ЛЕС -->
+            <div id="panelLog" style="display: none;">
+                <div class="calc-grid">
+                    <div class="controls-box">
+                        <div class="two-col">
+                            <div class="control-group">
+                                <label for="logDiam">Средний диаметр (см)</label>
+                                <input type="number" id="logDiam" value="24" min="4" max="200" step="1">
+                            </div>
+                            <div class="control-group">
+                                <label for="logLen">Длина бревна (м)</label>
+                                <input type="number" id="logLen" value="6" min="0.5" max="20" step="0.1">
+                            </div>
+                        </div>
+
+                        <div class="two-col">
+                            <div class="control-group">
+                                <label for="logQty">Количество брёвен (шт.)</label>
+                                <input type="number" id="logQty" value="10" min="1" step="1">
+                            </div>
+                            <div class="control-group">
+                                <label for="logPriceM3">Цена за 1 м³ (₽)</label>
+                                <input type="number" id="logPriceM3" value="12000" min="0" step="100">
+                            </div>
+                        </div>
+
+                        <div class="note-box">
+                            Расчёт выполняется по формуле цилиндра $V = \pi r^2 L$ (удобно для быстрой оценки). Для официального приёма и отвода леса применяются табличные коэффициенты ГОСТ 2708.
+                        </div>
+
+                        <button type="button" class="btn btn-primary-action" id="addLogSpecBtn" style="width: 100%;">
+                            + Добавить в спецификацию
+                        </button>
+                    </div>
+
+                    <div class="result-box">
+                        <div class="stat-grid">
+                            <div class="stat-card highlight">
+                                <div class="stat-label">Общий объём брёвен</div>
+                                <div class="stat-val" id="logTotalVol">—</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Объём 1 бревна</div>
+                                <div class="stat-val" id="logOneVol">—</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Брёвен в 1 м³</div>
+                                <div class="stat-val emerald" id="logPerCube">—</div>
+                            </div>
+                            <div class="stat-card" style="grid-column: 1 / -1;">
+                                <div class="stat-label">Ориентировочная стоимость</div>
+                                <div class="stat-val orange" id="logTotalCost">—</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- СВОДНАЯ СПЕЦИФИКАЦИЯ (ЗАКАЗ) -->
+            <div class="spec-card">
+                <div class="control-header-row">
+                    <span style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px;">📋 Спецификация заказа (сводный расчёт)</span>
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                        <button type="button" class="btn-mini" id="copySpecBtn">📋 Копировать</button>
+                        <button type="button" class="btn-mini" id="exportSpecCsvBtn">⬇️ Скачать CSV</button>
+                        <button type="button" class="btn-mini" id="clearSpecBtn">Очистить</button>
+                    </div>
+                </div>
+                <div class="spec-wrap">
+                    <table class="spec-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 38px;">№</th>
+                                <th>Позиция / размер</th>
+                                <th>Кол-во</th>
+                                <th>Объём (м³)</th>
+                                <th>Сумма (₽)</th>
+                                <th style="width: 44px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="specBody">
+                            <tr>
+                                <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 14px;">Спецификация пуста — нажмите «+ Добавить в спецификацию»</td>
+                            </tr>
+                        </tbody>
+                        <tfoot id="specFoot" style="display: none;">
+                            <tr>
+                                <td colspan="2">ИТОГО:</td>
+                                <td id="specTotalQty">0 шт.</td>
+                                <td id="specTotalVol">0,000 м³</td>
+                                <td id="specTotalCost">0,00 ₽</td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+        <section class="info-banner-card">
+            <h2>Полезные советы по расчёту пиломатериалов</h2>
+            <ul>
+                <li><strong>Закладывайте запас 10–15%:</strong> при раскрое, торцовке и отбраковке часть материала уходит в обрезки.</li>
+                <li><strong>Соблюдайте реальный размер:</strong> доска после камерной сушки и строгания может отличаться от номинального пильного размера на 2–5 мм.</li>
+                <li>Все вычисления выполняются локально в браузере, а спецификация сохраняется только в рамках текущей страницы.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>О портале</h4>
+                <div style="font-size: 13px; line-height: 1.55; opacity: 0.85;">
+                    Бесплатный набор веб-утилит для повседневной работы: наложение водяных знаков, фото на документы, конвертеры форматов, работа с PDF-документами, генераторы QR-кодов, паролей, колеса фортуны и калькуляторы.
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>Навигация и документы</h4>
+                <button class="btn btn-outline" onclick="openPagesModal()" style="margin-bottom: 12px; color: #FFFFFF; border-color: rgba(255,255,255,0.25); width: 100%;">
+                    🗂 Открыть полный каталог ▾
+                </button>
+                <a href="index.html">Главная страница портала</a>
+                <a href="policy.html">Политика конфиденциальности</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Разделы инструментов</h4>
+                <a href="percent.html">Кредитный и денежный расчет</a>
+                <a href="kubatura.html">Кубатура пиломатериалов</a>
+                <a href="imt.html">Калькулятор ИМТ</a>
+                <a href="alco.html">Алкогольный калькулятор</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; <script>document.write(new Date().getFullYear())</script> Онлайн-Инструменты PRO. Все вычисления выполняются локально в браузере.
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО КАТАЛОГА -->
+    <div class="modal" id="pagesModal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closePagesModal()">&times;</div>
+            <h3 style="font-size: 17px; font-weight: 800; margin-bottom: 12px;">Каталог онлайн-инструментов</h3>
+
+            <div class="pages-scroll-body">
+
+                <div class="pages-cat-title">Фото и изображения</div>
+                <div class="pages-link-grid">
+                    <a href="watermark.html" class="pages-link-item"><span>💧 Водяной знак на фото</span> ➔</a>
+                    <a href="photo-doc.html" class="pages-link-item"><span>🪪 Фото на документы (3×4, 35×45)</span> ➔</a>
+                    <a href="image-convert.html" class="pages-link-item"><span>🔄 Конвертер PNG ↔ JPG ↔ WEBP</span> ➔</a>
+                    <a href="image-resize.html" class="pages-link-item"><span>✂️ Сжатие и обрезка фото</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Работа с PDF</div>
+                <div class="pages-link-grid">
+                    <a href="img-to-pdf.html" class="pages-link-item"><span>📸 Фото в PDF</span> ➔</a>
+                    <a href="pdf-merge.html" class="pages-link-item"><span>📑 Объединить и разделить PDF</span> ➔</a>
+                    <a href="pdf-compress.html" class="pages-link-item"><span>🗜️ Сжать PDF онлайн</span> ➔</a>
+                    <a href="pdf-watermark.html" class="pages-link-item"><span>🛡️ Водяной знак на PDF</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Генераторы и розыгрыши</div>
+                <div class="pages-link-grid">
+                    <a href="password.html" class="pages-link-item"><span>🔐 Генератор паролей по словам</span> ➔</a>
+                    <a href="qr-gen.html" class="pages-link-item"><span>📱 Генератор QR-кодов</span> ➔</a>
+                    <a href="wheel.html" class="pages-link-item"><span>🎡 Колесо фортуны</span> ➔</a>
+                    <a href="random.html" class="pages-link-item"><span>🔢 Генератор случайных чисел</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Калькуляторы и текст</div>
+                <div class="pages-link-grid">
+                    <a href="percent.html" class="pages-link-item"><span>💰 Кредитный и денежный расчет</span> ➔</a>
+                    <a href="kubatura.html" class="pages-link-item"><span>🪵 Кубатура пиломатериалов</span> ➔</a>
+                    <a href="imt.html" class="pages-link-item"><span>⚖️ Калькулятор ИМТ</span> ➔</a>
+                    <a href="alco.html" class="pages-link-item"><span>⏱️ Алкогольный калькулятор</span> ➔</a>
+                    <a href="speller.html" class="pages-link-item"><span>✍️ Проверка орфографии</span> ➔</a>
+                    <a href="text-count.html" class="pages-link-item"><span>📊 Подсчет символов и SEO</span> ➔</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const root = document.documentElement;
+            if (root.getAttribute('data-theme') === 'dark') {
+                root.setAttribute('data-theme', 'light');
+                localStorage.setItem('toolbox_theme', 'light');
+            } else {
+                root.setAttribute('data-theme', 'dark');
+                localStorage.setItem('toolbox_theme', 'dark');
+            }
+        }
+
+        function openPagesModal() {
+            document.getElementById('pagesModal').style.display = 'flex';
+        }
+        function closePagesModal() {
+            document.getElementById('pagesModal').style.display = 'none';
+        }
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('pagesModal')) closePagesModal();
+        });
+
+        const fmtRub = (n) => new Intl.NumberFormat('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n) + ' ₽';
+        const fmtM3 = (n, d = 3) => new Intl.NumberFormat('ru-RU', { minimumFractionDigits: d, maximumFractionDigits: d }).format(n) + ' м³';
+        const fmtNum = (n, d = 2) => new Intl.NumberFormat('ru-RU', { maximumFractionDigits: d }).format(n);
+
+        let specItems = [];
+        let lastLumber = null;
+        let lastLog = null;
+
+        // Переключение вкладок
+        const modeTabs = document.getElementById('modeTabs');
+        modeTabs.addEventListener('click', (e) => {
+            const tab = e.target.closest('.mode-tab');
+            if (!tab) return;
+            modeTabs.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const mode = tab.getAttribute('data-mode');
+            document.getElementById('panelLumber').style.display = (mode === 'lumber') ? 'block' : 'none';
+            document.getElementById('panelReverse').style.display = (mode === 'reverse') ? 'block' : 'none';
+            document.getElementById('panelLog').style.display = (mode === 'log') ? 'block' : 'none';
+        });
+
+        // Быстрые пресеты
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.getElementById('lThick').value = btn.getAttribute('data-t');
+                document.getElementById('lWidth').value = btn.getAttribute('data-w');
+                document.getElementById('lLen').value = btn.getAttribute('data-l');
+                calcLumber();
+            });
+        });
+
+        function calcLumber() {
+            const t = parseFloat(document.getElementById('lThick').value) || 0;
+            const w = parseFloat(document.getElementById('lWidth').value) || 0;
+            const l = parseFloat(document.getElementById('lLen').value) || 0;
+            const qty = Math.max(1, parseInt(document.getElementById('lQty').value, 10) || 1);
+            const price = Math.max(0, parseFloat(document.getElementById('lPrice').value) || 0);
+            const priceType = document.getElementById('lPriceType').value;
+
+            if (t <= 0 || w <= 0 || l <= 0) return;
+
+            const oneVol = (t / 1000) * (w / 1000) * l;
+            const totalVol = oneVol * qty;
+            const perCube = 1 / oneVol;
+            const area = (w / 1000) * l * qty;
+            const onePrice = priceType === 'm3' ? oneVol * price : price;
+            const totalCost = onePrice * qty;
+
+            document.getElementById('lTotalVol').textContent = fmtM3(totalVol, 3);
+            document.getElementById('lOneVol').textContent = fmtM3(oneVol, 4);
+            document.getElementById('lPerCube').textContent = `${fmtNum(perCube, 2)} шт.`;
+            document.getElementById('lArea').textContent = `${fmtNum(area, 2)} м²`;
+            document.getElementById('lOnePrice').textContent = fmtRub(onePrice);
+            document.getElementById('lTotalCost').textContent = fmtRub(totalCost);
+
+            lastLumber = {
+                title: `Доска/брус ${t}×${w} мм × ${l} м`,
+                qty,
+                vol: totalVol,
+                cost: totalCost,
+                oneVol,
+                perCube,
+                area,
+                onePrice
+            };
+        }
+
+        function calcReverse() {
+            const vol = Math.max(0, parseFloat(document.getElementById('rVol').value) || 0);
+            const t = parseFloat(document.getElementById('rThick').value) || 0;
+            const w = parseFloat(document.getElementById('rWidth').value) || 0;
+            const l = parseFloat(document.getElementById('rLen').value) || 0;
+            const priceM3 = Math.max(0, parseFloat(document.getElementById('rPriceM3').value) || 0);
+
+            if (vol <= 0 || t <= 0 || w <= 0 || l <= 0) return;
+
+            const oneVol = (t / 1000) * (w / 1000) * l;
+            const exact = vol / oneVol;
+            const fullPcs = Math.floor(exact);
+            const pcsUp = Math.ceil(exact);
+            const area = (w / 1000) * l * pcsUp;
+            const cost = pcsUp * oneVol * priceM3;
+
+            document.getElementById('rPcsVal').textContent = `${pcsUp} шт.`;
+            document.getElementById('rFullPcs').textContent = `${fullPcs} шт. (${fmtNum(exact, 2)})`;
+            document.getElementById('rArea').textContent = `${fmtNum(area, 2)} м²`;
+            document.getElementById('rCost').textContent = fmtRub(cost);
+        }
+
+        function calcLog() {
+            const dCm = parseFloat(document.getElementById('logDiam').value) || 0;
+            const l = parseFloat(document.getElementById('logLen').value) || 0;
+            const qty = Math.max(1, parseInt(document.getElementById('logQty').value, 10) || 1);
+            const priceM3 = Math.max(0, parseFloat(document.getElementById('logPriceM3').value) || 0);
+
+            if (dCm <= 0 || l <= 0) return;
+
+            const r = (dCm / 100) / 2;
+            const oneVol = Math.PI * r * r * l;
+            const totalVol = oneVol * qty;
+            const perCube = 1 / oneVol;
+            const totalCost = totalVol * priceM3;
+
+            document.getElementById('logTotalVol').textContent = fmtM3(totalVol, 3);
+            document.getElementById('logOneVol').textContent = fmtM3(oneVol, 4);
+            document.getElementById('logPerCube').textContent = `${fmtNum(perCube, 2)} шт.`;
+            document.getElementById('logTotalCost').textContent = fmtRub(totalCost);
+
+            lastLog = {
+                title: `Бревно Ø${dCm} см × ${l} м`,
+                qty,
+                vol: totalVol,
+                cost: totalCost
+            };
+        }
+
+        function renderSpec() {
+            const tbody = document.getElementById('specBody');
+            const tfoot = document.getElementById('specFoot');
+
+            if (specItems.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 14px;">Спецификация пуста — нажмите «+ Добавить в спецификацию»</td></tr>';
+                tfoot.style.display = 'none';
+                return;
+            }
+
+            let sumQty = 0;
+            let sumVol = 0;
+            let sumCost = 0;
+
+            tbody.innerHTML = specItems.map((item, idx) => {
+                sumQty += item.qty;
+                sumVol += item.vol;
+                sumCost += item.cost;
+                return `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td><strong>${item.title}</strong></td>
+                        <td>${item.qty} шт.</td>
+                        <td>${fmtM3(item.vol, 3)}</td>
+                        <td>${fmtRub(item.cost)}</td>
+                        <td><button type="button" class="btn-mini" onclick="removeSpec(${idx})" title="Удалить">✕</button></td>
+                    </tr>
+                `;
+            }).join('');
+
+            tfoot.style.display = 'table-footer-group';
+            document.getElementById('specTotalQty').textContent = `${sumQty} шт.`;
+            document.getElementById('specTotalVol').textContent = fmtM3(sumVol, 3);
+            document.getElementById('specTotalCost').textContent = fmtRub(sumCost);
+        }
+
+        window.removeSpec = function(idx) {
+            specItems.splice(idx, 1);
+            renderSpec();
+        };
+
+        document.getElementById('addLumberSpecBtn').addEventListener('click', () => {
+            if (!lastLumber) return;
+            specItems.push({ ...lastLumber });
+            renderSpec();
+        });
+
+        document.getElementById('addLogSpecBtn').addEventListener('click', () => {
+            if (!lastLog) return;
+            specItems.push({ ...lastLog });
+            renderSpec();
+        });
+
+        document.getElementById('copyLumberBtn').addEventListener('click', () => {
+            if (!lastLumber) return;
+            const text =
+                `${lastLumber.title}\n` +
+                `Количество: ${lastLumber.qty} шт.\n` +
+                `Общий объём: ${fmtM3(lastLumber.vol, 3)}\n` +
+                `Объём 1 шт.: ${fmtM3(lastLumber.oneVol, 4)}\n` +
+                `Штук в 1 м³: ${fmtNum(lastLumber.perCube, 2)} шт.\n` +
+                `Площадь покрытия: ${fmtNum(lastLumber.area, 2)} м²\n` +
+                `Итоговая стоимость: ${fmtRub(lastLumber.cost)}`;
+            navigator.clipboard?.writeText(text).then(() => alert('Расчёт скопирован в буфер обмена.'));
+        });
+
+        document.getElementById('copySpecBtn').addEventListener('click', () => {
+            if (specItems.length === 0) return;
+            const lines = specItems.map((it, i) => `${i + 1}. ${it.title} — ${it.qty} шт. | ${fmtM3(it.vol, 3)} | ${fmtRub(it.cost)}`);
+            const sumVol = specItems.reduce((s, it) => s + it.vol, 0);
+            const sumCost = specItems.reduce((s, it) => s + it.cost, 0);
+            lines.push(`\nИтого: ${fmtM3(sumVol, 3)} | ${fmtRub(sumCost)}`);
+            navigator.clipboard?.writeText(lines.join('\n')).then(() => alert('Спецификация скопирована в буфер обмена.'));
+        });
+
+        document.getElementById('exportSpecCsvBtn').addEventListener('click', () => {
+            if (specItems.length === 0) return;
+            const header = '№;Позиция;Кол-во (шт.);Объём (м3);Сумма (руб.)\n';
+            const rows = specItems.map((it, i) =>
+                `${i + 1};"${it.title}";${it.qty};${it.vol.toFixed(4).replace('.', ',')};${it.cost.toFixed(2).replace('.', ',')}`
+            ).join('\n');
+            const blob = new Blob(['\uFEFF' + header + rows], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `kubatura_${Date.now()}.csv`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+        });
+
+        document.getElementById('clearSpecBtn').addEventListener('click', () => {
+            specItems = [];
+            renderSpec();
+        });
+
+        ['lThick','lWidth','lLen','lQty','lPrice','lPriceType'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calcLumber);
+            document.getElementById(id).addEventListener('change', calcLumber);
+        });
+
+        ['rVol','rThick','rWidth','rLen','rPriceM3'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calcReverse);
+        });
+
+        ['logDiam','logLen','logQty','logPriceM3'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calcLog);
+        });
+
+        window.addEventListener('load', () => {
+            calcLumber();
+            calcReverse();
+            calcLog();
+        });
+    </script>
+</body>
+</html>
