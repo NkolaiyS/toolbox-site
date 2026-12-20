@@ -14,11 +14,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 
     <title>Проверка орфографии и пунктуации онлайн бесплатно — исправление ошибок в тексте</title>
-    <meta name="description" content="Бесплатная проверка орфографии и базовой пунктуации онлайн: поиск опечаток, повторов слов, лишних пробелов и ошибок в русском и английском тексте с заменой в один клик.">
-    <meta name="keywords" content="проверка орфографии онлайн, проверить текст на ошибки, исправить опечатки, проверка пунктуации, спеллер онлайн бесплатно, убрать лишние пробелы">
+    <meta name="description" content="Бесплатная проверка орфографии и пунктуации онлайн: поиск опечаток, повторов слов, лишних пробелов и локальные подсказки по пропущенным запятым перед союзами и у вводных слов.">
+    <meta name="keywords" content="проверка орфографии онлайн, проверить текст на ошибки, исправить опечатки, проверка запятых онлайн, спеллер онлайн бесплатно, убрать лишние пробелы">
 
     <meta property="og:title" content="Проверка орфографии и пунктуации онлайн — бесплатно">
-    <meta property="og:description" content="Быстрый поиск и исправление опечаток, повторов слов и ошибок форматирования текста прямо в браузере.">
+    <meta property="og:description" content="Быстрый поиск и исправление опечаток, повторов слов, ошибок форматирования и подсказки по частым запятым прямо в браузере.">
     <meta property="og:type" content="website">
 
     <script type="application/ld+json">
@@ -30,7 +30,7 @@
           "name": "Проверка орфографии и пунктуации онлайн",
           "applicationCategory": "UtilityApplication",
           "operatingSystem": "Web Browser",
-          "description": "Бесплатный веб-инструмент для проверки орфографии (русский, английский, украинский языки), поиска повторов слов и локальной очистки базовых ошибок пунктуации и пробелов.",
+          "description": "Бесплатный веб-инструмент для проверки орфографии (русский и английский языки), поиска повторов слов, локальных подсказок по запятым и очистки типографики.",
           "offers": {
             "@type": "Offer",
             "price": "0",
@@ -45,7 +45,7 @@
               "name": "Как работает проверка орфографии?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Инструмент проверяет текст через открытый сервис Яндекс.Спеллер, а также выполняет локальную проверку пробелов, повторов и знаков препинания. Все найденные ошибки можно исправить по одной или применить сразу."
+                "text": "Инструмент проверяет текст через открытый сервис Яндекс.Спеллер, а также выполняет локальную проверку пробелов, повторов и частых запятых перед союзами и у вводных слов."
               }
             },
             {
@@ -53,15 +53,15 @@
               "name": "Что делать, если нет подключения к интернету?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Даже в офлайн-режиме доступна кнопка «Почистить пробелы и типографику», которая уберёт двойные пробелы, лишние пробелы перед знаками препинания и добавит недостающие пробелы после запятых и точек."
+                "text": "Даже в офлайн-режиме доступны кнопки «Почистить пробелы» и «Проверить запятые (офлайн)» — они убирают двойные пробелы и подсвечивают вероятные пропуски запятых."
               }
             },
             {
               "@type": "Question",
-              "name": "Можно ли проверять текст с URL-ссылками и аббревиатурами?",
+              "name": "Насколько точны подсказки по запятым?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Да, в настройках проверки есть отдельные флажки для игнорирования ссылок (URL), слов с цифрами и слов в верхнем регистре (АББРЕВИАТУР)."
+                "text": "Подсказки основаны на частых правилах русского языка (союзы а, но, потому что, чтобы, который и вводные слова). Перед применением проверяйте каждую подсказку по смыслу предложения."
               }
             }
           ]
@@ -419,7 +419,7 @@
             gap: 12px;
             position: sticky;
             top: 120px;
-            max-height: 640px;
+            max-height: 680px;
         }
 
         .results-header {
@@ -480,6 +480,9 @@
         .issue-card.repeat {
             border-left-color: var(--accent-orange);
         }
+        .issue-card.punct {
+            border-left-color: var(--primary);
+        }
 
         .issue-word-row {
             display: flex;
@@ -495,10 +498,18 @@
         .issue-card.repeat .issue-word {
             color: var(--accent-orange);
         }
+        .issue-card.punct .issue-word {
+            color: var(--primary);
+        }
         .issue-type {
             font-size: 11px;
             font-weight: 700;
             color: var(--text-muted);
+        }
+        .issue-desc {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            line-height: 1.4;
         }
 
         .suggestions-wrap {
@@ -777,9 +788,9 @@
             <span>Проверка орфографии</span>
         </div>
 
-        <h1 class="page-title">✍️ Проверка орфографии и типографики</h1>
+        <h1 class="page-title">✍️ Проверка орфографии и пунктуации</h1>
         <p class="page-subtitle">
-            Найдите и исправьте опечатки, повторы слов и лишние пробелы в русском, английском или украинском тексте. Поддерживается замена в один клик и пакетное исправление.
+            Найдите и исправьте опечатки, повторы слов, лишние пробелы и вероятные пропуски запятых (перед союзами и у вводных слов) в русском и английском тексте. Поддерживается замена в один клик и пакетное исправление орфографии.
         </p>
 
         <div class="workspace-card">
@@ -794,7 +805,6 @@
                                 <option value="ru,en" selected>Русский + Английский</option>
                                 <option value="ru">Только русский</option>
                                 <option value="en">Только английский</option>
-                                <option value="uk">Украинский</option>
                             </select>
                         </div>
 
@@ -803,10 +813,11 @@
                             <label class="checkbox-label"><input type="checkbox" id="optIgnoreUrls" checked> Игнор URL</label>
                             <label class="checkbox-label"><input type="checkbox" id="optIgnoreCaps" checked> Игнор ЗАГЛАВНЫХ</label>
                             <label class="checkbox-label"><input type="checkbox" id="optFindRepeat" checked> Повторы слов</label>
+                            <label class="checkbox-label"><input type="checkbox" id="optCheckPunct" checked> Подсказки по запятым</label>
                         </div>
                     </div>
 
-                    <textarea id="spellText" placeholder="Вставьте или введите текст для проверки... Например: Привет ,этот текст  содержит несколько опечаток ии повторов повторов."></textarea>
+                    <textarea id="spellText" placeholder="Вставьте или введите текст для проверки... Например: Привет ,этот текст  содержит несколько опечаток но конечно мы всё исправим потому что это важно."></textarea>
 
                     <div class="counters-bar">
                         <span id="charsCounter">Символов: 0 (без пробелов: 0)</span>
@@ -814,7 +825,8 @@
                     </div>
 
                     <div class="actions-row">
-                        <button type="button" class="btn btn-primary-action" id="checkBtn" style="flex: 1;">🔍 Проверить орфографию</button>
+                        <button type="button" class="btn btn-primary-action" id="checkBtn" style="flex: 1;">🔍 Проверить всё</button>
+                        <button type="button" class="btn btn-outline" id="checkPunctOnlyBtn">، Запятые (офлайн)</button>
                         <button type="button" class="btn btn-outline" id="cleanSpacesBtn">✨ Почистить пробелы</button>
                         <button type="button" class="btn btn-emerald" id="copyTextBtn">📋 Копировать</button>
                         <button type="button" class="btn btn-outline" id="downloadTxtBtn">⬇️ TXT</button>
@@ -829,10 +841,10 @@
                         <span class="count-badge" id="issuesBadge">Ожидание</span>
                     </div>
 
-                    <div class="status-line" id="statusLine">Нажмите «Проверить орфографию» для анализа текста.</div>
+                    <div class="status-line" id="statusLine">Нажмите «Проверить всё» для анализа текста.</div>
 
                     <button type="button" class="btn btn-emerald" id="fixAllBtn" style="display: none; width: 100%; padding: 9px 12px; font-size: 11.5px;">
-                        ✓ Применить все лучшие исправления
+                        ✓ Применить исправления орфографии
                     </button>
 
                     <div class="issues-list" id="issuesList"></div>
@@ -845,8 +857,8 @@
             <h2>Возможности инструмента</h2>
             <ul>
                 <li><strong>Проверка через Яндекс.Спеллер:</strong> точный поиск опечаток, пропущенных букв и неверного написания слов на русском и английском языках.</li>
+                <li><strong>Локальные подсказки по запятым (офлайн):</strong> подсвечиваются вероятные пропуски запятых перед союзами (<code>а</code>, <code>но</code>, <code>однако</code>, <code>потому что</code>, <code>чтобы</code>, <code>который</code>) и у частых вводных слов (<code>конечно</code>, <code>наверное</code>, <code>к сожалению</code>, <code>например</code>, <code>пожалуйста</code>). Это именно подсказки — применяйте их с учётом смысла предложения.</li>
                 <li><strong>Локальная чистка типографики:</strong> кнопка «Почистить пробелы» работает без интернета — убирает двойные пробелы, пробелы перед запятыми и точками и добавляет недостающие пробелы после знаков препинания.</li>
-                <li><strong>Быстрое исправление:</strong> можно нажимать на подходящую подсказку для каждого слова или применить все первые варианты одной кнопкой.</li>
             </ul>
         </section>
 
@@ -980,9 +992,63 @@
             return opt;
         }
 
+        // Локальные подсказки по частым запятым (без сервера)
+        function findLocalPunctuationHints(text) {
+            const hints = [];
+            if (!text.trim()) return hints;
+
+            // 1. Запятая перед союзами и союзными словами (если перед ними нет знака препинания)
+            const conjRegex = /([А-Яа-яЁё0-9])([ \t]+)(а|но|однако|потому что|так как|чтобы|хотя|если|который|которая|которое|которые)(?=[ \t,.;:!?]|$)/gi;
+            let m;
+            while ((m = conjRegex.exec(text)) !== null) {
+                const startPos = m.index;
+                const fullMatch = m[0];
+                const leadChar = m[1];
+                const spaces = m[2];
+                const conj = m[3];
+                const fixed = `${leadChar}, ${conj}`;
+                hints.push({
+                    code: 900,
+                    pos: startPos,
+                    len: fullMatch.length,
+                    word: `${leadChar} ${conj}`,
+                    s: [fixed],
+                    note: `Вероятно, нужна запятая перед «${conj}». Проверьте по смыслу.`
+                });
+            }
+
+            // 2. Частые вводные слова в середине предложения без запятой перед ними
+            const introRegex = /([А-Яа-яЁё0-9])([ \t]+)(конечно|наверное|к сожалению|например|пожалуйста|во-первых|во-вторых|впрочем|вероятно|кажется)(?=[ \t,.;:!?]|$)/gi;
+            while ((m = introRegex.exec(text)) !== null) {
+                const startPos = m.index;
+                const fullMatch = m[0];
+                const leadChar = m[1];
+                const word = m[3];
+                const fixed = `${leadChar}, ${word}`;
+                hints.push({
+                    code: 900,
+                    pos: startPos,
+                    len: fullMatch.length,
+                    word: `${leadChar} ${word}`,
+                    s: [fixed],
+                    note: `Вводное слово «${word}» обычно выделяется запятой. Проверьте по смыслу.`
+                });
+            }
+
+            // Убираем дубликаты по позиции
+            const seen = new Set();
+            return hints.filter(h => {
+                const key = `${h.pos}:${h.len}`;
+                if (seen.has(key)) return false;
+                seen.add(key);
+                return true;
+            });
+        }
+
         function getIssueTypeName(code) {
             if (code === 2) return 'Повтор слова';
             if (code === 3) return 'Неверный регистр';
+            if (code === 900) return 'Подсказка по запятой';
             return 'Орфография / опечатка';
         }
 
@@ -990,7 +1056,7 @@
             issuesList.innerHTML = '';
 
             if (currentIssues.length === 0) {
-                issuesBadge.textContent = '0 ошибок';
+                issuesBadge.textContent = '0 замечаний';
                 issuesBadge.className = 'count-badge ok';
                 fixAllBtn.style.display = 'none';
                 return;
@@ -998,12 +1064,15 @@
 
             issuesBadge.textContent = `Найдено: ${currentIssues.length}`;
             issuesBadge.className = 'count-badge err';
-            const hasFixable = currentIssues.some(i => i.s && i.s.length > 0);
-            fixAllBtn.style.display = hasFixable ? 'inline-flex' : 'none';
+            const hasOrthographicFix = currentIssues.some(i => i.code !== 900 && i.s && i.s.length > 0);
+            fixAllBtn.style.display = hasOrthographicFix ? 'inline-flex' : 'none';
 
             currentIssues.forEach((issue, idx) => {
                 const card = document.createElement('div');
-                card.className = 'issue-card' + (issue.code === 2 ? ' repeat' : '');
+                let cls = 'issue-card';
+                if (issue.code === 2) cls += ' repeat';
+                if (issue.code === 900) cls += ' punct';
+                card.className = cls;
 
                 const header = document.createElement('div');
                 header.className = 'issue-word-row';
@@ -1020,6 +1089,13 @@
                 header.appendChild(typeSpan);
                 card.appendChild(header);
 
+                if (issue.note) {
+                    const desc = document.createElement('div');
+                    desc.className = 'issue-desc';
+                    desc.textContent = issue.note;
+                    card.appendChild(desc);
+                }
+
                 const sugWrap = document.createElement('div');
                 sugWrap.className = 'suggestions-wrap';
 
@@ -1028,7 +1104,7 @@
                         const btn = document.createElement('button');
                         btn.type = 'button';
                         btn.className = 'sug-btn';
-                        btn.textContent = suggestion;
+                        btn.textContent = issue.code === 900 ? `Заменить на «${suggestion}»` : suggestion;
                         btn.addEventListener('click', () => applySingleFix(idx, suggestion));
                         sugWrap.appendChild(btn);
                     });
@@ -1084,22 +1160,25 @@
 
         fixAllBtn.addEventListener('click', () => {
             if (currentIssues.length === 0) return;
-            // Применяем с конца текста, чтобы не сбивать индексы
-            const sorted = currentIssues
-                .filter(i => i.s && i.s.length > 0)
+            // Применяем автоматически только орфографические исправления (code !== 900) с конца текста
+            const toFix = currentIssues
+                .filter(i => i.code !== 900 && i.s && i.s.length > 0)
                 .slice()
                 .sort((a, b) => b.pos - a.pos);
 
             let text = spellText.value;
-            sorted.forEach(issue => {
+            toFix.forEach(issue => {
                 text = text.slice(0, issue.pos) + issue.s[0] + text.slice(issue.pos + issue.len);
             });
 
             spellText.value = text;
             updateCounters();
-            currentIssues = [];
+
+            // Пересчитываем локальные подсказки по запятым на обновлённом тексте
+            currentIssues = document.getElementById('optCheckPunct').checked ? findLocalPunctuationHints(text) : [];
             renderIssues();
-            statusLine.textContent = `Применено исправлений: ${sorted.length}.`;
+            statusLine.textContent = `Применено орфографических исправлений: ${toFix.length}.` +
+                (currentIssues.length > 0 ? ` Осталось подсказок по запятым: ${currentIssues.length}.` : '');
         });
 
         async function runSpellCheck() {
@@ -1112,12 +1191,16 @@
             const lang = document.getElementById('spellLang').value;
             const options = getSpellerOptionsBitmask();
             const url = 'https://speller.yandex.net/services/spellservice.json/checkText';
+            const checkPunct = document.getElementById('optCheckPunct').checked;
 
             statusLine.textContent = 'Проверяем текст...';
             issuesBadge.textContent = 'Проверка...';
             issuesBadge.className = 'count-badge';
             fixAllBtn.style.display = 'none';
             issuesList.innerHTML = '';
+
+            let spellerIssues = [];
+            let networkError = false;
 
             try {
                 const body = new URLSearchParams({
@@ -1132,16 +1215,37 @@
                 });
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 const data = await res.json();
-                currentIssues = Array.isArray(data) ? data : [];
-                renderIssues();
-                statusLine.textContent = currentIssues.length === 0
-                    ? 'Орфографических ошибок не найдено.'
-                    : `Проверка завершена. Выберите вариант исправления ниже.`;
+                spellerIssues = Array.isArray(data) ? data : [];
             } catch (err) {
-                issuesBadge.textContent = 'Нет сети';
-                issuesBadge.className = 'count-badge';
-                statusLine.textContent = 'Не удалось связаться с сервером проверки. Вы можете использовать офлайн-чистку пробелов.';
+                networkError = true;
             }
+
+            const punctHints = checkPunct ? findLocalPunctuationHints(text) : [];
+            currentIssues = spellerIssues.concat(punctHints).sort((a, b) => a.pos - b.pos);
+            renderIssues();
+
+            if (networkError) {
+                statusLine.textContent = punctHints.length > 0
+                    ? `Нет связи с сервером орфографии. Показаны локальные подсказки по запятым: ${punctHints.length}.`
+                    : 'Не удалось связаться с сервером проверки. Доступны офлайн-чистка пробелов и проверка запятых.';
+            } else {
+                statusLine.textContent = currentIssues.length === 0
+                    ? 'Орфографических ошибок и явных пропусков запятых не найдено.'
+                    : `Проверка завершена. Выберите вариант исправления ниже.`;
+            }
+        }
+
+        function runPunctuationOnly() {
+            const text = spellText.value;
+            if (!text.trim()) {
+                statusLine.textContent = 'Сначала введите или вставьте текст.';
+                return;
+            }
+            currentIssues = findLocalPunctuationHints(text);
+            renderIssues();
+            statusLine.textContent = currentIssues.length === 0
+                ? 'Явных пропусков запятых (по базовым правилам) не найдено.'
+                : `Найдено подсказок по запятым: ${currentIssues.length}. Проверьте каждую по смыслу.`;
         }
 
         function cleanSpacesAndTypography() {
@@ -1163,6 +1267,7 @@
 
         spellText.addEventListener('input', updateCounters);
         document.getElementById('checkBtn').addEventListener('click', runSpellCheck);
+        document.getElementById('checkPunctOnlyBtn').addEventListener('click', runPunctuationOnly);
         document.getElementById('cleanSpacesBtn').addEventListener('click', cleanSpacesAndTypography);
 
         document.getElementById('copyTextBtn').addEventListener('click', () => {
@@ -1190,7 +1295,7 @@
             renderIssues();
             issuesBadge.textContent = 'Ожидание';
             issuesBadge.className = 'count-badge';
-            statusLine.textContent = 'Нажмите «Проверить орфографию» для анализа текста.';
+            statusLine.textContent = 'Нажмите «Проверить всё» для анализа текста.';
         });
 
         window.addEventListener('load', updateCounters);
