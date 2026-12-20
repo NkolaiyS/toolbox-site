@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <script>
+        const savedTheme = localStorage.getItem('toolbox_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <title>Проверка орфографии и пунктуации онлайн бесплатно — исправление ошибок в тексте</title>
+    <meta name="description" content="Бесплатная проверка орфографии и базовой пунктуации онлайн: поиск опечаток, повторов слов, лишних пробелов и ошибок в русском и английском тексте с заменой в один клик.">
+    <meta name="keywords" content="проверка орфографии онлайн, проверить текст на ошибки, исправить опечатки, проверка пунктуации, спеллер онлайн бесплатно, убрать лишние пробелы">
+
+    <meta property="og:title" content="Проверка орфографии и пунктуации онлайн — бесплатно">
+    <meta property="og:description" content="Быстрый поиск и исправление опечаток, повторов слов и ошибок форматирования текста прямо в браузере.">
+    <meta property="og:type" content="website">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Проверка орфографии и пунктуации онлайн",
+          "applicationCategory": "UtilityApplication",
+          "operatingSystem": "Web Browser",
+          "description": "Бесплатный веб-инструмент для проверки орфографии (русский, английский, украинский языки), поиска повторов слов и локальной очистки базовых ошибок пунктуации и пробелов.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "RUB"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Как работает проверка орфографии?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Инструмент проверяет текст через открытый сервис Яндекс.Спеллер, а также выполняет локальную проверку пробелов, повторов и знаков препинания. Все найденные ошибки можно исправить по одной или применить сразу."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Что делать, если нет подключения к интернету?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Даже в офлайн-режиме доступна кнопка «Почистить пробелы и типографику», которая уберёт двойные пробелы, лишние пробелы перед знаками препинания и добавит недостающие пробелы после запятых и точек."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Можно ли проверять текст с URL-ссылками и аббревиатурами?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Да, в настройках проверки есть отдельные флажки для игнорирования ссылок (URL), слов с цифрами и слов в верхнем регистре (АББРЕВИАТУР)."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-main: #F4F6FA;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --primary: #1E3A8A;
+            --primary-hover: #172554;
+            --primary-soft: rgba(30, 58, 138, 0.08);
+            --accent-emerald: #047857;
+            --accent-orange: #B45309;
+            --accent-red: #B91C1C;
+            --border-color: #E2E8F0;
+            --card-bg: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.92);
+            --footer-bg: #0F172A;
+            --input-bg: #F8FAFC;
+            --canvas-bg: #EDF1F6;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0F172A;
+            --text-main: #F1F5F9;
+            --text-muted: #94A3B8;
+            --primary: #3B82F6;
+            --primary-hover: #60A5FA;
+            --primary-soft: rgba(59, 130, 246, 0.16);
+            --accent-emerald: #10B981;
+            --accent-orange: #D97706;
+            --accent-red: #EF4444;
+            --border-color: #1E293B;
+            --card-bg: #1E293B;
+            --glass-bg: rgba(15, 23, 42, 0.92);
+            --footer-bg: #090D16;
+            --input-bg: #0F172A;
+            --canvas-bg: #0B1120;
+        }
+
+        *, *:before, *:after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.55;
+            transition: background-color 0.25s, color 0.25s;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .glass-header {
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            width: 100%;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-title {
+            color: var(--text-main);
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+        }
+
+        .header-seo-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: none;
+        }
+        @media (min-width: 992px) {
+            .header-seo-text { display: block; }
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            transition: border-color 0.2s;
+        }
+        .theme-toggle:hover {
+            border-color: var(--primary);
+        }
+
+        .quick-nav {
+            display: flex;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+            padding: 10px 16px;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            gap: 10px;
+            position: sticky;
+            top: 61px;
+            z-index: 1999;
+            align-items: center;
+            width: 100%;
+            -webkit-overflow-scrolling: touch;
+        }
+        .quick-nav::-webkit-scrollbar { display: none; }
+
+        .quick-nav a, .quick-nav button {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+            background: transparent;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            flex-shrink: 0;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.15s;
+        }
+        .quick-nav a:hover, .quick-nav button:hover {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .quick-nav-catalog-btn {
+            background: var(--primary-soft) !important;
+            color: var(--primary) !important;
+            border-color: rgba(37, 99, 235, 0.25) !important;
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 18px auto 40px;
+            padding: 0 16px;
+            width: 100%;
+        }
+
+        .breadcrumbs {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .breadcrumbs a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        .page-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            max-width: 840px;
+        }
+
+        .workspace-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            margin-bottom: 28px;
+        }
+
+        .spell-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 22px;
+            align-items: start;
+        }
+        @media (max-width: 920px) {
+            .spell-grid { grid-template-columns: 1fr; }
+        }
+
+        .editor-box {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .toolbar-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px 12px;
+        }
+
+        .options-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .checkbox-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+        .checkbox-label input {
+            width: 15px;
+            height: 15px;
+            accent-color: var(--primary);
+        }
+
+        select {
+            padding: 7px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+
+        textarea#spellText {
+            width: 100%;
+            min-height: 290px;
+            padding: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--input-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 14.5px;
+            line-height: 1.6;
+            resize: vertical;
+        }
+        textarea#spellText:focus {
+            border-color: var(--primary);
+            background: var(--card-bg);
+        }
+
+        .counters-bar {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .results-panel {
+            background: var(--canvas-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: sticky;
+            top: 120px;
+            max-height: 640px;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .results-title {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--text-muted);
+        }
+        .count-badge {
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 99px;
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+        .count-badge.ok {
+            background: rgba(4, 120, 87, 0.12);
+            color: var(--accent-emerald);
+        }
+        .count-badge.err {
+            background: rgba(185, 28, 28, 0.12);
+            color: var(--accent-red);
+        }
+
+        .status-line {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            min-height: 18px;
+        }
+
+        .issues-list {
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-right: 4px;
+        }
+
+        .issue-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-red);
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .issue-card.repeat {
+            border-left-color: var(--accent-orange);
+        }
+
+        .issue-word-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .issue-word {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--accent-red);
+        }
+        .issue-card.repeat .issue-word {
+            color: var(--accent-orange);
+        }
+        .issue-type {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .suggestions-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .sug-btn {
+            padding: 5px 10px;
+            border-radius: 7px;
+            border: 1px solid var(--border-color);
+            background: var(--input-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .sug-btn:hover {
+            border-color: var(--accent-emerald);
+            background: rgba(4, 120, 87, 0.1);
+            color: var(--accent-emerald);
+        }
+        .sug-btn.skip {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 11px 16px;
+            background-color: #0F172A;
+            color: #FFFFFF;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 12.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.18s;
+        }
+        [data-theme="dark"] .btn-primary-action {
+            background-color: var(--primary);
+        }
+        .btn:hover { opacity: 0.92; }
+        .btn-emerald { background-color: var(--accent-emerald); }
+        .btn-outline {
+            background-color: transparent;
+            border: 1.5px solid var(--border-color);
+            color: var(--text-main);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        .info-banner-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 28px;
+        }
+        .info-banner-card h2 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+        .info-banner-card p, .info-banner-card li {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .info-banner-card ul {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            color: #CBD5E1;
+            padding: 32px 16px 22px;
+            margin-top: auto;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto 24px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+        @media (min-width: 768px) {
+            .footer-content { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .footer-column h4 {
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 6px;
+        }
+
+        .footer-column a {
+            color: #93C5FD;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        .footer-column a:hover {
+            color: #FFFFFF;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 12px;
+            color: #64748B;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 680px;
+            padding: 22px 18px;
+            position: relative;
+            border-radius: 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            max-height: 88vh;
+            color: var(--text-main);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+            line-height: 1;
+        }
+
+        .pages-scroll-body {
+            overflow-y: auto;
+            flex-grow: 1;
+            padding-right: 4px;
+        }
+
+        .pages-cat-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--primary);
+            font-weight: 800;
+            margin: 16px 0 8px;
+            border-left: 3px solid var(--primary);
+            padding-left: 8px;
+        }
+        .pages-cat-title:first-child { margin-top: 0; }
+
+        .pages-link-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+        @media (min-width: 520px) {
+            .pages-link-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .pages-link-item {
+            padding: 10px 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+        .pages-link-item:hover {
+            border-color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        @media (max-width: 600px) {
+            .glass-header { padding: 10px 14px; }
+            .logo-title { font-size: 17px; }
+            .page-title { font-size: 21px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header class="glass-header">
+        <a href="index.html" class="logo-container">
+            <span class="logo-badge">PRO</span>
+            <span class="logo-title">Онлайн-Инструменты</span>
+        </a>
+
+        <div class="header-seo-text">Фото • PDF • Генераторы • Калькуляторы • Текст</div>
+
+        <div class="header-right">
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌓 Тема</button>
+        </div>
+    </header>
+
+    <!-- БЫСТРАЯ НАВИГАЦИЯ -->
+    <nav class="quick-nav">
+        <a href="index.html">🏠 На главную</a>
+        <a href="watermark.html">💧 Водяной знак</a>
+        <a href="photo-doc.html">🪪 Фото на документы</a>
+        <a href="image-convert.html">🔄 Конвертер фото</a>
+        <a href="image-resize.html">✂️ Сжатие и обрезка</a>
+        <a href="img-to-pdf.html">📸 Фото в PDF</a>
+        <a href="pdf-merge.html">📑 Объединить PDF</a>
+        <a href="pdf-compress.html">🗜️ Сжать PDF</a>
+        <a href="pdf-watermark.html">🛡️ Знак на PDF</a>
+        <a href="qr-gen.html">📱 Генератор QR</a>
+        <a href="wheel.html">🎡 Колесо фортуны</a>
+        <a href="random.html">🔢 Случайные числа</a>
+        <a href="password.html">🔐 Пароли</a>
+        <a href="percent.html">💰 Кредит и %</a>
+        <a href="kubatura.html">🪵 Кубатура</a>
+        <a href="imt.html">⚖️ Калькулятор ИМТ</a>
+        <a href="alco.html">⏱️ Алкогольный</a>
+        <a href="speller.html" style="background: var(--primary-soft); color: var(--primary);">✍️ Орфография</a>
+        <a href="text-count.html">📊 Подсчет и SEO</a>
+        <button onclick="openPagesModal()" class="quick-nav-catalog-btn">
+            🗂 Все инструменты ▾
+        </button>
+    </nav>
+
+    <main class="container">
+
+        <div class="breadcrumbs">
+            <a href="index.html">Главная</a>
+            <span>→</span>
+            <a href="index.html#sec-text">Текст и SEO</a>
+            <span>→</span>
+            <span>Проверка орфографии</span>
+        </div>
+
+        <h1 class="page-title">✍️ Проверка орфографии и типографики</h1>
+        <p class="page-subtitle">
+            Найдите и исправьте опечатки, повторы слов и лишние пробелы в русском, английском или украинском тексте. Поддерживается замена в один клик и пакетное исправление.
+        </p>
+
+        <div class="workspace-card">
+            <div class="spell-grid">
+
+                <!-- РЕДАКТОР ТЕКСТА -->
+                <div class="editor-box">
+                    <div class="toolbar-row">
+                        <div class="options-row">
+                            <label for="spellLang" style="font-size: 11.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Язык:</label>
+                            <select id="spellLang">
+                                <option value="ru,en" selected>Русский + Английский</option>
+                                <option value="ru">Только русский</option>
+                                <option value="en">Только английский</option>
+                                <option value="uk">Украинский</option>
+                            </select>
+                        </div>
+
+                        <div class="options-row">
+                            <label class="checkbox-label"><input type="checkbox" id="optIgnoreDigits" checked> Игнор цифр</label>
+                            <label class="checkbox-label"><input type="checkbox" id="optIgnoreUrls" checked> Игнор URL</label>
+                            <label class="checkbox-label"><input type="checkbox" id="optIgnoreCaps" checked> Игнор ЗАГЛАВНЫХ</label>
+                            <label class="checkbox-label"><input type="checkbox" id="optFindRepeat" checked> Повторы слов</label>
+                        </div>
+                    </div>
+
+                    <textarea id="spellText" placeholder="Вставьте или введите текст для проверки... Например: Привет ,этот текст  содержит несколько опечаток ии повторов повторов."></textarea>
+
+                    <div class="counters-bar">
+                        <span id="charsCounter">Символов: 0 (без пробелов: 0)</span>
+                        <span id="wordsCounter">Слов: 0</span>
+                    </div>
+
+                    <div class="actions-row">
+                        <button type="button" class="btn btn-primary-action" id="checkBtn" style="flex: 1;">🔍 Проверить орфографию</button>
+                        <button type="button" class="btn btn-outline" id="cleanSpacesBtn">✨ Почистить пробелы</button>
+                        <button type="button" class="btn btn-emerald" id="copyTextBtn">📋 Копировать</button>
+                        <button type="button" class="btn btn-outline" id="downloadTxtBtn">⬇️ TXT</button>
+                        <button type="button" class="btn btn-outline" id="clearBtn">Очистить</button>
+                    </div>
+                </div>
+
+                <!-- ПАНЕЛЬ НАЙДЕННЫХ ОШИБОК -->
+                <div class="results-panel">
+                    <div class="results-header">
+                        <span class="results-title">Результаты проверки</span>
+                        <span class="count-badge" id="issuesBadge">Ожидание</span>
+                    </div>
+
+                    <div class="status-line" id="statusLine">Нажмите «Проверить орфографию» для анализа текста.</div>
+
+                    <button type="button" class="btn btn-emerald" id="fixAllBtn" style="display: none; width: 100%; padding: 9px 12px; font-size: 11.5px;">
+                        ✓ Применить все лучшие исправления
+                    </button>
+
+                    <div class="issues-list" id="issuesList"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <section class="info-banner-card">
+            <h2>Возможности инструмента</h2>
+            <ul>
+                <li><strong>Проверка через Яндекс.Спеллер:</strong> точный поиск опечаток, пропущенных букв и неверного написания слов на русском и английском языках.</li>
+                <li><strong>Локальная чистка типографики:</strong> кнопка «Почистить пробелы» работает без интернета — убирает двойные пробелы, пробелы перед запятыми и точками и добавляет недостающие пробелы после знаков препинания.</li>
+                <li><strong>Быстрое исправление:</strong> можно нажимать на подходящую подсказку для каждого слова или применить все первые варианты одной кнопкой.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>О портале</h4>
+                <div style="font-size: 13px; line-height: 1.55; opacity: 0.85;">
+                    Бесплатный набор веб-утилит для повседневной работы: наложение водяных знаков, фото на документы, конвертеры форматов, работа с PDF-документами, генераторы QR-кодов, паролей, колеса фортуны и калькуляторы.
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>Навигация и документы</h4>
+                <button class="btn btn-outline" onclick="openPagesModal()" style="margin-bottom: 12px; color: #FFFFFF; border-color: rgba(255,255,255,0.25); width: 100%;">
+                    🗂 Открыть полный каталог ▾
+                </button>
+                <a href="index.html">Главная страница портала</a>
+                <a href="policy.html">Политика конфиденциальности</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Разделы инструментов</h4>
+                <a href="speller.html">Проверка орфографии</a>
+                <a href="text-count.html">Подсчет символов и SEO</a>
+                <a href="password.html">Генератор паролей</a>
+                <a href="qr-gen.html">Генератор QR-кодов</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; <script>document.write(new Date().getFullYear())</script> Онлайн-Инструменты PRO. Все вычисления выполняются локально в браузере.
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО КАТАЛОГА -->
+    <div class="modal" id="pagesModal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closePagesModal()">&times;</div>
+            <h3 style="font-size: 17px; font-weight: 800; margin-bottom: 12px;">Каталог онлайн-инструментов</h3>
+
+            <div class="pages-scroll-body">
+
+                <div class="pages-cat-title">Фото и изображения</div>
+                <div class="pages-link-grid">
+                    <a href="watermark.html" class="pages-link-item"><span>💧 Водяной знак на фото</span> ➔</a>
+                    <a href="photo-doc.html" class="pages-link-item"><span>🪪 Фото на документы (3×4, 35×45)</span> ➔</a>
+                    <a href="image-convert.html" class="pages-link-item"><span>🔄 Конвертер PNG ↔ JPG ↔ WEBP</span> ➔</a>
+                    <a href="image-resize.html" class="pages-link-item"><span>✂️ Сжатие и обрезка фото</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Работа с PDF</div>
+                <div class="pages-link-grid">
+                    <a href="img-to-pdf.html" class="pages-link-item"><span>📸 Фото в PDF</span> ➔</a>
+                    <a href="pdf-merge.html" class="pages-link-item"><span>📑 Объединить и разделить PDF</span> ➔</a>
+                    <a href="pdf-compress.html" class="pages-link-item"><span>🗜️ Сжать PDF онлайн</span> ➔</a>
+                    <a href="pdf-watermark.html" class="pages-link-item"><span>🛡️ Водяной знак на PDF</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Генераторы и розыгрыши</div>
+                <div class="pages-link-grid">
+                    <a href="password.html" class="pages-link-item"><span>🔐 Генератор паролей по словам</span> ➔</a>
+                    <a href="qr-gen.html" class="pages-link-item"><span>📱 Генератор QR-кодов</span> ➔</a>
+                    <a href="wheel.html" class="pages-link-item"><span>🎡 Колесо фортуны</span> ➔</a>
+                    <a href="random.html" class="pages-link-item"><span>🔢 Генератор случайных чисел</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Калькуляторы и текст</div>
+                <div class="pages-link-grid">
+                    <a href="percent.html" class="pages-link-item"><span>💰 Кредитный и денежный расчет</span> ➔</a>
+                    <a href="kubatura.html" class="pages-link-item"><span>🪵 Кубатура пиломатериалов</span> ➔</a>
+                    <a href="imt.html" class="pages-link-item"><span>⚖️ Калькулятор ИМТ</span> ➔</a>
+                    <a href="alco.html" class="pages-link-item"><span>⏱️ Алкогольный калькулятор</span> ➔</a>
+                    <a href="speller.html" class="pages-link-item"><span>✍️ Проверка орфографии</span> ➔</a>
+                    <a href="text-count.html" class="pages-link-item"><span>📊 Подсчет символов и SEO</span> ➔</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const root = document.documentElement;
+            if (root.getAttribute('data-theme') === 'dark') {
+                root.setAttribute('data-theme', 'light');
+                localStorage.setItem('toolbox_theme', 'light');
+            } else {
+                root.setAttribute('data-theme', 'dark');
+                localStorage.setItem('toolbox_theme', 'dark');
+            }
+        }
+
+        function openPagesModal() {
+            document.getElementById('pagesModal').style.display = 'flex';
+        }
+        function closePagesModal() {
+            document.getElementById('pagesModal').style.display = 'none';
+        }
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('pagesModal')) closePagesModal();
+        });
+
+        const spellText = document.getElementById('spellText');
+        const charsCounter = document.getElementById('charsCounter');
+        const wordsCounter = document.getElementById('wordsCounter');
+        const issuesBadge = document.getElementById('issuesBadge');
+        const statusLine = document.getElementById('statusLine');
+        const issuesList = document.getElementById('issuesList');
+        const fixAllBtn = document.getElementById('fixAllBtn');
+
+        let currentIssues = [];
+
+        function updateCounters() {
+            const t = spellText.value || '';
+            const noSpaces = t.replace(/\s+/g, '').length;
+            const words = t.trim() ? t.trim().split(/\s+/).length : 0;
+            charsCounter.textContent = `Символов: ${t.length} (без пробелов: ${noSpaces})`;
+            wordsCounter.textContent = `Слов: ${words}`;
+        }
+
+        function getSpellerOptionsBitmask() {
+            let opt = 0;
+            if (document.getElementById('optIgnoreDigits').checked) opt |= 2;
+            if (document.getElementById('optIgnoreUrls').checked) opt |= 4;
+            if (document.getElementById('optFindRepeat').checked) opt |= 8;
+            if (document.getElementById('optIgnoreCaps').checked) opt |= 512;
+            return opt;
+        }
+
+        function getIssueTypeName(code) {
+            if (code === 2) return 'Повтор слова';
+            if (code === 3) return 'Неверный регистр';
+            return 'Орфография / опечатка';
+        }
+
+        function renderIssues() {
+            issuesList.innerHTML = '';
+
+            if (currentIssues.length === 0) {
+                issuesBadge.textContent = '0 ошибок';
+                issuesBadge.className = 'count-badge ok';
+                fixAllBtn.style.display = 'none';
+                return;
+            }
+
+            issuesBadge.textContent = `Найдено: ${currentIssues.length}`;
+            issuesBadge.className = 'count-badge err';
+            const hasFixable = currentIssues.some(i => i.s && i.s.length > 0);
+            fixAllBtn.style.display = hasFixable ? 'inline-flex' : 'none';
+
+            currentIssues.forEach((issue, idx) => {
+                const card = document.createElement('div');
+                card.className = 'issue-card' + (issue.code === 2 ? ' repeat' : '');
+
+                const header = document.createElement('div');
+                header.className = 'issue-word-row';
+
+                const wordSpan = document.createElement('span');
+                wordSpan.className = 'issue-word';
+                wordSpan.textContent = issue.word;
+
+                const typeSpan = document.createElement('span');
+                typeSpan.className = 'issue-type';
+                typeSpan.textContent = getIssueTypeName(issue.code);
+
+                header.appendChild(wordSpan);
+                header.appendChild(typeSpan);
+                card.appendChild(header);
+
+                const sugWrap = document.createElement('div');
+                sugWrap.className = 'suggestions-wrap';
+
+                if (issue.s && issue.s.length > 0) {
+                    issue.s.slice(0, 5).forEach(suggestion => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'sug-btn';
+                        btn.textContent = suggestion;
+                        btn.addEventListener('click', () => applySingleFix(idx, suggestion));
+                        sugWrap.appendChild(btn);
+                    });
+                } else if (issue.code === 2) {
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.className = 'sug-btn';
+                    delBtn.textContent = 'Удалить повтор';
+                    delBtn.addEventListener('click', () => applySingleFix(idx, ''));
+                    sugWrap.appendChild(delBtn);
+                }
+
+                const skipBtn = document.createElement('button');
+                skipBtn.type = 'button';
+                skipBtn.className = 'sug-btn skip';
+                skipBtn.textContent = 'Пропустить';
+                skipBtn.addEventListener('click', () => {
+                    currentIssues.splice(idx, 1);
+                    renderIssues();
+                });
+                sugWrap.appendChild(skipBtn);
+
+                card.appendChild(sugWrap);
+                issuesList.appendChild(card);
+            });
+        }
+
+        function applySingleFix(idx, replacement) {
+            const issue = currentIssues[idx];
+            if (!issue) return;
+
+            const text = spellText.value;
+            const before = text.slice(0, issue.pos);
+            const after = text.slice(issue.pos + issue.len);
+            let newText;
+            if (issue.code === 2 && replacement === '') {
+                newText = (before + after).replace(/ {2,}/g, ' ');
+            } else {
+                newText = before + replacement + after;
+            }
+            const diff = newText.length - text.length;
+            spellText.value = newText;
+            updateCounters();
+
+            // Сдвигаем позиции последующих ошибок
+            currentIssues.splice(idx, 1);
+            currentIssues.forEach(item => {
+                if (item.pos > issue.pos) item.pos += diff;
+            });
+            renderIssues();
+            statusLine.textContent = replacement ? `Заменено «${issue.word}» → «${replacement}»` : `Удалён повтор «${issue.word}»`;
+        }
+
+        fixAllBtn.addEventListener('click', () => {
+            if (currentIssues.length === 0) return;
+            // Применяем с конца текста, чтобы не сбивать индексы
+            const sorted = currentIssues
+                .filter(i => i.s && i.s.length > 0)
+                .slice()
+                .sort((a, b) => b.pos - a.pos);
+
+            let text = spellText.value;
+            sorted.forEach(issue => {
+                text = text.slice(0, issue.pos) + issue.s[0] + text.slice(issue.pos + issue.len);
+            });
+
+            spellText.value = text;
+            updateCounters();
+            currentIssues = [];
+            renderIssues();
+            statusLine.textContent = `Применено исправлений: ${sorted.length}.`;
+        });
+
+        async function runSpellCheck() {
+            const text = spellText.value;
+            if (!text.trim()) {
+                statusLine.textContent = 'Сначала введите или вставьте текст.';
+                return;
+            }
+
+            const lang = document.getElementById('spellLang').value;
+            const options = getSpellerOptionsBitmask();
+            const url = 'https://speller.yandex.net/services/spellservice.json/checkText';
+
+            statusLine.textContent = 'Проверяем текст...';
+            issuesBadge.textContent = 'Проверка...';
+            issuesBadge.className = 'count-badge';
+            fixAllBtn.style.display = 'none';
+            issuesList.innerHTML = '';
+
+            try {
+                const body = new URLSearchParams({
+                    text: text,
+                    lang: lang,
+                    options: String(options)
+                });
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+                    body: body.toString()
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                currentIssues = Array.isArray(data) ? data : [];
+                renderIssues();
+                statusLine.textContent = currentIssues.length === 0
+                    ? 'Орфографических ошибок не найдено.'
+                    : `Проверка завершена. Выберите вариант исправления ниже.`;
+            } catch (err) {
+                issuesBadge.textContent = 'Нет сети';
+                issuesBadge.className = 'count-badge';
+                statusLine.textContent = 'Не удалось связаться с сервером проверки. Вы можете использовать офлайн-чистку пробелов.';
+            }
+        }
+
+        function cleanSpacesAndTypography() {
+            let t = spellText.value;
+            if (!t) return;
+            t = t
+                .replace(/\r\n/g, '\n')
+                .replace(/[ \t]+/g, ' ')               // множественные пробелы
+                .replace(/ +([,.;:!?])/g, '$1')        // пробел перед знаком
+                .replace(/([,.;:!?])([А-Яа-яЁёA-Za-z])/g, '$1 $2') // нет пробела после знака
+                .replace(/ *\n */g, '\n')              // пробелы у переносов строк
+                .replace(/\n{3,}/g, '\n\n')            // лишние пустые строки
+                .trim();
+
+            spellText.value = t;
+            updateCounters();
+            statusLine.textContent = 'Лишние пробелы и базовая пунктуация очищены.';
+        }
+
+        spellText.addEventListener('input', updateCounters);
+        document.getElementById('checkBtn').addEventListener('click', runSpellCheck);
+        document.getElementById('cleanSpacesBtn').addEventListener('click', cleanSpacesAndTypography);
+
+        document.getElementById('copyTextBtn').addEventListener('click', () => {
+            if (!spellText.value) return;
+            navigator.clipboard?.writeText(spellText.value).then(() => {
+                statusLine.textContent = 'Текст скопирован в буфер обмена.';
+            });
+        });
+
+        document.getElementById('downloadTxtBtn').addEventListener('click', () => {
+            if (!spellText.value) return;
+            const blob = new Blob([spellText.value], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `checked_text_${Date.now()}.txt`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+        });
+
+        document.getElementById('clearBtn').addEventListener('click', () => {
+            spellText.value = '';
+            currentIssues = [];
+            updateCounters();
+            renderIssues();
+            issuesBadge.textContent = 'Ожидание';
+            issuesBadge.className = 'count-badge';
+            statusLine.textContent = 'Нажмите «Проверить орфографию» для анализа текста.';
+        });
+
+        window.addEventListener('load', updateCounters);
+    </script>
+</body>
+</html>
