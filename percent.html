@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <script>
+        const savedTheme = localStorage.getItem('toolbox_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <title>Кредитный калькулятор и расчёт процентов онлайн — аннуитет, вклады, график платежей</title>
+    <meta name="description" content="Бесплатный кредитный и денежный калькулятор онлайн: расчёт аннуитетных и дифференцированных платежей, переплаты, график по месяцам с выгрузкой в CSV, калькулятор вкладов с капитализацией и расчёт процентов.">
+    <meta name="keywords" content="кредитный калькулятор онлайн, расчёт процентов, калькулятор вкладов с капитализацией, аннуитетный платёж, дифференцированный платёж, график платежей CSV, прибавить вычесть процент">
+
+    <meta property="og:title" content="Кредитный и денежный калькулятор онлайн — проценты, вклады, график">
+    <meta property="og:description" content="Точный расчёт кредитов, вкладов и процентов прямо в браузере с таблицей платежей и экспортом CSV.">
+    <meta property="og:type" content="website">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Кредитный и денежный калькулятор онлайн",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Web Browser",
+          "description": "Бесплатный браузерный инструмент для расчёта аннуитетных и дифференцированных кредитов, вкладов с капитализацией и повседневных операций с процентами.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "RUB"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Чем отличается аннуитетный платёж от дифференцированного?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "При аннуитетной схеме вы платите одинаковую сумму каждый месяц. При дифференцированной — ежемесячный платёж постепенно снижается, а итоговая переплата по процентам обычно меньше."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Можно ли выгрузить график платежей в Excel?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Да, после расчёта кредита нажмите кнопку «Скачать CSV» над таблицей — файл сохранится в кодировке UTF-8 и корректно откроется в Excel."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Как рассчитать доход по вкладу с капитализацией?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Переключитесь на вкладку «Вклады», укажите сумму, срок, ставку, периодичность капитализации и при необходимости ежемесячное пополнение — калькулятор покажет итоговую сумму и чистый доход."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-main: #F4F6FA;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --primary: #1E3A8A;
+            --primary-hover: #172554;
+            --primary-soft: rgba(30, 58, 138, 0.08);
+            --accent-emerald: #047857;
+            --accent-orange: #B45309;
+            --border-color: #E2E8F0;
+            --card-bg: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.92);
+            --footer-bg: #0F172A;
+            --input-bg: #F8FAFC;
+            --canvas-bg: #EDF1F6;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0F172A;
+            --text-main: #F1F5F9;
+            --text-muted: #94A3B8;
+            --primary: #3B82F6;
+            --primary-hover: #60A5FA;
+            --primary-soft: rgba(59, 130, 246, 0.16);
+            --accent-emerald: #10B981;
+            --accent-orange: #D97706;
+            --border-color: #1E293B;
+            --card-bg: #1E293B;
+            --glass-bg: rgba(15, 23, 42, 0.92);
+            --footer-bg: #090D16;
+            --input-bg: #0F172A;
+            --canvas-bg: #0B1120;
+        }
+
+        *, *:before, *:after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.55;
+            transition: background-color 0.25s, color 0.25s;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .glass-header {
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            width: 100%;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-title {
+            color: var(--text-main);
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+        }
+
+        .header-seo-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: none;
+        }
+        @media (min-width: 992px) {
+            .header-seo-text { display: block; }
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            transition: border-color 0.2s;
+        }
+        .theme-toggle:hover {
+            border-color: var(--primary);
+        }
+
+        .quick-nav {
+            display: flex;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+            padding: 10px 16px;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            gap: 10px;
+            position: sticky;
+            top: 61px;
+            z-index: 1999;
+            align-items: center;
+            width: 100%;
+            -webkit-overflow-scrolling: touch;
+        }
+        .quick-nav::-webkit-scrollbar { display: none; }
+
+        .quick-nav a, .quick-nav button {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+            background: transparent;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            flex-shrink: 0;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.15s;
+        }
+        .quick-nav a:hover, .quick-nav button:hover {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .quick-nav-catalog-btn {
+            background: var(--primary-soft) !important;
+            color: var(--primary) !important;
+            border-color: rgba(37, 99, 235, 0.25) !important;
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 18px auto 40px;
+            padding: 0 16px;
+            width: 100%;
+        }
+
+        .breadcrumbs {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .breadcrumbs a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        .page-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            max-width: 840px;
+        }
+
+        .workspace-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            margin-bottom: 28px;
+        }
+
+        .mode-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            background: var(--input-bg);
+            padding: 6px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+        @media (max-width: 600px) {
+            .mode-tabs { grid-template-columns: 1fr; }
+        }
+
+        .mode-tab {
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .mode-tab.active {
+            background: var(--card-bg);
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+        @media (max-width: 880px) {
+            .calc-grid { grid-template-columns: 1fr; }
+        }
+
+        .controls-box {
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .result-box {
+            background: var(--canvas-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .control-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .control-group label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 520px) {
+            .two-col { grid-template-columns: 1fr; }
+        }
+
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        input:focus, select:focus {
+            border-color: var(--primary);
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 480px) {
+            .stat-grid { grid-template-columns: 1fr; }
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+        .stat-card.highlight {
+            grid-column: 1 / -1;
+            border-color: var(--primary);
+        }
+        .stat-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .stat-val {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+        .stat-card.highlight .stat-val {
+            font-size: 26px;
+            color: var(--primary);
+        }
+        .stat-val.emerald { color: var(--accent-emerald); }
+        .stat-val.orange { color: var(--accent-orange); }
+
+        .ratio-bar {
+            width: 100%;
+            height: 12px;
+            background: var(--accent-orange);
+            border-radius: 99px;
+            overflow: hidden;
+            display: flex;
+        }
+        .ratio-principal {
+            height: 100%;
+            background: var(--primary);
+            transition: width 0.25s;
+        }
+        .ratio-legend {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+        .legend-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px 16px;
+            background-color: #0F172A;
+            color: #FFFFFF;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 12.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.18s;
+        }
+        [data-theme="dark"] .btn-primary-action {
+            background-color: var(--primary);
+        }
+        .btn:hover { opacity: 0.92; }
+        .btn-emerald { background-color: var(--accent-emerald); }
+        .btn-outline {
+            background-color: transparent;
+            border: 1.5px solid var(--border-color);
+            color: var(--text-main);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        .btn-mini {
+            padding: 7px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-mini:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        .schedule-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px;
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .schedule-wrap {
+            overflow-x: auto;
+            max-height: 360px;
+            overflow-y: auto;
+        }
+
+        table.schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+        table.schedule-table th,
+        table.schedule-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: right;
+        }
+        table.schedule-table th:first-child,
+        table.schedule-table td:first-child {
+            text-align: left;
+        }
+        table.schedule-table th {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 700;
+            background: var(--input-bg);
+            position: sticky;
+            top: 0;
+        }
+
+        .pct-row {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .pct-formula {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+        .pct-formula input[type="number"] {
+            width: 120px;
+            padding: 8px 10px;
+        }
+        .pct-answer {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .info-banner-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 28px;
+        }
+        .info-banner-card h2 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+        .info-banner-card p, .info-banner-card li {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .info-banner-card ul {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            color: #CBD5E1;
+            padding: 32px 16px 22px;
+            margin-top: auto;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto 24px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+        @media (min-width: 768px) {
+            .footer-content { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .footer-column h4 {
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 6px;
+        }
+
+        .footer-column a {
+            color: #93C5FD;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        .footer-column a:hover {
+            color: #FFFFFF;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 12px;
+            color: #64748B;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 680px;
+            padding: 22px 18px;
+            position: relative;
+            border-radius: 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            max-height: 88vh;
+            color: var(--text-main);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+            line-height: 1;
+        }
+
+        .pages-scroll-body {
+            overflow-y: auto;
+            flex-grow: 1;
+            padding-right: 4px;
+        }
+
+        .pages-cat-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--primary);
+            font-weight: 800;
+            margin: 16px 0 8px;
+            border-left: 3px solid var(--primary);
+            padding-left: 8px;
+        }
+        .pages-cat-title:first-child { margin-top: 0; }
+
+        .pages-link-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+        @media (min-width: 520px) {
+            .pages-link-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .pages-link-item {
+            padding: 10px 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+        .pages-link-item:hover {
+            border-color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        @media (max-width: 600px) {
+            .glass-header { padding: 10px 14px; }
+            .logo-title { font-size: 17px; }
+            .page-title { font-size: 21px; }
+            .stat-card.highlight .stat-val { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header class="glass-header">
+        <a href="index.html" class="logo-container">
+            <span class="logo-badge">PRO</span>
+            <span class="logo-title">Онлайн-Инструменты</span>
+        </a>
+
+        <div class="header-seo-text">Фото • PDF • Генераторы • Калькуляторы • Текст</div>
+
+        <div class="header-right">
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌓 Тема</button>
+        </div>
+    </header>
+
+    <!-- БЫСТРАЯ НАВИГАЦИЯ -->
+    <nav class="quick-nav">
+        <a href="index.html">🏠 На главную</a>
+        <a href="watermark.html">💧 Водяной знак</a>
+        <a href="photo-doc.html">🪪 Фото на документы</a>
+        <a href="image-convert.html">🔄 Конвертер фото</a>
+        <a href="image-resize.html">✂️ Сжатие и обрезка</a>
+        <a href="img-to-pdf.html">📸 Фото в PDF</a>
+        <a href="pdf-merge.html">📑 Объединить PDF</a>
+        <a href="pdf-compress.html">🗜️ Сжать PDF</a>
+        <a href="pdf-watermark.html">🛡️ Знак на PDF</a>
+        <a href="qr-gen.html">📱 Генератор QR</a>
+        <a href="wheel.html">🎡 Колесо фортуны</a>
+        <a href="random.html">🔢 Случайные числа</a>
+        <a href="password.html">🔐 Пароли</a>
+        <a href="percent.html" style="background: var(--primary-soft); color: var(--primary);">💰 Кредит и %</a>
+        <a href="kubatura.html">🪵 Кубатура</a>
+        <a href="speller.html">✍️ Орфография</a>
+        <button onclick="openPagesModal()" class="quick-nav-catalog-btn">
+            🗂 Все инструменты ▾
+        </button>
+    </nav>
+
+    <main class="container">
+
+        <div class="breadcrumbs">
+            <a href="index.html">Главная</a>
+            <span>→</span>
+            <a href="index.html#sec-calc">Калькуляторы</a>
+            <span>→</span>
+            <span>Кредитный и денежный расчёт</span>
+        </div>
+
+        <h1 class="page-title">💰 Кредитный калькулятор и расчёт процентов</h1>
+        <p class="page-subtitle">
+            Рассчитайте ежемесячный платёж и переплату по кредиту с графиком платежей (экспорт в CSV), доходность вклада с капитализацией или быстрые проценты от числа.
+        </p>
+
+        <div class="workspace-card">
+
+            <div class="mode-tabs" id="modeTabs">
+                <button type="button" class="mode-tab active" data-mode="credit">🏦 Кредит (платёж и график)</button>
+                <button type="button" class="mode-tab" data-mode="deposit">📈 Вклад (капитализация)</button>
+                <button type="button" class="mode-tab" data-mode="percent">％ Проценты от числа</button>
+            </div>
+
+            <!-- РЕЖИМ 1: КРЕДИТ -->
+            <div id="panelCredit">
+                <div class="calc-grid">
+                    <div class="controls-box">
+                        <div class="control-group">
+                            <label for="credAmount">Сумма кредита (₽)</label>
+                            <input type="number" id="credAmount" value="500000" min="1000" step="1000">
+                        </div>
+
+                        <div class="two-col">
+                            <div class="control-group">
+                                <label for="credTerm">Срок</label>
+                                <input type="number" id="credTerm" value="24" min="1" max="600">
+                            </div>
+                            <div class="control-group">
+                                <label for="credTermUnit">Единица срока</label>
+                                <select id="credTermUnit">
+                                    <option value="months" selected>Месяцев</option>
+                                    <option value="years">Лет</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="two-col">
+                            <div class="control-group">
+                                <label for="credRate">Ставка (% годовых)</label>
+                                <input type="number" id="credRate" value="16.5" min="0" max="200" step="0.1">
+                            </div>
+                            <div class="control-group">
+                                <label for="credType">Тип платежа</label>
+                                <select id="credType">
+                                    <option value="annuity" selected>Аннуитетный (равными долями)</option>
+                                    <option value="diff">Дифференцированный (убывающий)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-primary-action" id="calcCreditBtn" style="width: 100%;">
+                            Рассчитать кредит
+                        </button>
+                    </div>
+
+                    <div class="result-box">
+                        <div class="stat-grid">
+                            <div class="stat-card highlight">
+                                <div class="stat-label" id="credPayLabel">Ежемесячный платёж</div>
+                                <div class="stat-val" id="credPayVal">—</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Переплата (проценты)</div>
+                                <div class="stat-val orange" id="credOverpayVal">—</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Общая сумма выплат</div>
+                                <div class="stat-val" id="credTotalVal">—</div>
+                            </div>
+                        </div>
+
+                        <div class="ratio-bar">
+                            <div class="ratio-principal" id="credRatioBar" style="width: 80%;"></div>
+                        </div>
+                        <div class="ratio-legend">
+                            <span><span class="legend-dot" style="background: var(--primary);"></span>Основной долг: <strong id="credPrincipalPct">80%</strong></span>
+                            <span><span class="legend-dot" style="background: var(--accent-orange);"></span>Проценты: <strong id="credInterestPct">20%</strong></span>
+                        </div>
+
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button type="button" class="btn btn-emerald" id="copyCreditBtn" style="flex: 1; padding: 10px 14px; font-size: 12px;">📋 Копировать итоги</button>
+                            <button type="button" class="btn btn-outline" id="exportCreditCsvBtn" style="flex: 1; padding: 10px 14px; font-size: 12px;">⬇️ График CSV</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="schedule-card">
+                    <div class="control-header-row">
+                        <span style="font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px;">📅 График платежей по месяцам</span>
+                        <span style="font-size: 12px; color: var(--text-muted);" id="credMonthsCount"></span>
+                    </div>
+                    <div class="schedule-wrap">
+                        <table class="schedule-table">
+                            <thead>
+                                <tr>
+                                    <th>Месяц</th>
+                                    <th>Платёж</th>
+                                    <th>Основной долг</th>
+                                    <th>Проценты</th>
+                                    <th>Остаток долга</th>
+                                </tr>
+                            </thead>
+                            <tbody id="credScheduleBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- РЕЖИМ 2: ВКЛАДЫ -->
+            <div id="panelDeposit" style="display: none;">
+                <div class="calc-grid">
+                    <div class="controls-box">
+                        <div class="control-group">
+                            <label for="depAmount">Начальная сумма вклада (₽)</label>
+                            <input type="number" id="depAmount" value="300000" min="0" step="1000">
+                        </div>
+
+                        <div class="two-col">
+                            <div class="control-group">
+                                <label for="depTerm">Срок</label>
+                                <input type="number" id="depTerm" value="12" min="1" max="360">
+                            </div>
+                            <div class="control-group">
+                                <label for="depTermUnit">Единица срока</label>
+                                <select id="depTermUnit">
+                                    <option value="months" selected>Месяцев</option>
+                                    <option value="years">Лет</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="two-col">
+                            <div class="control-group">
+                                <label for="depRate">Ставка (% годовых)</label>
+                                <input type="number" id="depRate" value="18" min="0" max="200" step="0.1">
+                            </div>
+                            <div class="control-group">
+                                <label for="depCap">Капитализация</label>
+                                <select id="depCap">
+                                    <option value="monthly" selected>Ежемесячно</option>
+                                    <option value="quarterly">Ежеквартально</option>
+                                    <option value="yearly">Ежегодно</option>
+                                    <option value="none">Без капитализации (в конце)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="depMonthlyAdd">Ежемесячное пополнение (₽)</label>
+                            <input type="number" id="depMonthlyAdd" value="0" min="0" step="1000">
+                        </div>
+
+                        <button type="button" class="btn btn-primary-action" id="calcDepBtn" style="width: 100%;">
+                            Рассчитать доход
+                        </button>
+                    </div>
+
+                    <div class="result-box">
+                        <div class="stat-grid">
+                            <div class="stat-card highlight">
+                                <div class="stat-label">Итоговая сумма к получению</div>
+                                <div class="stat-val" id="depTotalVal">—</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Начисленные проценты</div>
+                                <div class="stat-val emerald" id="depInterestVal">—</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Вложено своих средств</div>
+                                <div class="stat-val" id="depOwnVal">—</div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-emerald" id="copyDepBtn" style="width: 100%; padding: 11px 14px; font-size: 12px;">📋 Копировать расчёт</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- РЕЖИМ 3: БЫСТРЫЕ ПРОЦЕНТЫ -->
+            <div id="panelPercent" style="display: none; flex-direction: column; gap: 12px;">
+                <div class="pct-row">
+                    <div class="pct-formula">
+                        <span>Сколько будет</span>
+                        <input type="number" id="p1Rate" value="15" step="any">
+                        <span>% от числа</span>
+                        <input type="number" id="p1Num" value="12000" step="any">
+                        <span>=</span>
+                        <span class="pct-answer" id="p1Res">1 800</span>
+                    </div>
+                </div>
+
+                <div class="pct-row">
+                    <div class="pct-formula">
+                        <span>Сколько % составляет число</span>
+                        <input type="number" id="p2Part" value="45" step="any">
+                        <span>от числа</span>
+                        <input type="number" id="p2Total" value="300" step="any">
+                        <span>=</span>
+                        <span class="pct-answer" id="p2Res">15%</span>
+                    </div>
+                </div>
+
+                <div class="pct-row">
+                    <div class="pct-formula">
+                        <span>Прибавить</span>
+                        <input type="number" id="p3Rate" value="20" step="any">
+                        <span>% к числу</span>
+                        <input type="number" id="p3Num" value="1000" step="any">
+                        <span>=</span>
+                        <span class="pct-answer" id="p3Res">1 200</span>
+                    </div>
+                </div>
+
+                <div class="pct-row">
+                    <div class="pct-formula">
+                        <span>Вычесть</span>
+                        <input type="number" id="p4Rate" value="13" step="any">
+                        <span>% из числа</span>
+                        <input type="number" id="p4Num" value="50000" step="any">
+                        <span>=</span>
+                        <span class="pct-answer" id="p4Res">43 500</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <section class="info-banner-card">
+            <h2>О расчётах</h2>
+            <ul>
+                <li><strong>Аннуитетный платёж</strong> рассчитывается по классической формуле равных ежемесячных выплат. <strong>Дифференцированный</strong> распределяет основной долг равными частями, а проценты начисляет на остаток.</li>
+                <li>Фактические условия в договоре банка могут незначительно отличаться из-за учёта точного числа дней в месяце и даты первого платежа.</li>
+                <li>Все вычисления выполняются локально в браузере — введённые суммы никуда не отправляются.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>О портале</h4>
+                <div style="font-size: 13px; line-height: 1.55; opacity: 0.85;">
+                    Бесплатный набор веб-утилит для повседневной работы: наложение водяных знаков, фото на документы, конвертеры форматов, работа с PDF-документами, генераторы QR-кодов, паролей, колеса фортуны и калькуляторы.
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>Навигация и документы</h4>
+                <button class="btn btn-outline" onclick="openPagesModal()" style="margin-bottom: 12px; color: #FFFFFF; border-color: rgba(255,255,255,0.25); width: 100%;">
+                    🗂 Открыть полный каталог ▾
+                </button>
+                <a href="index.html">Главная страница портала</a>
+                <a href="policy.html">Политика конфиденциальности</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Разделы инструментов</h4>
+                <a href="percent.html">Кредитный и денежный расчет</a>
+                <a href="kubatura.html">Кубатура пиломатериалов</a>
+                <a href="imt.html">Калькулятор ИМТ</a>
+                <a href="alco.html">Алкогольный калькулятор</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; <script>document.write(new Date().getFullYear())</script> Онлайн-Инструменты PRO. Все вычисления выполняются локально в браузере.
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО КАТАЛОГА -->
+    <div class="modal" id="pagesModal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closePagesModal()">&times;</div>
+            <h3 style="font-size: 17px; font-weight: 800; margin-bottom: 12px;">Каталог онлайн-инструментов</h3>
+
+            <div class="pages-scroll-body">
+
+                <div class="pages-cat-title">Фото и изображения</div>
+                <div class="pages-link-grid">
+                    <a href="watermark.html" class="pages-link-item"><span>💧 Водяной знак на фото</span> ➔</a>
+                    <a href="photo-doc.html" class="pages-link-item"><span>🪪 Фото на документы (3×4, 35×45)</span> ➔</a>
+                    <a href="image-convert.html" class="pages-link-item"><span>🔄 Конвертер PNG ↔ JPG ↔ WEBP</span> ➔</a>
+                    <a href="image-resize.html" class="pages-link-item"><span>✂️ Сжатие и обрезка фото</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Работа с PDF</div>
+                <div class="pages-link-grid">
+                    <a href="img-to-pdf.html" class="pages-link-item"><span>📸 Фото в PDF</span> ➔</a>
+                    <a href="pdf-merge.html" class="pages-link-item"><span>📑 Объединить и разделить PDF</span> ➔</a>
+                    <a href="pdf-compress.html" class="pages-link-item"><span>🗜️ Сжать PDF онлайн</span> ➔</a>
+                    <a href="pdf-watermark.html" class="pages-link-item"><span>🛡️ Водяной знак на PDF</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Генераторы и розыгрыши</div>
+                <div class="pages-link-grid">
+                    <a href="password.html" class="pages-link-item"><span>🔐 Генератор паролей по словам</span> ➔</a>
+                    <a href="qr-gen.html" class="pages-link-item"><span>📱 Генератор QR-кодов</span> ➔</a>
+                    <a href="wheel.html" class="pages-link-item"><span>🎡 Колесо фортуны</span> ➔</a>
+                    <a href="random.html" class="pages-link-item"><span>🔢 Генератор случайных чисел</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Калькуляторы и текст</div>
+                <div class="pages-link-grid">
+                    <a href="percent.html" class="pages-link-item"><span>💰 Кредитный и денежный расчет</span> ➔</a>
+                    <a href="kubatura.html" class="pages-link-item"><span>🪵 Кубатура пиломатериалов</span> ➔</a>
+                    <a href="imt.html" class="pages-link-item"><span>⚖️ Калькулятор ИМТ</span> ➔</a>
+                    <a href="alco.html" class="pages-link-item"><span>⏱️ Алкогольный калькулятор</span> ➔</a>
+                    <a href="speller.html" class="pages-link-item"><span>✍️ Проверка орфографии</span> ➔</a>
+                    <a href="text-count.html" class="pages-link-item"><span>📊 Подсчет символов и SEO</span> ➔</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const root = document.documentElement;
+            if (root.getAttribute('data-theme') === 'dark') {
+                root.setAttribute('data-theme', 'light');
+                localStorage.setItem('toolbox_theme', 'light');
+            } else {
+                root.setAttribute('data-theme', 'dark');
+                localStorage.setItem('toolbox_theme', 'dark');
+            }
+        }
+
+        function openPagesModal() {
+            document.getElementById('pagesModal').style.display = 'flex';
+        }
+        function closePagesModal() {
+            document.getElementById('pagesModal').style.display = 'none';
+        }
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('pagesModal')) closePagesModal();
+        });
+
+        const fmtRub = (n) => new Intl.NumberFormat('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n) + ' ₽';
+        const fmtNum = (n) => new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 4 }).format(n);
+
+        let lastSchedule = [];
+        let lastCreditSummary = '';
+        let lastDepSummary = '';
+
+        // Переключение вкладок
+        const modeTabs = document.getElementById('modeTabs');
+        modeTabs.addEventListener('click', (e) => {
+            const tab = e.target.closest('.mode-tab');
+            if (!tab) return;
+            modeTabs.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const mode = tab.getAttribute('data-mode');
+            document.getElementById('panelCredit').style.display = (mode === 'credit') ? 'block' : 'none';
+            document.getElementById('panelDeposit').style.display = (mode === 'deposit') ? 'block' : 'none';
+            document.getElementById('panelPercent').style.display = (mode === 'percent') ? 'flex' : 'none';
+        });
+
+        // КРЕДИТ
+        function calcCredit() {
+            const amount = parseFloat(document.getElementById('credAmount').value) || 0;
+            const termRaw = parseInt(document.getElementById('credTerm').value, 10) || 1;
+            const unit = document.getElementById('credTermUnit').value;
+            const months = Math.max(1, unit === 'years' ? termRaw * 12 : termRaw);
+            const annualRate = Math.max(0, parseFloat(document.getElementById('credRate').value) || 0);
+            const type = document.getElementById('credType').value;
+
+            if (amount <= 0) return;
+
+            const r = annualRate / 100 / 12;
+            lastSchedule = [];
+            let balance = amount;
+            let totalInterest = 0;
+            let totalPaid = 0;
+
+            if (type === 'annuity') {
+                const monthlyPay = r === 0
+                    ? amount / months
+                    : amount * (r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
+
+                for (let m = 1; m <= months; m++) {
+                    const interest = balance * r;
+                    let principal = monthlyPay - interest;
+                    let pay = monthlyPay;
+                    if (m === months) {
+                        principal = balance;
+                        pay = principal + interest;
+                    }
+                    balance = Math.max(0, balance - principal);
+                    totalInterest += interest;
+                    totalPaid += pay;
+                    lastSchedule.push({ m, pay, principal, interest, balance });
+                }
+
+                document.getElementById('credPayLabel').textContent = 'Ежемесячный платёж';
+                document.getElementById('credPayVal').textContent = fmtRub(monthlyPay);
+            } else {
+                const fixedPrincipal = amount / months;
+                for (let m = 1; m <= months; m++) {
+                    const interest = balance * r;
+                    const principal = (m === months) ? balance : fixedPrincipal;
+                    const pay = principal + interest;
+                    balance = Math.max(0, balance - principal);
+                    totalInterest += interest;
+                    totalPaid += pay;
+                    lastSchedule.push({ m, pay, principal, interest, balance });
+                }
+                const firstPay = lastSchedule[0].pay;
+                const lastPay = lastSchedule[lastSchedule.length - 1].pay;
+                document.getElementById('credPayLabel').textContent = 'Платёж (первый → последний)';
+                document.getElementById('credPayVal').textContent = `${fmtRub(firstPay)} → ${fmtRub(lastPay)}`;
+            }
+
+            document.getElementById('credOverpayVal').textContent = fmtRub(totalInterest);
+            document.getElementById('credTotalVal').textContent = fmtRub(totalPaid);
+
+            const pPct = totalPaid > 0 ? Math.round((amount / totalPaid) * 100) : 100;
+            const iPct = 100 - pPct;
+            document.getElementById('credRatioBar').style.width = `${pPct}%`;
+            document.getElementById('credPrincipalPct').textContent = `${pPct}%`;
+            document.getElementById('credInterestPct').textContent = `${iPct}%`;
+            document.getElementById('credMonthsCount').textContent = `Всего месяцев: ${months}`;
+
+            const tbody = document.getElementById('credScheduleBody');
+            tbody.innerHTML = lastSchedule.map(row => `
+                <tr>
+                    <td>${row.m}</td>
+                    <td><strong>${fmtRub(row.pay)}</strong></td>
+                    <td>${fmtRub(row.principal)}</td>
+                    <td>${fmtRub(row.interest)}</td>
+                    <td>${fmtRub(row.balance)}</td>
+                </tr>
+            `).join('');
+
+            lastCreditSummary =
+                `Кредит: ${fmtRub(amount)}\n` +
+                `Срок: ${months} мес., ставка: ${annualRate}% (${type === 'annuity' ? 'аннуитетный' : 'дифференцированный'})\n` +
+                `Платёж: ${document.getElementById('credPayVal').textContent}\n` +
+                `Переплата: ${fmtRub(totalInterest)}\n` +
+                `Общая сумма выплат: ${fmtRub(totalPaid)}`;
+        }
+
+        // ВКЛАД
+        function calcDeposit() {
+            const start = Math.max(0, parseFloat(document.getElementById('depAmount').value) || 0);
+            const termRaw = Math.max(1, parseInt(document.getElementById('depTerm').value, 10) || 1);
+            const unit = document.getElementById('depTermUnit').value;
+            const months = unit === 'years' ? termRaw * 12 : termRaw;
+            const rate = Math.max(0, parseFloat(document.getElementById('depRate').value) || 0);
+            const cap = document.getElementById('depCap').value;
+            const add = Math.max(0, parseFloat(document.getElementById('depMonthlyAdd').value) || 0);
+
+            const monthlyRate = rate / 100 / 12;
+            let balance = start;
+            let own = start;
+            let accrued = 0;
+
+            for (let m = 1; m <= months; m++) {
+                if (m > 1 && add > 0) {
+                    balance += add;
+                    own += add;
+                }
+                const interest = balance * monthlyRate;
+                if (cap === 'monthly') {
+                    balance += interest;
+                } else if (cap === 'quarterly') {
+                    accrued += interest;
+                    if (m % 3 === 0 || m === months) {
+                        balance += accrued;
+                        accrued = 0;
+                    }
+                } else if (cap === 'yearly') {
+                    accrued += interest;
+                    if (m % 12 === 0 || m === months) {
+                        balance += accrued;
+                        accrued = 0;
+                    }
+                } else {
+                    accrued += interest;
+                }
+            }
+
+            const total = balance + accrued;
+            const totalInterest = total - own;
+
+            document.getElementById('depTotalVal').textContent = fmtRub(total);
+            document.getElementById('depInterestVal').textContent = fmtRub(totalInterest);
+            document.getElementById('depOwnVal').textContent = fmtRub(own);
+
+            lastDepSummary =
+                `Вклад: ${fmtRub(start)}, пополнение: ${fmtRub(add)}/мес.\n` +
+                `Срок: ${months} мес., ставка: ${rate}%\n` +
+                `Вложено своих средств: ${fmtRub(own)}\n` +
+                `Начисленные проценты: ${fmtRub(totalInterest)}\n` +
+                `Итого к получению: ${fmtRub(total)}`;
+        }
+
+        // ПРОЦЕНТЫ
+        function calcPercentages() {
+            const p1r = parseFloat(document.getElementById('p1Rate').value) || 0;
+            const p1n = parseFloat(document.getElementById('p1Num').value) || 0;
+            document.getElementById('p1Res').textContent = fmtNum((p1n * p1r) / 100);
+
+            const p2p = parseFloat(document.getElementById('p2Part').value) || 0;
+            const p2t = parseFloat(document.getElementById('p2Total').value) || 0;
+            document.getElementById('p2Res').textContent = p2t === 0 ? '—' : fmtNum((p2p / p2t) * 100) + '%';
+
+            const p3r = parseFloat(document.getElementById('p3Rate').value) || 0;
+            const p3n = parseFloat(document.getElementById('p3Num').value) || 0;
+            document.getElementById('p3Res').textContent = fmtNum(p3n * (1 + p3r / 100));
+
+            const p4r = parseFloat(document.getElementById('p4Rate').value) || 0;
+            const p4n = parseFloat(document.getElementById('p4Num').value) || 0;
+            document.getElementById('p4Res').textContent = fmtNum(p4n * (1 - p4r / 100));
+        }
+
+        function copyText(text) {
+            if (!text) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => alert('Расчёт скопирован в буфер обмена.'));
+            } else {
+                prompt('Скопируйте расчёт:', text);
+            }
+        }
+
+        document.getElementById('calcCreditBtn').addEventListener('click', calcCredit);
+        ['credAmount', 'credTerm', 'credTermUnit', 'credRate', 'credType'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calcCredit);
+            document.getElementById(id).addEventListener('change', calcCredit);
+        });
+
+        document.getElementById('copyCreditBtn').addEventListener('click', () => copyText(lastCreditSummary));
+        document.getElementById('exportCreditCsvBtn').addEventListener('click', () => {
+            if (lastSchedule.length === 0) return;
+            const header = 'Месяц;Платёж;Основной долг;Проценты;Остаток долга\n';
+            const rows = lastSchedule.map(r =>
+                `${r.m};${r.pay.toFixed(2).replace('.', ',')};${r.principal.toFixed(2).replace('.', ',')};${r.interest.toFixed(2).replace('.', ',')};${r.balance.toFixed(2).replace('.', ',')}`
+            ).join('\n');
+            const blob = new Blob(['\uFEFF' + header + rows], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `grafik_kredita_${Date.now()}.csv`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+        });
+
+        document.getElementById('calcDepBtn').addEventListener('click', calcDeposit);
+        ['depAmount', 'depTerm', 'depTermUnit', 'depRate', 'depCap', 'depMonthlyAdd'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calcDeposit);
+            document.getElementById(id).addEventListener('change', calcDeposit);
+        });
+        document.getElementById('copyDepBtn').addEventListener('click', () => copyText(lastDepSummary));
+
+        ['p1Rate','p1Num','p2Part','p2Total','p3Rate','p3Num','p4Rate','p4Num'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calcPercentages);
+        });
+
+        window.addEventListener('load', () => {
+            calcCredit();
+            calcDeposit();
+            calcPercentages();
+        });
+    </script>
+</body>
+</html>
