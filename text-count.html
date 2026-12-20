@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <script>
+        const savedTheme = localStorage.getItem('toolbox_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <title>Подсчёт символов, воды, тошноты и SEO-анализ текста онлайн — проверка уникальности</title>
+    <meta name="description" content="Бесплатный SEO-анализатор текста онлайн: подсчёт символов и слов, процент воды с подсветкой стоп-слов, классическая и академическая тошнота, топ-10 слов, проверка уникальности двух текстов методом шинглов и поиск внутренних повторов.">
+    <meta name="keywords" content="подсчёт символов онлайн, анализ текста на воду, тошнота текста, seo анализ текста, стоп-слова подсветка, проверка уникальности шинглы, плотность ключевых слов">
+
+    <meta property="og:title" content="Подсчёт символов, воды и SEO-анализ текста онлайн">
+    <meta property="og:description" content="Локальный анализ воды, тошноты, подсветка стоп-слов и сравнение двух текстов методом шинглов прямо в браузере.">
+    <meta property="og:type" content="website">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Подсчёт символов и SEO-анализ текста онлайн",
+          "applicationCategory": "UtilityApplication",
+          "operatingSystem": "Web Browser",
+          "description": "Бесплатный браузерный инструмент для подсчёта символов и слов, оценки водности и тошноты текста, подсветки стоп-слов и сравнения двух текстов методом шинглов.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "RUB"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Какой процент воды считается нормальным для текста?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Оптимальным для информационных и SEO-текстов обычно считается уровень до 15–20%. Значения от 15% до 30% допустимы для живой речи, а выше 30% указывают на избыток вводных слов, предлогов, местоимений и канцеляризмов."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Как работает проверка уникальности методом шинглов?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Текст разбивается на пересекающиеся последовательности по 3, 4 или 5 слов (шинглы). Затем сравнивается доля совпавших шинглов между основным текстом и исходником — это позволяет точно выявить прямые заимствования и самоповторы."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Отправляется ли мой текст на сервер?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Нет. Все расчёты — подсчёт символов, воды, тошноты, подсветка стоп-слов и сравнение шинглов — выполняются полностью локально в вашем браузере."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-main: #F4F6FA;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --primary: #1E3A8A;
+            --primary-hover: #172554;
+            --primary-soft: rgba(30, 58, 138, 0.08);
+            --accent-emerald: #047857;
+            --accent-orange: #B45309;
+            --accent-red: #B91C1C;
+            --water-bg: rgba(245, 158, 11, 0.25);
+            --match-bg: rgba(239, 68, 68, 0.22);
+            --border-color: #E2E8F0;
+            --card-bg: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.92);
+            --footer-bg: #0F172A;
+            --input-bg: #F8FAFC;
+            --canvas-bg: #EDF1F6;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0F172A;
+            --text-main: #F1F5F9;
+            --text-muted: #94A3B8;
+            --primary: #3B82F6;
+            --primary-hover: #60A5FA;
+            --primary-soft: rgba(59, 130, 246, 0.16);
+            --accent-emerald: #10B981;
+            --accent-orange: #D97706;
+            --accent-red: #EF4444;
+            --water-bg: rgba(245, 158, 11, 0.32);
+            --match-bg: rgba(239, 68, 68, 0.32);
+            --border-color: #1E293B;
+            --card-bg: #1E293B;
+            --glass-bg: rgba(15, 23, 42, 0.92);
+            --footer-bg: #090D16;
+            --input-bg: #0F172A;
+            --canvas-bg: #0B1120;
+        }
+
+        *, *:before, *:after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.55;
+            transition: background-color 0.25s, color 0.25s;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .glass-header {
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            width: 100%;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-title {
+            color: var(--text-main);
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+        }
+
+        .header-seo-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: none;
+        }
+        @media (min-width: 992px) {
+            .header-seo-text { display: block; }
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            transition: border-color 0.2s;
+        }
+        .theme-toggle:hover {
+            border-color: var(--primary);
+        }
+
+        .quick-nav {
+            display: flex;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+            padding: 10px 16px;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            gap: 10px;
+            position: sticky;
+            top: 61px;
+            z-index: 1999;
+            align-items: center;
+            width: 100%;
+            -webkit-overflow-scrolling: touch;
+        }
+        .quick-nav::-webkit-scrollbar { display: none; }
+
+        .quick-nav a, .quick-nav button {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+            background: transparent;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            flex-shrink: 0;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.15s;
+        }
+        .quick-nav a:hover, .quick-nav button:hover {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .quick-nav-catalog-btn {
+            background: var(--primary-soft) !important;
+            color: var(--primary) !important;
+            border-color: rgba(37, 99, 235, 0.25) !important;
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1220px;
+            margin: 18px auto 40px;
+            padding: 0 16px;
+            width: 100%;
+        }
+
+        .breadcrumbs {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .breadcrumbs a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        .page-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            max-width: 880px;
+        }
+
+        .workspace-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            margin-bottom: 28px;
+        }
+
+        .mode-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            background: var(--input-bg);
+            padding: 6px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+        @media (max-width: 640px) {
+            .mode-tabs { grid-template-columns: 1fr; }
+        }
+
+        .mode-tab {
+            padding: 11px 14px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .mode-tab.active {
+            background: var(--card-bg);
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+        }
+
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        @media (max-width: 980px) {
+            .stats-strip { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 520px) {
+            .stats-strip { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .stat-box {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px 12px;
+        }
+        .stat-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 3px;
+            letter-spacing: 0.3px;
+        }
+        .stat-val {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .seo-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 20px;
+            align-items: start;
+        }
+        @media (max-width: 940px) {
+            .seo-grid { grid-template-columns: 1fr; }
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 250px;
+            padding: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--input-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            resize: vertical;
+        }
+        textarea:focus {
+            border-color: var(--primary);
+            background: var(--card-bg);
+        }
+
+        input[type="text"], select {
+            padding: 9px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        input[type="text"]:focus, select:focus {
+            border-color: var(--primary);
+        }
+
+        .actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .side-card {
+            background: var(--canvas-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .meter-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .meter-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .meter-track {
+            width: 100%;
+            height: 9px;
+            background: var(--border-color);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 99px;
+            transition: width 0.25s, background-color 0.25s;
+        }
+
+        .meter-note {
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        .keyword-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .top-words-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+        }
+        .top-words-table th,
+        .top-words-table td {
+            padding: 6px 8px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+        }
+        .top-words-table th:last-child,
+        .top-words-table td:last-child,
+        .top-words-table th:nth-child(2),
+        .top-words-table td:nth-child(2) {
+            text-align: right;
+        }
+        .top-words-table th {
+            font-size: 10.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .highlight-box {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 14px;
+            line-height: 1.75;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 460px;
+            overflow-y: auto;
+        }
+
+        mark.water-mark {
+            background: var(--water-bg);
+            color: inherit;
+            padding: 1px 3px;
+            border-radius: 4px;
+        }
+
+        mark.match-mark {
+            background: var(--match-bg);
+            color: inherit;
+            padding: 1px 3px;
+            border-radius: 4px;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        @media (max-width: 820px) {
+            .two-col { grid-template-columns: 1fr; }
+        }
+
+        .note-box {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            background: var(--input-bg);
+            border-left: 3px solid var(--primary);
+            padding: 10px 12px;
+            border-radius: 6px;
+            line-height: 1.5;
+        }
+
+        .dup-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+        .dup-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 12.5px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .dup-count {
+            font-weight: 800;
+            color: var(--accent-orange);
+            flex-shrink: 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 14px;
+            background-color: #0F172A;
+            color: #FFFFFF;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: opacity 0.18s;
+        }
+        [data-theme="dark"] .btn-primary-action {
+            background-color: var(--primary);
+        }
+        .btn:hover { opacity: 0.92; }
+        .btn-emerald { background-color: var(--accent-emerald); }
+        .btn-outline {
+            background-color: transparent;
+            border: 1.5px solid var(--border-color);
+            color: var(--text-main);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        .info-banner-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 28px;
+        }
+        .info-banner-card h2 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+        .info-banner-card p, .info-banner-card li {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .info-banner-card ul {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            color: #CBD5E1;
+            padding: 32px 16px 22px;
+            margin-top: auto;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto 24px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+        @media (min-width: 768px) {
+            .footer-content { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .footer-column h4 {
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 6px;
+        }
+
+        .footer-column a {
+            color: #93C5FD;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        .footer-column a:hover {
+            color: #FFFFFF;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 12px;
+            color: #64748B;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 680px;
+            padding: 22px 18px;
+            position: relative;
+            border-radius: 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            max-height: 88vh;
+            color: var(--text-main);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+            line-height: 1;
+        }
+
+        .pages-scroll-body {
+            overflow-y: auto;
+            flex-grow: 1;
+            padding-right: 4px;
+        }
+
+        .pages-cat-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--primary);
+            font-weight: 800;
+            margin: 16px 0 8px;
+            border-left: 3px solid var(--primary);
+            padding-left: 8px;
+        }
+        .pages-cat-title:first-child { margin-top: 0; }
+
+        .pages-link-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+        @media (min-width: 520px) {
+            .pages-link-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .pages-link-item {
+            padding: 10px 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+        .pages-link-item:hover {
+            border-color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        @media (max-width: 600px) {
+            .glass-header { padding: 10px 14px; }
+            .logo-title { font-size: 17px; }
+            .page-title { font-size: 21px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header class="glass-header">
+        <a href="index.html" class="logo-container">
+            <span class="logo-badge">PRO</span>
+            <span class="logo-title">Онлайн-Инструменты</span>
+        </a>
+
+        <div class="header-seo-text">Фото • PDF • Генераторы • Калькуляторы • Текст</div>
+
+        <div class="header-right">
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌓 Тема</button>
+        </div>
+    </header>
+
+    <!-- БЫСТРАЯ НАВИГАЦИЯ -->
+    <nav class="quick-nav">
+        <a href="index.html">🏠 На главную</a>
+        <a href="watermark.html">💧 Водяной знак</a>
+        <a href="photo-doc.html">🪪 Фото на документы</a>
+        <a href="image-convert.html">🔄 Конвертер фото</a>
+        <a href="image-resize.html">✂️ Сжатие и обрезка</a>
+        <a href="img-to-pdf.html">📸 Фото в PDF</a>
+        <a href="pdf-merge.html">📑 Объединить PDF</a>
+        <a href="pdf-compress.html">🗜️ Сжать PDF</a>
+        <a href="pdf-watermark.html">🛡️ Знак на PDF</a>
+        <a href="qr-gen.html">📱 Генератор QR</a>
+        <a href="wheel.html">🎡 Колесо фортуны</a>
+        <a href="random.html">🔢 Случайные числа</a>
+        <a href="password.html">🔐 Пароли</a>
+        <a href="percent.html">💰 Кредит и %</a>
+        <a href="kubatura.html">🪵 Кубатура</a>
+        <a href="imt.html">⚖️ Калькулятор ИМТ</a>
+        <a href="alco.html">⏱️ Алкогольный</a>
+        <a href="speller.html">✍️ Орфография</a>
+        <a href="text-count.html" style="background: var(--primary-soft); color: var(--primary);">📊 Подсчёт и SEO</a>
+        <button onclick="openPagesModal()" class="quick-nav-catalog-btn">
+            🗂 Все инструменты ▾
+        </button>
+    </nav>
+
+    <main class="container">
+
+        <div class="breadcrumbs">
+            <a href="index.html">Главная</a>
+            <span>→</span>
+            <a href="index.html#sec-text">Текст и SEO</a>
+            <span>→</span>
+            <span>Подсчёт символов, воды и уникальность</span>
+        </div>
+
+        <h1 class="page-title">📊 Подсчёт символов, воды и SEO-анализ</h1>
+        <p class="page-subtitle">
+            Локальный анализ текста: символы, слова, время чтения, процент «воды» с подсветкой стоп-слов, классическая и академическая тошнота, топ-10 слов и проверка уникальности методом шинглов.
+        </p>
+
+        <div class="workspace-card">
+
+            <!-- ВЕРХНЯЯ ПАНЕЛЬ СЧЁТЧИКОВ -->
+            <div class="stats-strip">
+                <div class="stat-box">
+                    <div class="stat-label">Символов</div>
+                    <div class="stat-val" id="stChars">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Без пробелов</div>
+                    <div class="stat-val" id="stCharsNoSpace">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Слов</div>
+                    <div class="stat-val" id="stWords">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Предложений</div>
+                    <div class="stat-val" id="stSentences">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Абзацев</div>
+                    <div class="stat-val" id="stParagraphs">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Время чтения</div>
+                    <div class="stat-val" id="stReadTime">0 мин</div>
+                </div>
+            </div>
+
+            <div class="mode-tabs" id="modeTabs">
+                <button type="button" class="mode-tab active" data-tab="seo">📊 Анализ и вода</button>
+                <button type="button" class="mode-tab" data-tab="water">💧 Подсветка стоп-слов</button>
+                <button type="button" class="mode-tab" data-tab="uniq">🔍 Уникальность (шинглы)</button>
+            </div>
+
+            <!-- ВКЛАДКА 1: ОСНОВНОЙ АНАЛИЗ И ВОДА -->
+            <div id="tabSeo">
+                <div class="seo-grid">
+                    <div>
+                        <textarea id="mainText" placeholder="Вставьте или введите текст для подсчёта символов, воды, тошноты и SEO-анализа..."></textarea>
+                        <div class="actions-row">
+                            <button type="button" class="btn btn-emerald" id="copyMainBtn">📋 Копировать текст</button>
+                            <button type="button" class="btn btn-outline" id="downloadMainBtn">⬇️ Скачать TXT</button>
+                            <button type="button" class="btn btn-outline" id="trimSpacesBtn">✨ Убрать лишние пробелы</button>
+                            <button type="button" class="btn btn-outline" id="clearMainBtn">Очистить</button>
+                        </div>
+                    </div>
+
+                    <div class="side-card">
+                        <!-- ВОДА -->
+                        <div class="meter-box">
+                            <div class="meter-head">
+                                <span>💧 Водность текста</span>
+                                <span id="waterVal">0%</span>
+                            </div>
+                            <div class="meter-track">
+                                <div class="meter-fill" id="waterBar"></div>
+                            </div>
+                            <div class="meter-note" id="waterNote">До 15% — сухо и по делу, 15–30% — допустимо, свыше 30% — много воды.</div>
+                        </div>
+
+                        <!-- ТОШНОТА -->
+                        <div class="meter-box">
+                            <div class="meter-head">
+                                <span>🔁 Тошнота (академическая)</span>
+                                <span id="nauseaAcadVal">0%</span>
+                            </div>
+                            <div class="meter-track">
+                                <div class="meter-fill" id="nauseaBar"></div>
+                            </div>
+                            <div class="meter-note" id="nauseaClassicNote">Классическая тошнота: 0,00 (корень из частоты самого частой основы).</div>
+                        </div>
+
+                        <!-- КЛЮЧЕВОЕ СЛОВО -->
+                        <div class="keyword-box">
+                            <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-muted);">Плотность ключевого слова / фразы</div>
+                            <input type="text" id="keywordInput" placeholder="Введите слово или фразу...">
+                            <div style="font-size: 12.5px; font-weight: 600;" id="keywordResult">Вхождений: 0 · Плотность: 0%</div>
+                        </div>
+
+                        <!-- ТОП-10 -->
+                        <div class="meter-box" style="padding: 10px 12px;">
+                            <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px;">Топ-10 значимых слов</div>
+                            <table class="top-words-table">
+                                <thead>
+                                    <tr>
+                                        <th>Слово</th>
+                                        <th>Раз</th>
+                                        <th>Доля</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="topWordsBody">
+                                    <tr><td colspan="3" style="text-align: center; color: var(--text-muted); padding: 8px;">Нет данных</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ВКЛАДКА 2: ПОДСВЕТКА СТОП-СЛОВ -->
+            <div id="tabWater" style="display: none;">
+                <div class="note-box" style="margin-bottom: 12px;">
+                    Жёлтым выделены стоп-слова (предлоги, союзы, частицы, местоимения, частые вводные слова и канцеляризмы). Это помогает быстро увидеть места, которые можно сократить без потери смысла.
+                </div>
+                <div class="highlight-box" id="waterPreview">Сначала введите текст на вкладке «Анализ и вода».</div>
+            </div>
+
+            <!-- ВКЛАДКА 3: ПРОВЕРКА УНИКАЛЬНОСТИ (ШИНГЛЫ) -->
+            <div id="tabUniq" style="display: none;">
+                <div class="note-box" style="margin-bottom: 14px;">
+                    <strong>Честно об ограничениях браузера:</strong> прямой поиск по всему интернету без платного серверного API невозможен (из-за CORS и защиты поисковиков). Здесь работают два точных локальных метода: <strong>сравнение двух текстов по шинглам</strong> и <strong>поиск внутренних повторов фраз</strong> внутри вашего текста.
+                </div>
+
+                <div class="two-col" style="margin-bottom: 14px;">
+                    <div>
+                        <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px;">Исходный текст (образец для сравнения)</div>
+                        <textarea id="sourceText" style="min-height: 180px;" placeholder="Вставьте исходную статью или черновик, с которым нужно сравнить ваш основной текст..."></textarea>
+                    </div>
+                    <div class="side-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            <label for="shingleSize" style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-muted);">Размер шингла:</label>
+                            <select id="shingleSize">
+                                <option value="3" selected>3 слова (строже)</option>
+                                <option value="4">4 слова (баланс)</option>
+                                <option value="5">5 слов (мягче)</option>
+                            </select>
+                        </div>
+
+                        <div class="meter-box">
+                            <div class="meter-head">
+                                <span>Уникальность относительно исходника</span>
+                                <span id="uniqPctVal">—</span>
+                            </div>
+                            <div class="meter-track">
+                                <div class="meter-fill" id="uniqBar"></div>
+                            </div>
+                            <div class="meter-note" id="uniqNote">Вставьте оба текста и нажмите «Сравнить тексты».</div>
+                        </div>
+
+                        <button type="button" class="btn btn-primary-action" id="compareBtn" style="width: 100%;">🔍 Сравнить тексты</button>
+
+                        <div style="border-top: 1px solid var(--border-color); padding-top: 10px;">
+                            <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px;">Нужна проверка по всему интернету?</div>
+                            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                <button type="button" class="btn btn-outline" id="openTextRuBtn" style="flex: 1; font-size: 11px; padding: 8px;">Копировать и открыть Text.ru ↗</button>
+                                <button type="button" class="btn btn-outline" id="openAdvegoBtn" style="flex: 1; font-size: 11px; padding: 8px;">Копировать и открыть Advego ↗</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="two-col">
+                    <div>
+                        <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px;">Совпадения с исходником (подсветка)</div>
+                        <div class="highlight-box" id="uniqPreview" style="min-height: 110px;">Здесь будут выделены совпавшие фрагменты.</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px;">Повторяющиеся фразы внутри основного текста</div>
+                        <div class="dup-list" id="internalDups">
+                            <div style="font-size: 12.5px; color: var(--text-muted);">Введите основной текст для поиска самоповторов.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <section class="info-banner-card">
+            <h2>Как интерпретировать показатели</h2>
+            <ul>
+                <li><strong>Вода (до 15–20%):</strong> отличный уровень для инструкций, коммерческих карточек и статей. Для живого рассказа и блога допустимо до 25–30%.</li>
+                <li><strong>Академическая тошнота (до 8–9%):</strong> показывает, не перенасыщен ли текст одними и теми же словами.</li>
+                <li><strong>Шинглы (3–5 слов):</strong> чем выше процент уникальности относительно исходника, тем сильнее переработан текст.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>О портале</h4>
+                <div style="font-size: 13px; line-height: 1.55; opacity: 0.85;">
+                    Бесплатный набор веб-утилит для повседневной работы: наложение водяных знаков, фото на документы, конвертеры форматов, работа с PDF-документами, генераторы QR-кодов, паролей, колеса фортуны и калькуляторы.
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>Навигация и документы</h4>
+                <button class="btn btn-outline" onclick="openPagesModal()" style="margin-bottom: 12px; color: #FFFFFF; border-color: rgba(255,255,255,0.25); width: 100%;">
+                    🗂 Открыть полный каталог ▾
+                </button>
+                <a href="index.html">Главная страница портала</a>
+                <a href="policy.html">Политика конфиденциальности</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Разделы инструментов</h4>
+                <a href="speller.html">Проверка орфографии</a>
+                <a href="text-count.html">Подсчёт символов и SEO</a>
+                <a href="password.html">Генератор паролей</a>
+                <a href="qr-gen.html">Генератор QR-кодов</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; <script>document.write(new Date().getFullYear())</script> Онлайн-Инструменты PRO. Все вычисления выполняются локально в браузере.
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО КАТАЛОГА -->
+    <div class="modal" id="pagesModal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closePagesModal()">&times;</div>
+            <h3 style="font-size: 17px; font-weight: 800; margin-bottom: 12px;">Каталог онлайн-инструментов</h3>
+
+            <div class="pages-scroll-body">
+
+                <div class="pages-cat-title">Фото и изображения</div>
+                <div class="pages-link-grid">
+                    <a href="watermark.html" class="pages-link-item"><span>💧 Водяной знак на фото</span> ➔</a>
+                    <a href="photo-doc.html" class="pages-link-item"><span>🪪 Фото на документы (3×4, 35×45)</span> ➔</a>
+                    <a href="image-convert.html" class="pages-link-item"><span>🔄 Конвертер PNG ↔ JPG ↔ WEBP</span> ➔</a>
+                    <a href="image-resize.html" class="pages-link-item"><span>✂️ Сжатие и обрезка фото</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Работа с PDF</div>
+                <div class="pages-link-grid">
+                    <a href="img-to-pdf.html" class="pages-link-item"><span>📸 Фото в PDF</span> ➔</a>
+                    <a href="pdf-merge.html" class="pages-link-item"><span>📑 Объединить и разделить PDF</span> ➔</a>
+                    <a href="pdf-compress.html" class="pages-link-item"><span>🗜️ Сжать PDF онлайн</span> ➔</a>
+                    <a href="pdf-watermark.html" class="pages-link-item"><span>🛡️ Водяной знак на PDF</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Генераторы и розыгрыши</div>
+                <div class="pages-link-grid">
+                    <a href="password.html" class="pages-link-item"><span>🔐 Генератор паролей по словам</span> ➔</a>
+                    <a href="qr-gen.html" class="pages-link-item"><span>📱 Генератор QR-кодов</span> ➔</a>
+                    <a href="wheel.html" class="pages-link-item"><span>🎡 Колесо фортуны</span> ➔</a>
+                    <a href="random.html" class="pages-link-item"><span>🔢 Генератор случайных чисел</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Калькуляторы и текст</div>
+                <div class="pages-link-grid">
+                    <a href="percent.html" class="pages-link-item"><span>💰 Кредитный и денежный расчет</span> ➔</a>
+                    <a href="kubatura.html" class="pages-link-item"><span>🪵 Кубатура пиломатериалов</span> ➔</a>
+                    <a href="imt.html" class="pages-link-item"><span>⚖️ Калькулятор ИМТ</span> ➔</a>
+                    <a href="alco.html" class="pages-link-item"><span>⏱️ Алкогольный калькулятор</span> ➔</a>
+                    <a href="speller.html" class="pages-link-item"><span>✍️ Проверка орфографии</span> ➔</a>
+                    <a href="text-count.html" class="pages-link-item"><span>📊 Подсчет символов и SEO</span> ➔</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const root = document.documentElement;
+            if (root.getAttribute('data-theme') === 'dark') {
+                root.setAttribute('data-theme', 'light');
+                localStorage.setItem('toolbox_theme', 'light');
+            } else {
+                root.setAttribute('data-theme', 'dark');
+                localStorage.setItem('toolbox_theme', 'dark');
+            }
+        }
+
+        function openPagesModal() {
+            document.getElementById('pagesModal').style.display = 'flex';
+        }
+        function closePagesModal() {
+            document.getElementById('pagesModal').style.display = 'none';
+        }
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('pagesModal')) closePagesModal();
+        });
+
+        // Расширенный словарь стоп-слов (русский + английский базовый) для расчёта «воды»
+        const STOP_WORDS = new Set([
+            'и','в','во','не','что','он','на','я','с','со','как','а','то','все','она','так','его','но','да','ты','к','у','же','вы','за','бы','по','только','ее','её','мне','было','вот','от','меня','еще','ещё','нет','о','из','ему','теперь','когда','даже','ну','вдруг','ли','если','уже','или','ни','быть','был','него','до','вас','нибудь','опять','уж','вам','ведь','там','потом','себя','ничего','ей','может','они','тут','где','есть','надо','ней','для','мы','тебя','их','чем','была','сам','чтоб','без','будто','чего','раз','тоже','себе','под','будет','ж','тогда','кто','этот','того','потому','этого','какой','совсем','ним','здесь','этом','один','почти','мой','тем','чтобы','нее','неё','сейчас','были','куда','зачем','всех','никогда','можно','при','наконец','два','об','другой','хоть','после','над','больше','тот','через','эти','нас','про','всего','них','какая','много','разве','три','эту','моя','впрочем','хорошо','свою','этой','перед','иногда','лучше','чуть','том','нельзя','такой','им','более','всегда','конечно','всю','между',
+            'очень','просто','действительно','фактически','практически','собственно','является','являются','данный','данная','данное','данные','существенно','определённый','определенный','определённая','определенная','также','кроме','однако','поэтому','поскольку','который','которая','которое','которые','которого','которой','которых','которым','которыми','например','пожалуйста','кажется','наверное','вероятно','безусловно','несомненно','разумеется','будем','быть','было','стало','это','эти','эта','этого','этому','этим','этой','этих','свой','своя','свое','своё','свои','своих','наш','наша','наше','наши','ваш','ваша','ваше','ваши','оно',
+            'the','and','for','are','but','not','you','all','can','had','her','was','one','our','out','has','his','how','its','may','new','now','see','two','who','did','get','she','too','use','with','this','that','from','they','will','have','been','were','what','when','your','more','than','into','very','just'
+        ]);
+
+        const mainText = document.getElementById('mainText');
+        const sourceText = document.getElementById('sourceText');
+        const keywordInput = document.getElementById('keywordInput');
+        const shingleSizeEl = document.getElementById('shingleSize');
+
+        function escapeHtml(s) {
+            return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function extractWords(text) {
+            const matches = text.toLowerCase().match(/[a-zа-яё0-9]+/gi);
+            return matches || [];
+        }
+
+        function analyzeMainText() {
+            const text = mainText.value || '';
+            const chars = text.length;
+            const charsNoSpace = text.replace(/\s+/g, '').length;
+            const words = extractWords(text);
+            const totalWords = words.length;
+
+            const sentences = text.trim()
+                ? text.split(/[.!?…]+/).filter(s => s.trim().length > 0).length
+                : 0;
+            const paragraphs = text.trim()
+                ? text.split(/\n+/).filter(p => p.trim().length > 0).length
+                : 0;
+            const readMin = totalWords === 0 ? 0 : Math.max(1, Math.round(totalWords / 180));
+
+            document.getElementById('stChars').textContent = chars.toLocaleString('ru-RU');
+            document.getElementById('stCharsNoSpace').textContent = charsNoSpace.toLocaleString('ru-RU');
+            document.getElementById('stWords').textContent = totalWords.toLocaleString('ru-RU');
+            document.getElementById('stSentences').textContent = sentences;
+            document.getElementById('stParagraphs').textContent = paragraphs;
+            document.getElementById('stReadTime').textContent = totalWords === 0 ? '0 мин' : `~${readMin} мин`;
+
+            // Подсчёт воды и частот
+            let stopCount = 0;
+            const freq = new Map();
+            words.forEach(w => {
+                if (STOP_WORDS.has(w) || w.length <= 2) {
+                    stopCount++;
+                } else {
+                    freq.set(w, (freq.get(w) || 0) + 1);
+                }
+            });
+
+            const waterPct = totalWords > 0 ? (stopCount / totalWords) * 100 : 0;
+            const waterVal = document.getElementById('waterVal');
+            const waterBar = document.getElementById('waterBar');
+            const waterNote = document.getElementById('waterNote');
+
+            waterVal.textContent = `${waterPct.toFixed(1).replace('.', ',')}%`;
+            waterBar.style.width = `${Math.min(100, waterPct * 2)}%`;
+
+            if (totalWords === 0) {
+                waterBar.style.backgroundColor = 'var(--border-color)';
+                waterNote.textContent = 'До 15% — сухо и по делу, 15–30% — допустимо, свыше 30% — много воды.';
+            } else if (waterPct <= 15) {
+                waterBar.style.backgroundColor = '#047857';
+                waterNote.textContent = `Отличный показатель: сухой, информативный текст (стоп-слов: ${stopCount} из ${totalWords}).`;
+            } else if (waterPct <= 30) {
+                waterBar.style.backgroundColor = '#D97706';
+                waterNote.textContent = `Допустимый уровень воды для живого текста (стоп-слов: ${stopCount} из ${totalWords}).`;
+            } else {
+                waterBar.style.backgroundColor = '#B91C1C';
+                waterNote.textContent = `Много воды (${stopCount} стоп-слов из ${totalWords}). Откройте вкладку «Подсветка стоп-слов», чтобы сократить.`;
+            }
+
+            // Топ-10 и тошнота
+            const sortedFreq = Array.from(freq.entries()).sort((a, b) => b[1] - a[1]);
+            const maxFreq = sortedFreq.length > 0 ? sortedFreq[0][1] : 0;
+            const classicNausea = maxFreq > 0 ? Math.sqrt(maxFreq) : 0;
+            const topSum = sortedFreq.slice(0, 5).reduce((s, item) => s + item[1], 0);
+            const acadNausea = totalWords > 0 ? (topSum / totalWords) * 100 : 0;
+
+            document.getElementById('nauseaAcadVal').textContent = `${acadNausea.toFixed(1).replace('.', ',')}%`;
+            const nauseaBar = document.getElementById('nauseaBar');
+            nauseaBar.style.width = `${Math.min(100, acadNausea * 5)}%`;
+            nauseaBar.style.backgroundColor = acadNausea <= 9 ? '#047857' : (acadNausea <= 14 ? '#D97706' : '#B91C1C');
+            document.getElementById('nauseaClassicNote').textContent =
+                `Классическая тошнота: ${classicNausea.toFixed(2).replace('.', ',')} (макс. повторов: ${maxFreq}).`;
+
+            const tbody = document.getElementById('topWordsBody');
+            if (sortedFreq.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" style="text-align: center; color: var(--text-muted); padding: 8px;">Нет данных</td></tr>';
+            } else {
+                tbody.innerHTML = sortedFreq.slice(0, 10).map(([w, c]) => {
+                    const share = ((c / totalWords) * 100).toFixed(1).replace('.', ',');
+                    return `<tr><td><strong>${escapeHtml(w)}</strong></td><td>${c}</td><td>${share}%</td></tr>`;
+                }).join('');
+            }
+
+            // Плотность ключевого слова/фразы
+            updateKeywordDensity(text, totalWords);
+
+            // Подсветка воды
+            renderWaterHighlight(text);
+
+            // Внутренние повторы (шинглы внутри одного текста)
+            renderInternalDuplicates(words);
+        }
+
+        function updateKeywordDensity(text, totalWords) {
+            const kw = (keywordInput.value || '').trim().toLowerCase();
+            const resEl = document.getElementById('keywordResult');
+            if (!kw || !text.trim() || totalWords === 0) {
+                resEl.textContent = 'Вхождений: 0 · Плотность: 0%';
+                return;
+            }
+            const escapedKw = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const matches = text.toLowerCase().match(new RegExp(escapedKw, 'g'));
+            const count = matches ? matches.length : 0;
+            const kwWords = extractWords(kw).length || 1;
+            const density = ((count * kwWords) / totalWords) * 100;
+            resEl.textContent = `Вхождений: ${count} · Плотность: ${density.toFixed(2).replace('.', ',')}%`;
+        }
+
+        function renderWaterHighlight(text) {
+            const box = document.getElementById('waterPreview');
+            if (!text.trim()) {
+                box.textContent = 'Сначала введите текст на вкладке «Анализ и вода».';
+                return;
+            }
+            const html = escapeHtml(text).replace(/[a-zа-яё]+/gi, (word) => {
+                const lower = word.toLowerCase();
+                if (STOP_WORDS.has(lower)) {
+                    return `<mark class="water-mark">${word}</mark>`;
+                }
+                return word;
+            });
+            box.innerHTML = html;
+        }
+
+        function buildShingles(words, k) {
+            const list = [];
+            for (let i = 0; i <= words.length - k; i++) {
+                list.push(words.slice(i, i + k).join(' '));
+            }
+            return list;
+        }
+
+        function renderInternalDuplicates(words) {
+            const container = document.getElementById('internalDups');
+            const k = parseInt(shingleSizeEl.value, 10) || 3;
+            if (words.length < k * 2) {
+                container.innerHTML = '<div style="font-size: 12.5px; color: var(--text-muted);">Недостаточно текста для поиска повторяющихся фраз.</div>';
+                return;
+            }
+            const shingles = buildShingles(words, k);
+            const map = new Map();
+            shingles.forEach(s => map.set(s, (map.get(s) || 0) + 1));
+            const dups = Array.from(map.entries()).filter(([, c]) => c > 1).sort((a, b) => b[1] - a[1]).slice(0, 15);
+
+            if (dups.length === 0) {
+                container.innerHTML = '<div style="font-size: 12.5px; color: var(--accent-emerald); font-weight: 600;">Повторяющихся фраз длиной ' + k + ' слов не найдено.</div>';
+                return;
+            }
+            container.innerHTML = dups.map(([phrase, count]) =>
+                `<div class="dup-item"><span>«${escapeHtml(phrase)}»</span><span class="dup-count">×${count}</span></div>`
+            ).join('');
+        }
+
+        function compareTexts() {
+            const textA = mainText.value || '';
+            const textB = sourceText.value || '';
+            const k = parseInt(shingleSizeEl.value, 10) || 3;
+            const wordsA = extractWords(textA);
+            const wordsB = extractWords(textB);
+
+            const pctEl = document.getElementById('uniqPctVal');
+            const barEl = document.getElementById('uniqBar');
+            const noteEl = document.getElementById('uniqNote');
+            const previewEl = document.getElementById('uniqPreview');
+
+            if (wordsA.length < k || wordsB.length < k) {
+                pctEl.textContent = '—';
+                barEl.style.width = '0%';
+                noteEl.textContent = `В каждом тексте должно быть минимум ${k} слов.`;
+                previewEl.textContent = 'Недостаточно данных для сравнения.';
+                return;
+            }
+
+            const shinglesA = buildShingles(wordsA, k);
+            const setB = new Set(buildShingles(wordsB, k));
+            const matchedIndices = new Set();
+            let matchedCount = 0;
+
+            shinglesA.forEach((sh, i) => {
+                if (setB.has(sh)) {
+                    matchedCount++;
+                    for (let j = 0; j < k; j++) matchedIndices.add(i + j);
+                }
+            });
+
+            const matchPct = (matchedCount / shinglesA.length) * 100;
+            const uniqPct = Math.max(0, 100 - matchPct);
+
+            pctEl.textContent = `${uniqPct.toFixed(1).replace('.', ',')}%`;
+            barEl.style.width = `${uniqPct}%`;
+            barEl.style.backgroundColor = uniqPct >= 80 ? '#047857' : (uniqPct >= 50 ? '#D97706' : '#B91C1C');
+            noteEl.textContent = `Совпало шинглов: ${matchedCount} из ${shinglesA.length} (${matchPct.toFixed(1).replace('.', ',')}%).`;
+
+            // Подсветка совпавших слов
+            previewEl.innerHTML = wordsA.map((w, idx) =>
+                matchedIndices.has(idx) ? `<mark class="match-mark">${escapeHtml(w)}</mark>` : escapeHtml(w)
+            ).join(' ');
+        }
+
+        // Переключение вкладок
+        const modeTabs = document.getElementById('modeTabs');
+        modeTabs.addEventListener('click', (e) => {
+            const tab = e.target.closest('.mode-tab');
+            if (!tab) return;
+            modeTabs.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const name = tab.getAttribute('data-tab');
+            document.getElementById('tabSeo').style.display = name === 'seo' ? 'block' : 'none';
+            document.getElementById('tabWater').style.display = name === 'water' ? 'block' : 'none';
+            document.getElementById('tabUniq').style.display = name === 'uniq' ? 'block' : 'none';
+        });
+
+        mainText.addEventListener('input', analyzeMainText);
+        keywordInput.addEventListener('input', () => updateKeywordDensity(mainText.value || '', extractWords(mainText.value || '').length));
+        shingleSizeEl.addEventListener('change', () => {
+            renderInternalDuplicates(extractWords(mainText.value || ''));
+            if (sourceText.value.trim()) compareTexts();
+        });
+        document.getElementById('compareBtn').addEventListener('click', compareTexts);
+
+        document.getElementById('copyMainBtn').addEventListener('click', () => {
+            if (!mainText.value) return;
+            navigator.clipboard?.writeText(mainText.value).then(() => alert('Текст скопирован в буфер обмена.'));
+        });
+
+        document.getElementById('downloadMainBtn').addEventListener('click', () => {
+            if (!mainText.value) return;
+            const blob = new Blob([mainText.value], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `text_analysis_${Date.now()}.txt`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+        });
+
+        document.getElementById('trimSpacesBtn').addEventListener('click', () => {
+            mainText.value = (mainText.value || '')
+                .replace(/[ \t]+/g, ' ')
+                .replace(/ +([,.;:!?])/g, '$1')
+                .replace(/\n{3,}/g, '\n\n')
+                .trim();
+            analyzeMainText();
+        });
+
+        document.getElementById('clearMainBtn').addEventListener('click', () => {
+            mainText.value = '';
+            analyzeMainText();
+        });
+
+        document.getElementById('openTextRuBtn').addEventListener('click', () => {
+            if (mainText.value) navigator.clipboard?.writeText(mainText.value);
+            window.open('https://text.ru/antiplagiat', '_blank', 'noopener');
+        });
+
+        document.getElementById('openAdvegoBtn').addEventListener('click', () => {
+            if (mainText.value) navigator.clipboard?.writeText(mainText.value);
+            window.open('https://advego.com/antiplagiat/', '_blank', 'noopener');
+        });
+
+        window.addEventListener('load', analyzeMainText);
+    </script>
+</body>
+</html>
