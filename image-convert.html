@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <script>
+        const savedTheme = localStorage.getItem('toolbox_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <title>Конвертер PNG ↔ JPG ↔ WEBP онлайн бесплатно — пакетный перевод фото</title>
+    <meta name="description" content="Бесплатный пакетный конвертер изображений PNG, JPG и WEBP онлайн. Перевод картинок без ограничений по количеству файлов, прямо в браузере без загрузки на сервер.">
+    <meta name="keywords" content="конвертер png jpg webp онлайн, перевести webp в png, перевести png в jpg, пакетный конвертер фото, сжатие изображений в браузере">
+
+    <meta property="og:title" content="Конвертер PNG ↔ JPG ↔ WEBP онлайн — пакетно и бесплатно">
+    <meta property="og:description" content="Быстрый перевод любого количества изображений между PNG, JPG и WEBP локально в браузере с настройкой качества и скачиванием ZIP-архивом.">
+    <meta property="og:type" content="website">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Пакетный конвертер PNG ↔ JPG ↔ WEBP",
+          "applicationCategory": "UtilityApplication",
+          "operatingSystem": "Web Browser",
+          "description": "Бесплатный веб-инструмент для пакетной конвертации изображений между форматами PNG, JPG и WEBP локально в браузере с настройкой качества, цвета фона и выгрузкой в ZIP.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "RUB"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Загружаются ли мои фотографии на сервер?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Нет. Вся конвертация выполняется локально в вашем браузере через Canvas API. Файлы не покидают устройство."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Что происходит с прозрачным фоном при переводе PNG или WEBP в JPG?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Формат JPG не поддерживает прозрачность, поэтому прозрачные области автоматически заливаются выбранным цветом фона (по умолчанию — белым)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Есть ли ограничение на количество файлов?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Искусственных ограничений нет — вы можете добавить столько файлов, сколько позволит оперативная память вашего устройства, и скачать результат по одному или одним ZIP-архивом."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-main: #F4F6FA;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --primary: #1E3A8A;
+            --primary-hover: #172554;
+            --primary-soft: rgba(30, 58, 138, 0.08);
+            --accent-emerald: #047857;
+            --accent-orange: #B45309;
+            --accent-red: #B91C1C;
+            --border-color: #E2E8F0;
+            --card-bg: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.92);
+            --footer-bg: #0F172A;
+            --input-bg: #F8FAFC;
+            --canvas-bg: #EDF1F6;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0F172A;
+            --text-main: #F1F5F9;
+            --text-muted: #94A3B8;
+            --primary: #3B82F6;
+            --primary-hover: #60A5FA;
+            --primary-soft: rgba(59, 130, 246, 0.16);
+            --accent-emerald: #10B981;
+            --accent-orange: #D97706;
+            --accent-red: #EF4444;
+            --border-color: #1E293B;
+            --card-bg: #1E293B;
+            --glass-bg: rgba(15, 23, 42, 0.92);
+            --footer-bg: #090D16;
+            --input-bg: #0F172A;
+            --canvas-bg: #0B1120;
+        }
+
+        *, *:before, *:after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.55;
+            transition: background-color 0.25s, color 0.25s;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .glass-header {
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            width: 100%;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-title {
+            color: var(--text-main);
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+        }
+
+        .header-seo-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: none;
+        }
+        @media (min-width: 992px) {
+            .header-seo-text { display: block; }
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            transition: border-color 0.2s;
+        }
+        .theme-toggle:hover { border-color: var(--primary); }
+
+        .quick-nav {
+            display: flex;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+            padding: 10px 16px;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            gap: 10px;
+            position: sticky;
+            top: 61px;
+            z-index: 1999;
+            align-items: center;
+            width: 100%;
+            -webkit-overflow-scrolling: touch;
+        }
+        .quick-nav::-webkit-scrollbar { display: none; }
+
+        .quick-nav a, .quick-nav button {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+            background: transparent;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            flex-shrink: 0;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.15s;
+        }
+        .quick-nav a:hover, .quick-nav button:hover {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .quick-nav-catalog-btn {
+            background: var(--primary-soft) !important;
+            color: var(--primary) !important;
+            border-color: rgba(37, 99, 235, 0.25) !important;
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 18px auto 40px;
+            padding: 0 16px;
+            width: 100%;
+        }
+
+        .breadcrumbs {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .breadcrumbs a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .breadcrumbs a:hover { text-decoration: underline; }
+
+        .page-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            max-width: 860px;
+        }
+
+        .workspace-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            margin-bottom: 24px;
+        }
+
+        /* ЗОНА ЗАГРУЗКИ */
+        .drop-zone {
+            border: 2px dashed var(--border-color);
+            border-radius: 14px;
+            background: var(--input-bg);
+            padding: 34px 18px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 18px;
+        }
+        .drop-zone:hover, .drop-zone.dragover {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+        }
+        .drop-icon {
+            font-size: 38px;
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+        .drop-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+        .drop-hint {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* ПАНЕЛЬ НАСТРОЕК */
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+        @media (max-width: 920px) {
+            .settings-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 520px) {
+            .settings-grid { grid-template-columns: 1fr; }
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .field-label {
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .field-value {
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        select, input[type="text"] {
+            width: 100%;
+            padding: 9px 11px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        select:focus, input[type="text"]:focus {
+            border-color: var(--primary);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--primary);
+            cursor: pointer;
+            margin-top: 6px;
+        }
+        input[type="range"]:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .bg-color-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .color-chip {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            border: 2px solid var(--border-color);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .color-chip.active {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary-soft);
+        }
+        input[type="color"] {
+            width: 34px;
+            height: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 7px;
+            background: transparent;
+            cursor: pointer;
+            padding: 1px;
+        }
+
+        /* КНОПКИ УПРАВЛЕНИЯ */
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+        .controls-left {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 11px 16px;
+            background-color: #0F172A;
+            color: #FFFFFF;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.18s;
+            text-decoration: none;
+        }
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        [data-theme="dark"] .btn-primary-action { background-color: var(--primary); }
+        .btn:hover:not(:disabled) { opacity: 0.92; }
+        .btn-emerald { background-color: var(--accent-emerald); }
+        .btn-outline {
+            background-color: transparent;
+            border: 1.5px solid var(--border-color);
+            color: var(--text-main);
+        }
+        .btn-outline:hover:not(:disabled) {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        .summary-line {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        /* ПРОГРЕСС-БАР */
+        .progress-wrap {
+            display: none;
+            margin-bottom: 16px;
+        }
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: var(--border-color);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--primary);
+            border-radius: 99px;
+            transition: width 0.2s;
+        }
+
+        /* СПИСОК ФАЙЛОВ */
+        .files-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        @media (max-width: 820px) {
+            .files-list { grid-template-columns: 1fr; }
+        }
+
+        .file-card {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px;
+        }
+        .file-thumb {
+            width: 64px;
+            height: 64px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: repeating-conic-gradient(#cbd5e1 0% 25%, #f8fafc 0% 50%) 50% / 12px 12px;
+            border: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+        [data-theme="dark"] .file-thumb {
+            background: repeating-conic-gradient(#334155 0% 25%, #1e293b 0% 50%) 50% / 12px 12px;
+        }
+
+        .file-info {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .file-name {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .file-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+        .badge {
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+        .badge-wait { background: var(--primary-soft); color: var(--primary); }
+        .badge-ok { background: rgba(4, 120, 87, 0.14); color: var(--accent-emerald); }
+        .badge-warn { background: rgba(180, 83, 9, 0.14); color: var(--accent-orange); }
+        .badge-err { background: rgba(185, 28, 28, 0.14); color: var(--accent-red); }
+
+        .file-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .icon-btn {
+            padding: 6px 10px;
+            font-size: 11.5px;
+            font-weight: 700;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.15s;
+        }
+        .icon-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .icon-btn-dl {
+            background: var(--accent-emerald);
+            border-color: var(--accent-emerald);
+            color: #FFFFFF;
+        }
+        .icon-btn-dl:hover {
+            opacity: 0.92;
+            color: #FFFFFF;
+            border-color: var(--accent-emerald);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 26px 12px;
+            color: var(--text-muted);
+            font-size: 13.5px;
+            grid-column: 1 / -1;
+        }
+
+        .info-banner-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 28px;
+        }
+        .info-banner-card h2 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+        .info-banner-card p, .info-banner-card li {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .info-banner-card ul {
+            padding-left: 20px;
+            margin-bottom: 8px;
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            color: #CBD5E1;
+            padding: 32px 16px 22px;
+            margin-top: auto;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto 24px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+        @media (min-width: 768px) {
+            .footer-content { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .footer-column h4 {
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 6px;
+        }
+
+        .footer-column a {
+            color: #93C5FD;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        .footer-column a:hover {
+            color: #FFFFFF;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 12px;
+            color: #64748B;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 680px;
+            padding: 22px 18px;
+            position: relative;
+            border-radius: 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            max-height: 88vh;
+            color: var(--text-main);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+            line-height: 1;
+        }
+
+        .pages-scroll-body {
+            overflow-y: auto;
+            flex-grow: 1;
+            padding-right: 4px;
+        }
+
+        .pages-cat-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--primary);
+            font-weight: 800;
+            margin: 16px 0 8px;
+            border-left: 3px solid var(--primary);
+            padding-left: 8px;
+        }
+        .pages-cat-title:first-child { margin-top: 0; }
+
+        .pages-link-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+        @media (min-width: 520px) {
+            .pages-link-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .pages-link-item {
+            padding: 10px 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+        .pages-link-item:hover {
+            border-color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        @media (max-width: 600px) {
+            .glass-header { padding: 10px 14px; }
+            .logo-title { font-size: 17px; }
+            .page-title { font-size: 21px; }
+            .file-card { flex-wrap: wrap; }
+            .file-actions { flex-direction: row; width: 100%; }
+            .file-actions .icon-btn { flex: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header class="glass-header">
+        <a href="index.html" class="logo-container">
+            <span class="logo-badge">PRO</span>
+            <span class="logo-title">Онлайн-Инструменты</span>
+        </a>
+
+        <div class="header-seo-text">Фото • PDF • Генераторы • Калькуляторы • Текст</div>
+
+        <div class="header-right">
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌓 Тема</button>
+        </div>
+    </header>
+
+    <!-- БЫСТРАЯ НАВИГАЦИЯ -->
+    <nav class="quick-nav">
+        <a href="index.html">🏠 На главную</a>
+        <a href="watermark.html">💧 Водяной знак</a>
+        <a href="photo-doc.html">🪪 Фото на документы</a>
+        <a href="image-convert.html" style="background: var(--primary-soft); color: var(--primary);">🔄 Конвертер фото</a>
+        <a href="image-resize.html">✂️ Сжатие и обрезка</a>
+        <a href="img-to-pdf.html">📸 Фото в PDF</a>
+        <a href="pdf-merge.html">📑 Объединить PDF</a>
+        <a href="pdf-compress.html">🗜️ Сжать PDF</a>
+        <a href="pdf-watermark.html">🛡️ Знак на PDF</a>
+        <a href="qr-gen.html">📱 Генератор QR</a>
+        <a href="wheel.html">🎡 Колесо фортуны</a>
+        <a href="random.html">🔢 Случайные числа</a>
+        <a href="password.html">🔐 Пароли</a>
+        <a href="percent.html">💰 Кредит и %</a>
+        <a href="kubatura.html">🪵 Кубатура</a>
+        <a href="imt.html">⚖️ Калькулятор ИМТ</a>
+        <a href="alco.html">⏱️ Алкогольный</a>
+        <a href="speller.html">✍️ Орфография</a>
+        <a href="text-count.html">📊 Подсчет и SEO</a>
+        <button onclick="openPagesModal()" class="quick-nav-catalog-btn">
+            🗂 Все инструменты ▾
+        </button>
+    </nav>
+
+    <main class="container">
+
+        <div class="breadcrumbs">
+            <a href="index.html">Главная</a>
+            <span>→</span>
+            <a href="index.html#sec-photo">Фото и изображения</a>
+            <span>→</span>
+            <span>Конвертер PNG ↔ JPG ↔ WEBP</span>
+        </div>
+
+        <h1 class="page-title">🔄 Конвертер PNG ↔ JPG ↔ WEBP</h1>
+        <p class="page-subtitle">
+            Пакетный перевод картинок из PNG в JPG, из WEBP в PNG и обратно без ограничений по количеству файлов. Обработка проходит полностью в браузере — фотографии не отправляются на сервер.
+        </p>
+
+        <div class="workspace-card">
+
+            <!-- ЗОНА ЗАГРУЗКИ -->
+            <div class="drop-zone" id="dropZone">
+                <div class="drop-icon">🖼️</div>
+                <div class="drop-title">Перетащите изображения сюда или нажмите для выбора</div>
+                <div class="drop-hint">Поддерживаются PNG, JPG, JPEG, WEBP (также BMP, GIF, AVIF, если открывает браузер)</div>
+                <input type="file" id="fileInput" accept="image/*" multiple hidden>
+            </div>
+
+            <!-- НАСТРОЙКИ -->
+            <div class="settings-grid">
+                <div class="field-group">
+                    <label class="field-label" for="targetFormat">Итоговый формат</label>
+                    <select id="targetFormat">
+                        <option value="image/jpeg">JPG (.jpg) — для фото и веба</option>
+                        <option value="image/png">PNG (.png) — с прозрачностью</option>
+                        <option value="image/webp">WEBP (.webp) — минимальный вес</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="qualityRange">
+                        <span>Качество</span>
+                        <span class="field-value" id="qualityVal">92%</span>
+                    </label>
+                    <input type="range" id="qualityRange" min="10" max="100" step="1" value="92">
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Фон (для JPG)</label>
+                    <div class="bg-color-row">
+                        <button type="button" class="color-chip active" data-color="#FFFFFF" style="background:#FFFFFF;" title="Белый"></button>
+                        <button type="button" class="color-chip" data-color="#000000" style="background:#000000;" title="Чёрный"></button>
+                        <button type="button" class="color-chip" data-color="#F1F5F9" style="background:#F1F5F9;" title="Светло-серый"></button>
+                        <input type="color" id="bgColorPicker" value="#FFFFFF" title="Выбрать свой цвет">
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="nameSuffix">Суффикс к имени (необяз.)</label>
+                    <input type="text" id="nameSuffix" placeholder="Например: _conv" maxlength="24">
+                </div>
+            </div>
+
+            <!-- КНОПКИ -->
+            <div class="controls-bar">
+                <div class="controls-left">
+                    <button type="button" class="btn btn-primary-action" id="convertAllBtn" disabled>🔄 Конвертировать все</button>
+                    <button type="button" class="btn btn-emerald" id="downloadZipBtn" disabled>📦 Скачать все (ZIP)</button>
+                    <button type="button" class="btn btn-outline" id="clearAllBtn" disabled>Очистить список</button>
+                </div>
+                <span class="summary-line" id="summaryLine">Файлы не добавлены</span>
+            </div>
+
+            <!-- ПРОГРЕСС -->
+            <div class="progress-wrap" id="progressWrap">
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <!-- СПИСОК ФАЙЛОВ -->
+            <div class="files-list" id="filesList">
+                <div class="empty-state">Добавьте одно или несколько изображений, чтобы начать пакетную конвертацию.</div>
+            </div>
+
+        </div>
+
+        <section class="info-banner-card">
+            <h2>Как выбрать подходящий формат</h2>
+            <ul>
+                <li><strong>JPG (.jpg):</strong> оптимален для фотографий, сканов и публикаций в соцсетях. Не поддерживает прозрачный фон — при переводе из PNG/WEBP прозрачность заливается выбранным цветом фона.</li>
+                <li><strong>PNG (.png):</strong> сохраняет прозрачность и чёткие края (логотипы, иконки, скриншоты, текст на картинке). Ползунок качества для PNG не применяется, так как сжатие без потерь.</li>
+                <li><strong>WEBP (.webp):</strong> современный веб-формат с поддержкой прозрачности и заметно меньшим размером файла при сопоставимой чёткости.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>О портале</h4>
+                <div style="font-size: 13px; line-height: 1.55; opacity: 0.85;">
+                    Бесплатный набор веб-утилит для повседневной работы: наложение водяных знаков, фото на документы, конвертеры форматов, работа с PDF-документами, генераторы QR-кодов, паролей, колеса фортуны и калькуляторы.
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>Навигация и документы</h4>
+                <button class="btn btn-outline" onclick="openPagesModal()" style="margin-bottom: 12px; color: #FFFFFF; border-color: rgba(255,255,255,0.25); width: 100%;">
+                    🗂 Открыть полный каталог ▾
+                </button>
+                <a href="index.html">Главная страница портала</a>
+                <a href="policy.html">Политика конфиденциальности</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Разделы инструментов</h4>
+                <a href="image-convert.html">Конвертер PNG ↔ JPG ↔ WEBP</a>
+                <a href="image-resize.html">Сжатие и обрезка фото</a>
+                <a href="img-to-pdf.html">Фото в PDF</a>
+                <a href="watermark.html">Водяной знак на фото</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; <script>document.write(new Date().getFullYear())</script> Онлайн-Инструменты PRO. Все вычисления выполняются локально в браузере.
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО КАТАЛОГА -->
+    <div class="modal" id="pagesModal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closePagesModal()">&times;</div>
+            <h3 style="font-size: 17px; font-weight: 800; margin-bottom: 12px;">Каталог онлайн-инструментов</h3>
+
+            <div class="pages-scroll-body">
+
+                <div class="pages-cat-title">Фото и изображения</div>
+                <div class="pages-link-grid">
+                    <a href="watermark.html" class="pages-link-item"><span>💧 Водяной знак на фото</span> ➔</a>
+                    <a href="photo-doc.html" class="pages-link-item"><span>🪪 Фото на документы (3×4, 35×45)</span> ➔</a>
+                    <a href="image-convert.html" class="pages-link-item"><span>🔄 Конвертер PNG ↔ JPG ↔ WEBP</span> ➔</a>
+                    <a href="image-resize.html" class="pages-link-item"><span>✂️ Сжатие и обрезка фото</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Работа с PDF</div>
+                <div class="pages-link-grid">
+                    <a href="img-to-pdf.html" class="pages-link-item"><span>📸 Фото в PDF</span> ➔</a>
+                    <a href="pdf-merge.html" class="pages-link-item"><span>📑 Объединить и разделить PDF</span> ➔</a>
+                    <a href="pdf-compress.html" class="pages-link-item"><span>🗜️ Сжать PDF онлайн</span> ➔</a>
+                    <a href="pdf-watermark.html" class="pages-link-item"><span>🛡️ Водяной знак на PDF</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Генераторы и розыгрыши</div>
+                <div class="pages-link-grid">
+                    <a href="password.html" class="pages-link-item"><span>🔐 Генератор паролей по словам</span> ➔</a>
+                    <a href="qr-gen.html" class="pages-link-item"><span>📱 Генератор QR-кодов</span> ➔</a>
+                    <a href="wheel.html" class="pages-link-item"><span>🎡 Колесо фортуны</span> ➔</a>
+                    <a href="random.html" class="pages-link-item"><span>🔢 Генератор случайных чисел</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Калькуляторы и текст</div>
+                <div class="pages-link-grid">
+                    <a href="percent.html" class="pages-link-item"><span>💰 Кредитный и денежный расчет</span> ➔</a>
+                    <a href="kubatura.html" class="pages-link-item"><span>🪵 Кубатура пиломатериалов</span> ➔</a>
+                    <a href="imt.html" class="pages-link-item"><span>⚖️ Калькулятор ИМТ</span> ➔</a>
+                    <a href="alco.html" class="pages-link-item"><span>⏱️ Алкогольный калькулятор</span> ➔</a>
+                    <a href="speller.html" class="pages-link-item"><span>✍️ Проверка орфографии</span> ➔</a>
+                    <a href="text-count.html" class="pages-link-item"><span>📊 Подсчет символов и SEO</span> ➔</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const root = document.documentElement;
+            if (root.getAttribute('data-theme') === 'dark') {
+                root.setAttribute('data-theme', 'light');
+                localStorage.setItem('toolbox_theme', 'light');
+            } else {
+                root.setAttribute('data-theme', 'dark');
+                localStorage.setItem('toolbox_theme', 'dark');
+            }
+        }
+
+        function openPagesModal() {
+            document.getElementById('pagesModal').style.display = 'flex';
+        }
+        function closePagesModal() {
+            document.getElementById('pagesModal').style.display = 'none';
+        }
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('pagesModal')) closePagesModal();
+        });
+
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const targetFormat = document.getElementById('targetFormat');
+        const qualityRange = document.getElementById('qualityRange');
+        const qualityVal = document.getElementById('qualityVal');
+        const bgColorPicker = document.getElementById('bgColorPicker');
+        const nameSuffix = document.getElementById('nameSuffix');
+        const convertAllBtn = document.getElementById('convertAllBtn');
+        const downloadZipBtn = document.getElementById('downloadZipBtn');
+        const clearAllBtn = document.getElementById('clearAllBtn');
+        const summaryLine = document.getElementById('summaryLine');
+        const progressWrap = document.getElementById('progressWrap');
+        const progressFill = document.getElementById('progressFill');
+        const filesList = document.getElementById('filesList');
+
+        let items = [];
+        let idSeq = 1;
+        let selectedBgColor = '#FFFFFF';
+        let isConverting = false;
+
+        function formatBytes(bytes) {
+            if (!bytes || bytes <= 0) return '0 Б';
+            const k = 1024;
+            const sizes = ['Б', 'КБ', 'МБ', 'ГБ'];
+            const i = Math.min(Math.floor(Math.log(bytes) / Math.log(k)), sizes.length - 1);
+            return `${(bytes / Math.pow(k, i)).toFixed(i === 0 ? 0 : 1)} ${sizes[i]}`;
+        }
+
+        function getExtByMime(mime) {
+            if (mime === 'image/jpeg') return 'jpg';
+            if (mime === 'image/png') return 'png';
+            if (mime === 'image/webp') return 'webp';
+            return 'img';
+        }
+
+        function buildOutputName(originalName, mime) {
+            const dot = originalName.lastIndexOf('.');
+            const base = dot > 0 ? originalName.slice(0, dot) : originalName;
+            const suffix = (nameSuffix.value || '').trim().replace(/[\\/:*?"<>|]/g, '');
+            const ext = getExtByMime(mime);
+            return `${base}${suffix}.${ext}`;
+        }
+
+        function updateQualityState() {
+            const isPng = targetFormat.value === 'image/png';
+            qualityRange.disabled = isPng;
+            qualityVal.textContent = isPng ? 'без потерь' : `${qualityRange.value}%`;
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function addFiles(fileList) {
+            const incoming = Array.from(fileList || []).filter(f => f.type.startsWith('image/') || /\.(png|jpe?g|webp|bmp|gif|avif)$/i.test(f.name));
+            if (incoming.length === 0) return;
+
+            incoming.forEach(file => {
+                const thumbUrl = URL.createObjectURL(file);
+                items.push({
+                    id: idSeq++,
+                    file,
+                    thumbUrl,
+                    status: 'wait', // wait | done | error
+                    outBlob: null,
+                    outUrl: null,
+                    outName: '',
+                    width: 0,
+                    height: 0,
+                    errorMsg: ''
+                });
+            });
+
+            renderList();
+            updateControls();
+        }
+
+        function removeItem(id) {
+            const idx = items.findIndex(i => i.id === id);
+            if (idx === -1) return;
+            const item = items[idx];
+            if (item.thumbUrl) URL.revokeObjectURL(item.thumbUrl);
+            if (item.outUrl) URL.revokeObjectURL(item.outUrl);
+            items.splice(idx, 1);
+            renderList();
+            updateControls();
+        }
+
+        function clearAll() {
+            if (isConverting) return;
+            items.forEach(item => {
+                if (item.thumbUrl) URL.revokeObjectURL(item.thumbUrl);
+                if (item.outUrl) URL.revokeObjectURL(item.outUrl);
+            });
+            items = [];
+            fileInput.value = '';
+            progressWrap.style.display = 'none';
+            progressFill.style.width = '0%';
+            renderList();
+            updateControls();
+        }
+
+        function updateControls() {
+            const total = items.length;
+            const doneCount = items.filter(i => i.status === 'done' && i.outBlob).length;
+
+            convertAllBtn.disabled = total === 0 || isConverting;
+            clearAllBtn.disabled = total === 0 || isConverting;
+            downloadZipBtn.disabled = doneCount === 0 || isConverting;
+
+            if (total === 0) {
+                summaryLine.textContent = 'Файлы не добавлены';
+                return;
+            }
+
+            const totalOrig = items.reduce((s, i) => s + i.file.size, 0);
+            const totalOut = items.reduce((s, i) => s + (i.outBlob ? i.outBlob.size : 0), 0);
+
+            if (doneCount > 0) {
+                summaryLine.textContent = `Файлов: ${total} • Готово: ${doneCount} • ${formatBytes(totalOrig)} → ${formatBytes(totalOut)}`;
+            } else {
+                summaryLine.textContent = `Добавлено файлов: ${total} (${formatBytes(totalOrig)})`;
+            }
+        }
+
+        function renderList() {
+            if (items.length === 0) {
+                filesList.innerHTML = '<div class="empty-state">Добавьте одно или несколько изображений, чтобы начать пакетную конвертацию.</div>';
+                return;
+            }
+
+            filesList.innerHTML = items.map(item => {
+                let statusHtml = '<span class="badge badge-wait">Ожидает</span>';
+                let metaExtra = '';
+                let dlBtn = '';
+
+                if (item.status === 'done' && item.outBlob) {
+                    const diffPct = item.file.size > 0
+                        ? Math.round(((item.outBlob.size - item.file.size) / item.file.size) * 100)
+                        : 0;
+                    const diffLabel = diffPct <= 0
+                        ? `<span class="badge badge-ok">${diffPct}%</span>`
+                        : `<span class="badge badge-warn">+${diffPct}%</span>`;
+                    statusHtml = `<span class="badge badge-ok">Готово</span> ${diffLabel}`;
+                    metaExtra = ` → <strong>${formatBytes(item.outBlob.size)}</strong>` +
+                        (item.width ? ` • ${item.width}×${item.height}` : '');
+                    dlBtn = `<a href="${item.outUrl}" download="${escapeHtml(item.outName)}" class="icon-btn icon-btn-dl">⬇ Скачать</a>`;
+                } else if (item.status === 'error') {
+                    statusHtml = `<span class="badge badge-err">Ошибка</span>`;
+                    metaExtra = item.errorMsg ? ` • ${escapeHtml(item.errorMsg)}` : '';
+                }
+
+                return `
+                    <div class="file-card" data-id="${item.id}">
+                        <img src="${item.thumbUrl}" alt="${escapeHtml(item.file.name)}" class="file-thumb">
+                        <div class="file-info">
+                            <div class="file-name" title="${escapeHtml(item.file.name)}">${escapeHtml(item.file.name)}</div>
+                            <div class="file-meta">
+                                <span>${formatBytes(item.file.size)}${metaExtra}</span>
+                            </div>
+                            <div class="file-meta">${statusHtml}</div>
+                        </div>
+                        <div class="file-actions">
+                            ${dlBtn}
+                            <button type="button" class="icon-btn" data-remove="${item.id}" ${isConverting ? 'disabled' : ''}>✕ Убрать</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function loadImageFromFile(file) {
+            return new Promise((resolve, reject) => {
+                const url = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = () => {
+                    URL.revokeObjectURL(url);
+                    resolve(img);
+                };
+                img.onerror = () => {
+                    URL.revokeObjectURL(url);
+                    reject(new Error('Не удалось прочитать изображение'));
+                };
+                img.src = url;
+            });
+        }
+
+        function canvasToBlob(canvas, mime, quality) {
+            return new Promise((resolve, reject) => {
+                canvas.toBlob(blob => {
+                    if (!blob) reject(new Error('Браузер не смог создать файл'));
+                    else resolve(blob);
+                }, mime, quality);
+            });
+        }
+
+        async function convertAll() {
+            if (items.length === 0 || isConverting) return;
+            isConverting = true;
+            updateControls();
+
+            const mime = targetFormat.value;
+            const quality = mime === 'image/png' ? undefined : Math.max(0.1, Math.min(1, parseInt(qualityRange.value, 10) / 100));
+
+            progressWrap.style.display = 'block';
+            progressFill.style.width = '0%';
+
+            for (let i = 0; i < items.length; i++) {
+                const item = items[i];
+                try {
+                    const img = await loadImageFromFile(item.file);
+                    const canvas = document.createElement('canvas');
+                    canvas.width = img.naturalWidth || img.width;
+                    canvas.height = img.naturalHeight || img.height;
+                    const ctx = canvas.getContext('2d');
+
+                    if (mime === 'image/jpeg') {
+                        ctx.fillStyle = selectedBgColor;
+                        ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    }
+                    ctx.drawImage(img, 0, 0);
+
+                    const blob = await canvasToBlob(canvas, mime, quality);
+
+                    if (item.outUrl) URL.revokeObjectURL(item.outUrl);
+                    item.outBlob = blob;
+                    item.outUrl = URL.createObjectURL(blob);
+                    item.outName = buildOutputName(item.file.name, mime);
+                    item.width = canvas.width;
+                    item.height = canvas.height;
+                    item.status = 'done';
+                    item.errorMsg = '';
+                } catch (err) {
+                    item.status = 'error';
+                    item.errorMsg = err && err.message ? err.message : 'Сбой обработки';
+                }
+
+                const pct = Math.round(((i + 1) / items.length) * 100);
+                progressFill.style.width = `${pct}%`;
+                renderList();
+            }
+
+            isConverting = false;
+            updateControls();
+            setTimeout(() => {
+                progressWrap.style.display = 'none';
+                progressFill.style.width = '0%';
+            }, 600);
+        }
+
+        async function downloadAllAsZip() {
+            const ready = items.filter(i => i.status === 'done' && i.outBlob);
+            if (ready.length === 0) return;
+
+            if (ready.length === 1) {
+                const a = document.createElement('a');
+                a.href = ready[0].outUrl;
+                a.download = ready[0].outName;
+                a.click();
+                return;
+            }
+
+            if (typeof JSZip === 'undefined') {
+                alert('Библиотека ZIP ещё загружается. Попробуйте через пару секунд или скачивайте файлы по одному.');
+                return;
+            }
+
+            downloadZipBtn.disabled = true;
+            const prevText = downloadZipBtn.textContent;
+            downloadZipBtn.textContent = '⏳ Упаковка ZIP...';
+
+            try {
+                const zip = new JSZip();
+                const usedNames = new Map();
+
+                ready.forEach(item => {
+                    let name = item.outName;
+                    if (usedNames.has(name)) {
+                        const cnt = usedNames.get(name) + 1;
+                        usedNames.set(name, cnt);
+                        const dot = name.lastIndexOf('.');
+                        name = dot > 0
+                            ? `${name.slice(0, dot)}_${cnt}${name.slice(dot)}`
+                            : `${name}_${cnt}`;
+                    } else {
+                        usedNames.set(name, 1);
+                    }
+                    zip.file(name, item.outBlob);
+                });
+
+                const zipBlob = await zip.generateAsync({ type: 'blob' });
+                const url = URL.createObjectURL(zipBlob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `converted_images_${getExtByMime(targetFormat.value)}_${Date.now()}.zip`;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 5000);
+            } finally {
+                downloadZipBtn.textContent = prevText;
+                updateControls();
+            }
+        }
+
+        // СОБЫТИЯ
+        dropZone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+            addFiles(e.target.files);
+            fileInput.value = '';
+        });
+
+        ['dragenter', 'dragover'].forEach(evt => {
+            dropZone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropZone.classList.add('dragover');
+            });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+            dropZone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropZone.classList.remove('dragover');
+            });
+        });
+        dropZone.addEventListener('drop', (e) => {
+            if (e.dataTransfer && e.dataTransfer.files) {
+                addFiles(e.dataTransfer.files);
+            }
+        });
+
+        filesList.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-remove]');
+            if (!btn) return;
+            removeItem(parseInt(btn.dataset.remove, 10));
+        });
+
+        targetFormat.addEventListener('change', updateQualityState);
+        qualityRange.addEventListener('input', updateQualityState);
+
+        document.querySelectorAll('.color-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('.color-chip').forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                selectedBgColor = chip.dataset.color;
+                bgColorPicker.value = selectedBgColor;
+            });
+        });
+        bgColorPicker.addEventListener('input', (e) => {
+            selectedBgColor = e.target.value;
+            document.querySelectorAll('.color-chip').forEach(c => c.classList.remove('active'));
+        });
+
+        convertAllBtn.addEventListener('click', convertAll);
+        downloadZipBtn.addEventListener('click', downloadAllAsZip);
+        clearAllBtn.addEventListener('click', clearAll);
+
+        window.addEventListener('load', () => {
+            updateQualityState();
+            updateControls();
+        });
+    </script>
+</body>
+</html>
