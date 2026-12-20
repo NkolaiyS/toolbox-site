@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <script>
+        const savedTheme = localStorage.getItem('toolbox_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <title>Алкогольный калькулятор онлайн — расчёт промилле и времени выведения</title>
+    <meta name="description" content="Бесплатный алкогольный калькулятор онлайн по формуле Видмарка: ориентировочный расчёт промилле в крови и времени выведения алкоголя с учётом веса, пола, еды и комбинации нескольких напитков.">
+    <meta name="keywords" content="алкогольный калькулятор, расчёт промилле онлайн, время выведения алкоголя, формула Видмарка, когда можно за руль, калькулятор алкоголя">
+
+    <meta property="og:title" content="Алкогольный калькулятор онлайн — промилле и время выведения">
+    <meta property="og:description" content="Ориентировочный расчёт концентрации алкоголя (‰) и времени его выведения прямо в браузере.">
+    <meta property="og:type" content="website">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Алкогольный калькулятор онлайн",
+          "applicationCategory": "HealthApplication",
+          "operatingSystem": "Web Browser",
+          "description": "Бесплатный браузерный калькулятор для ориентировочного расчёта пиковой концентрации алкоголя в крови (промилле) и времени его выведения по формуле Видмарка.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "RUB"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Как рассчитывается концентрация алкоголя в крови?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Используется формула Видмарка: масса чистого этилового спирта (в граммах) делится на произведение веса тела (в килограммах) и коэффициента распределения жидкости (0,7 для мужчин, 0,6 для женщин)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "С какой скоростью выводится алкоголь из организма?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "В среднем скорость снижения концентрации алкоголя составляет около 0,15 промилле в час, но зависит от индивидуального обмена веществ, возраста, состояния печени и сопутствующих факторов."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Можно ли полагаться на калькулятор перед поездкой за рулём?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Нет. Калькулятор даёт исключительно ориентировочную оценку. Перед управлением автомобилем необходимо быть полностью трезвым, а точную проверку может дать только сертифицированный алкотестер."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-main: #F4F6FA;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --primary: #1E3A8A;
+            --primary-hover: #172554;
+            --primary-soft: rgba(30, 58, 138, 0.08);
+            --accent-emerald: #047857;
+            --accent-orange: #B45309;
+            --accent-red: #B91C1C;
+            --border-color: #E2E8F0;
+            --card-bg: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.92);
+            --footer-bg: #0F172A;
+            --input-bg: #F8FAFC;
+            --canvas-bg: #EDF1F6;
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0F172A;
+            --text-main: #F1F5F9;
+            --text-muted: #94A3B8;
+            --primary: #3B82F6;
+            --primary-hover: #60A5FA;
+            --primary-soft: rgba(59, 130, 246, 0.16);
+            --accent-emerald: #10B981;
+            --accent-orange: #D97706;
+            --accent-red: #EF4444;
+            --border-color: #1E293B;
+            --card-bg: #1E293B;
+            --glass-bg: rgba(15, 23, 42, 0.92);
+            --footer-bg: #090D16;
+            --input-bg: #0F172A;
+            --canvas-bg: #0B1120;
+        }
+
+        *, *:before, *:after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.55;
+            transition: background-color 0.25s, color 0.25s;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .glass-header {
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            width: 100%;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-title {
+            color: var(--text-main);
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            white-space: nowrap;
+        }
+
+        .header-seo-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: none;
+        }
+        @media (min-width: 992px) {
+            .header-seo-text { display: block; }
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            transition: border-color 0.2s;
+        }
+        .theme-toggle:hover {
+            border-color: var(--primary);
+        }
+
+        .quick-nav {
+            display: flex;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+            padding: 10px 16px;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            gap: 10px;
+            position: sticky;
+            top: 61px;
+            z-index: 1999;
+            align-items: center;
+            width: 100%;
+            -webkit-overflow-scrolling: touch;
+        }
+        .quick-nav::-webkit-scrollbar { display: none; }
+
+        .quick-nav a, .quick-nav button {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+            background: transparent;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            flex-shrink: 0;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.15s;
+        }
+        .quick-nav a:hover, .quick-nav button:hover {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .quick-nav-catalog-btn {
+            background: var(--primary-soft) !important;
+            color: var(--primary) !important;
+            border-color: rgba(37, 99, 235, 0.25) !important;
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 18px auto 40px;
+            padding: 0 16px;
+            width: 100%;
+        }
+
+        .breadcrumbs {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .breadcrumbs a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        .page-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            max-width: 840px;
+        }
+
+        .warning-banner {
+            background: rgba(180, 83, 9, 0.08);
+            border: 1px solid rgba(180, 83, 9, 0.28);
+            border-left: 4px solid var(--accent-orange);
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 12.5px;
+            color: var(--text-main);
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .workspace-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            margin-bottom: 28px;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 24px;
+            align-items: start;
+        }
+        @media (max-width: 900px) {
+            .calc-grid { grid-template-columns: 1fr; }
+        }
+
+        .controls-box {
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .result-box {
+            background: var(--canvas-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            position: sticky;
+            top: 120px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .control-group label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .three-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 560px) {
+            .two-col, .three-col { grid-template-columns: 1fr; }
+        }
+
+        input[type="number"],
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        input:focus, select:focus {
+            border-color: var(--primary);
+        }
+
+        .presets-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .preset-btn {
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .preset-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        .drinks-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .drink-row {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+        }
+
+        .drink-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .drink-name {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .drink-meta {
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        .btn-remove {
+            padding: 5px 9px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--input-bg);
+            color: var(--accent-red);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .btn-remove:hover {
+            background: rgba(185, 28, 28, 0.1);
+            border-color: var(--accent-red);
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 480px) {
+            .stat-grid { grid-template-columns: 1fr; }
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+        .stat-card.highlight {
+            grid-column: 1 / -1;
+            border-color: var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .stat-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .stat-val {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+        .stat-card.highlight .stat-val {
+            font-size: 32px;
+            color: var(--primary);
+            line-height: 1.1;
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 800;
+            color: #FFFFFF;
+            background: var(--accent-emerald);
+        }
+
+        .status-note {
+            font-size: 12.5px;
+            color: var(--text-main);
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px 16px;
+            background-color: #0F172A;
+            color: #FFFFFF;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 12.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.18s;
+        }
+        [data-theme="dark"] .btn-primary-action {
+            background-color: var(--primary);
+        }
+        .btn:hover { opacity: 0.92; }
+        .btn-emerald { background-color: var(--accent-emerald); }
+        .btn-outline {
+            background-color: transparent;
+            border: 1.5px solid var(--border-color);
+            color: var(--text-main);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        .info-banner-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 28px;
+        }
+        .info-banner-card h2 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+        .info-banner-card p, .info-banner-card li {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .info-banner-card ul {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            color: #CBD5E1;
+            padding: 32px 16px 22px;
+            margin-top: auto;
+            font-size: 13px;
+            width: 100%;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto 24px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+        @media (min-width: 768px) {
+            .footer-content { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .footer-column h4 {
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 6px;
+        }
+
+        .footer-column a {
+            color: #93C5FD;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        .footer-column a:hover {
+            color: #FFFFFF;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 12px;
+            color: #64748B;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 680px;
+            padding: 22px 18px;
+            position: relative;
+            border-radius: 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            max-height: 88vh;
+            color: var(--text-main);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+            line-height: 1;
+        }
+
+        .pages-scroll-body {
+            overflow-y: auto;
+            flex-grow: 1;
+            padding-right: 4px;
+        }
+
+        .pages-cat-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--primary);
+            font-weight: 800;
+            margin: 16px 0 8px;
+            border-left: 3px solid var(--primary);
+            padding-left: 8px;
+        }
+        .pages-cat-title:first-child { margin-top: 0; }
+
+        .pages-link-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+        @media (min-width: 520px) {
+            .pages-link-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .pages-link-item {
+            padding: 10px 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+        .pages-link-item:hover {
+            border-color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        @media (max-width: 600px) {
+            .glass-header { padding: 10px 14px; }
+            .logo-title { font-size: 17px; }
+            .page-title { font-size: 21px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header class="glass-header">
+        <a href="index.html" class="logo-container">
+            <span class="logo-badge">PRO</span>
+            <span class="logo-title">Онлайн-Инструменты</span>
+        </a>
+
+        <div class="header-seo-text">Фото • PDF • Генераторы • Калькуляторы • Текст</div>
+
+        <div class="header-right">
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌓 Тема</button>
+        </div>
+    </header>
+
+    <!-- БЫСТРАЯ НАВИГАЦИЯ -->
+    <nav class="quick-nav">
+        <a href="index.html">🏠 На главную</a>
+        <a href="watermark.html">💧 Водяной знак</a>
+        <a href="photo-doc.html">🪪 Фото на документы</a>
+        <a href="image-convert.html">🔄 Конвертер фото</a>
+        <a href="image-resize.html">✂️ Сжатие и обрезка</a>
+        <a href="img-to-pdf.html">📸 Фото в PDF</a>
+        <a href="pdf-merge.html">📑 Объединить PDF</a>
+        <a href="pdf-compress.html">🗜️ Сжать PDF</a>
+        <a href="pdf-watermark.html">🛡️ Знак на PDF</a>
+        <a href="qr-gen.html">📱 Генератор QR</a>
+        <a href="wheel.html">🎡 Колесо фортуны</a>
+        <a href="random.html">🔢 Случайные числа</a>
+        <a href="password.html">🔐 Пароли</a>
+        <a href="percent.html">💰 Кредит и %</a>
+        <a href="kubatura.html">🪵 Кубатура</a>
+        <a href="imt.html">⚖️ Калькулятор ИМТ</a>
+        <a href="alco.html" style="background: var(--primary-soft); color: var(--primary);">⏱️ Алкогольный</a>
+        <a href="speller.html">✍️ Орфография</a>
+        <button onclick="openPagesModal()" class="quick-nav-catalog-btn">
+            🗂 Все инструменты ▾
+        </button>
+    </nav>
+
+    <main class="container">
+
+        <div class="breadcrumbs">
+            <a href="index.html">Главная</a>
+            <span>→</span>
+            <a href="index.html#sec-calc">Калькуляторы</a>
+            <span>→</span>
+            <span>Алкогольный калькулятор</span>
+        </div>
+
+        <h1 class="page-title">⏱️ Алкогольный калькулятор</h1>
+        <p class="page-subtitle">
+            Ориентировочный расчёт пиковой концентрации алкоголя в крови (промилле) и времени его выведения по формуле Видмарка с возможностью комбинировать несколько напитков.
+        </p>
+
+        <div class="warning-banner">
+            <strong>Важно:</strong> результат является исключительно справочным. Фактическая скорость выведения зависит от индивидуального обмена веществ, возраста, сна, состояния печени и лекарств. Никогда не садитесь за руль в нетрезвом состоянии — при любых сомнениях используйте сертифицированный алкотестер или такси.
+        </div>
+
+        <div class="workspace-card">
+            <div class="calc-grid">
+
+                <!-- ЛЕВАЯ КОЛОНКА: ПАРАМЕТРЫ И НАПИТКИ -->
+                <div class="controls-box">
+                    <div class="three-col">
+                        <div class="control-group">
+                            <label for="alcoGender">Пол</label>
+                            <select id="alcoGender">
+                                <option value="0.7" selected>Мужской (0,7)</option>
+                                <option value="0.6">Женский (0,6)</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="alcoWeight">Вес (кг)</label>
+                            <input type="number" id="alcoWeight" value="80" min="35" max="220" step="1">
+                        </div>
+                        <div class="control-group">
+                            <label for="alcoStomach">Желудок</label>
+                            <select id="alcoStomach">
+                                <option value="1" selected>Полный (после еды)</option>
+                                <option value="0.8">Пустой (натощак)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Быстро добавить напиток</label>
+                        <div class="presets-row">
+                            <button type="button" class="preset-btn" data-name="Пиво" data-vol="500" data-abv="5">+ Пиво 0,5 л (5%)</button>
+                            <button type="button" class="preset-btn" data-name="Вино" data-vol="150" data-abv="12">+ Вино 150 мл (12%)</button>
+                            <button type="button" class="preset-btn" data-name="Крепкий напиток" data-vol="50" data-abv="40">+ Крепкий 50 мл (40%)</button>
+                            <button type="button" class="preset-btn" data-name="Коктейль" data-vol="300" data-abv="7">+ Коктейль 300 мл (7%)</button>
+                        </div>
+                    </div>
+
+                    <div class="three-col">
+                        <div class="control-group">
+                            <label for="drinkName">Название</label>
+                            <input type="text" id="drinkName" value="Свой напиток" maxlength="40">
+                        </div>
+                        <div class="control-group">
+                            <label for="drinkVol">Объём (мл)</label>
+                            <input type="number" id="drinkVol" value="250" min="10" max="5000" step="10">
+                        </div>
+                        <div class="control-group">
+                            <label for="drinkAbv">Крепость (% об.)</label>
+                            <input type="number" id="drinkAbv" value="12" min="0.5" max="96" step="0.5">
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button type="button" class="btn btn-primary-action" id="addDrinkBtn" style="flex: 1;">+ Добавить напиток</button>
+                        <button type="button" class="btn btn-outline" id="clearDrinksBtn">Очистить список</button>
+                    </div>
+
+                    <div class="drinks-list" id="drinksList"></div>
+                </div>
+
+                <!-- ПРАВАЯ КОЛОНКА: РЕЗУЛЬТАТ -->
+                <div class="result-box">
+                    <div class="stat-grid">
+                        <div class="stat-card highlight">
+                            <div>
+                                <div class="stat-label">Пиковая концентрация (ориентировочно)</div>
+                                <div class="stat-val" id="alcoPromille">0,00 ‰</div>
+                            </div>
+                            <span class="status-badge" id="alcoBadge">Трезв</span>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-label">Полное выведение (до 0 ‰)</div>
+                            <div class="stat-val" id="alcoTimeZero">0 ч 0 мин</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-label">Снижение до 0,3 ‰</div>
+                            <div class="stat-val" id="alcoTime03">0 ч 0 мин</div>
+                        </div>
+
+                        <div class="stat-card" style="grid-column: 1 / -1;">
+                            <div class="stat-label">Всего чистого этанола / общий объём напитков</div>
+                            <div class="stat-val" id="alcoEthanol" style="font-size: 16px;">0,0 г / 0 мл</div>
+                        </div>
+                    </div>
+
+                    <div class="status-note" id="alcoComment">Добавьте напитки слева для ориентировочного расчёта.</div>
+
+                    <button type="button" class="btn btn-emerald" id="copyAlcoBtn" style="width: 100%; padding: 11px 14px; font-size: 12px;">
+                        📋 Копировать расчёт
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <section class="info-banner-card">
+            <h2>Как работает расчёт</h2>
+            <ul>
+                <li>Масса чистого этилового спирта вычисляется по формуле <strong>объём (мл) × (крепость / 100) × 0,789</strong> (плотность этанола).</li>
+                <li>При пустом желудке часть спирта всасывается быстрее и пиковая концентрация может быть выше — в калькуляторе это учитывается поправочным коэффициентом.</li>
+                <li>Средняя скорость выведения принята равной <strong>0,15 ‰ в час</strong>.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>О портале</h4>
+                <div style="font-size: 13px; line-height: 1.55; opacity: 0.85;">
+                    Бесплатный набор веб-утилит для повседневной работы: наложение водяных знаков, фото на документы, конвертеры форматов, работа с PDF-документами, генераторы QR-кодов, паролей, колеса фортуны и калькуляторы.
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>Навигация и документы</h4>
+                <button class="btn btn-outline" onclick="openPagesModal()" style="margin-bottom: 12px; color: #FFFFFF; border-color: rgba(255,255,255,0.25); width: 100%;">
+                    🗂 Открыть полный каталог ▾
+                </button>
+                <a href="index.html">Главная страница портала</a>
+                <a href="policy.html">Политика конфиденциальности</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>Разделы инструментов</h4>
+                <a href="percent.html">Кредитный и денежный расчет</a>
+                <a href="kubatura.html">Кубатура пиломатериалов</a>
+                <a href="imt.html">Калькулятор ИМТ</a>
+                <a href="alco.html">Алкогольный калькулятор</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; <script>document.write(new Date().getFullYear())</script> Онлайн-Инструменты PRO. Все вычисления выполняются локально в браузере.
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО КАТАЛОГА -->
+    <div class="modal" id="pagesModal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closePagesModal()">&times;</div>
+            <h3 style="font-size: 17px; font-weight: 800; margin-bottom: 12px;">Каталог онлайн-инструментов</h3>
+
+            <div class="pages-scroll-body">
+
+                <div class="pages-cat-title">Фото и изображения</div>
+                <div class="pages-link-grid">
+                    <a href="watermark.html" class="pages-link-item"><span>💧 Водяной знак на фото</span> ➔</a>
+                    <a href="photo-doc.html" class="pages-link-item"><span>🪪 Фото на документы (3×4, 35×45)</span> ➔</a>
+                    <a href="image-convert.html" class="pages-link-item"><span>🔄 Конвертер PNG ↔ JPG ↔ WEBP</span> ➔</a>
+                    <a href="image-resize.html" class="pages-link-item"><span>✂️ Сжатие и обрезка фото</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Работа с PDF</div>
+                <div class="pages-link-grid">
+                    <a href="img-to-pdf.html" class="pages-link-item"><span>📸 Фото в PDF</span> ➔</a>
+                    <a href="pdf-merge.html" class="pages-link-item"><span>📑 Объединить и разделить PDF</span> ➔</a>
+                    <a href="pdf-compress.html" class="pages-link-item"><span>🗜️ Сжать PDF онлайн</span> ➔</a>
+                    <a href="pdf-watermark.html" class="pages-link-item"><span>🛡️ Водяной знак на PDF</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Генераторы и розыгрыши</div>
+                <div class="pages-link-grid">
+                    <a href="password.html" class="pages-link-item"><span>🔐 Генератор паролей по словам</span> ➔</a>
+                    <a href="qr-gen.html" class="pages-link-item"><span>📱 Генератор QR-кодов</span> ➔</a>
+                    <a href="wheel.html" class="pages-link-item"><span>🎡 Колесо фортуны</span> ➔</a>
+                    <a href="random.html" class="pages-link-item"><span>🔢 Генератор случайных чисел</span> ➔</a>
+                </div>
+
+                <div class="pages-cat-title">Калькуляторы и текст</div>
+                <div class="pages-link-grid">
+                    <a href="percent.html" class="pages-link-item"><span>💰 Кредитный и денежный расчет</span> ➔</a>
+                    <a href="kubatura.html" class="pages-link-item"><span>🪵 Кубатура пиломатериалов</span> ➔</a>
+                    <a href="imt.html" class="pages-link-item"><span>⚖️ Калькулятор ИМТ</span> ➔</a>
+                    <a href="alco.html" class="pages-link-item"><span>⏱️ Алкогольный калькулятор</span> ➔</a>
+                    <a href="speller.html" class="pages-link-item"><span>✍️ Проверка орфографии</span> ➔</a>
+                    <a href="text-count.html" class="pages-link-item"><span>📊 Подсчет символов и SEO</span> ➔</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const root = document.documentElement;
+            if (root.getAttribute('data-theme') === 'dark') {
+                root.setAttribute('data-theme', 'light');
+                localStorage.setItem('toolbox_theme', 'light');
+            } else {
+                root.setAttribute('data-theme', 'dark');
+                localStorage.setItem('toolbox_theme', 'dark');
+            }
+        }
+
+        function openPagesModal() {
+            document.getElementById('pagesModal').style.display = 'flex';
+        }
+        function closePagesModal() {
+            document.getElementById('pagesModal').style.display = 'none';
+        }
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('pagesModal')) closePagesModal();
+        });
+
+        const ETHANOL_DENSITY = 0.789;
+        const ELIMINATION_RATE = 0.15; // промилле в час
+
+        let drinks = [
+            { name: 'Пиво', vol: 500, abv: 5 }
+        ];
+        let lastSummary = '';
+
+        function formatHours(hours) {
+            if (hours <= 0) return '0 ч 0 мин';
+            const totalMin = Math.round(hours * 60);
+            const h = Math.floor(totalMin / 60);
+            const m = totalMin % 60;
+            return `${h} ч ${m} мин`;
+        }
+
+        function renderDrinksAndCalc() {
+            const listEl = document.getElementById('drinksList');
+            if (drinks.length === 0) {
+                listEl.innerHTML = '<div style="font-size: 12.5px; color: var(--text-muted); text-align: center; padding: 10px;">Список напитков пуст — добавьте напиток выше.</div>';
+            } else {
+                listEl.innerHTML = drinks.map((d, idx) => {
+                    const eth = d.vol * (d.abv / 100) * ETHANOL_DENSITY;
+                    return `
+                        <div class="drink-row">
+                            <div class="drink-info">
+                                <span class="drink-name">${d.name}</span>
+                                <span class="drink-meta">${d.vol} мл · ${d.abv}% об. · ${eth.toFixed(1)} г спирта</span>
+                            </div>
+                            <button type="button" class="btn-remove" onclick="removeDrink(${idx})" title="Удалить">✕</button>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const r = parseFloat(document.getElementById('alcoGender').value) || 0.7;
+            const weight = Math.max(35, parseFloat(document.getElementById('alcoWeight').value) || 80);
+            const stomachFactor = parseFloat(document.getElementById('alcoStomach').value) || 1;
+
+            const totalVol = drinks.reduce((s, d) => s + d.vol, 0);
+            const totalEth = drinks.reduce((s, d) => s + d.vol * (d.abv / 100) * ETHANOL_DENSITY, 0);
+
+            // Поправка на пустой желудок (увеличивает пиковую концентрацию за счёт более быстрого всасывания)
+            const peakPromille = totalEth > 0 ? (totalEth / (weight * r)) / stomachFactor : 0;
+            const hoursZero = peakPromille / ELIMINATION_RATE;
+            const hours03 = Math.max(0, (peakPromille - 0.3) / ELIMINATION_RATE);
+
+            let badgeText = 'Трезв';
+            let badgeColor = '#047857';
+            let comment = 'Алкоголь отсутствует.';
+
+            if (peakPromille > 0 && peakPromille < 0.3) {
+                badgeText = 'Незначительно';
+                badgeColor = '#0284C7';
+                comment = 'Небольшая концентрация, но реакция может незначительно замедляться. Воздержитесь от вождения.';
+            } else if (peakPromille >= 0.3 && peakPromille < 0.8) {
+                badgeText = 'Лёгкое опьянение';
+                badgeColor = '#D97706';
+                comment = 'Снижается внимание и скорость реакции. Управление транспортом строго запрещено.';
+            } else if (peakPromille >= 0.8 && peakPromille < 1.5) {
+                badgeText = 'Среднее опьянение';
+                badgeColor = '#EA580C';
+                comment = 'Заметное нарушение координации и оценки расстояний.';
+            } else if (peakPromille >= 1.5 && peakPromille < 2.5) {
+                badgeText = 'Сильное опьянение';
+                badgeColor = '#DC2626';
+                comment = 'Выраженное угнетение реакции, риск тошноты и потери равновесия.';
+            } else if (peakPromille >= 2.5) {
+                badgeText = 'Тяжёлое опьянение';
+                badgeColor = '#991B1B';
+                comment = 'Опасный уровень концентрации этанола. При ухудшении самочувствия обратитесь за медицинской помощью.';
+            }
+
+            document.getElementById('alcoPromille').textContent = `${peakPromille.toFixed(2).replace('.', ',')} ‰`;
+            const badge = document.getElementById('alcoBadge');
+            badge.textContent = badgeText;
+            badge.style.backgroundColor = badgeColor;
+
+            document.getElementById('alcoTimeZero').textContent = formatHours(hoursZero);
+            document.getElementById('alcoTime03').textContent = formatHours(hours03);
+            document.getElementById('alcoEthanol').textContent = `${totalEth.toFixed(1).replace('.', ',')} г / ${totalVol} мл`;
+
+            const commentEl = document.getElementById('alcoComment');
+            commentEl.textContent = comment;
+            commentEl.style.borderLeftColor = badgeColor;
+
+            lastSummary =
+                `Вес: ${weight} кг, коэффициент: ${r}\n` +
+                `Напитков: ${drinks.length} (общий объём ${totalVol} мл, ${totalEth.toFixed(1)} г спирта)\n` +
+                `Пиковая концентрация (ориентир.): ${peakPromille.toFixed(2).replace('.', ',')} ‰ (${badgeText})\n` +
+                `Снижение до 0,3 ‰: ${formatHours(hours03)}\n` +
+                `Полное выведение (до 0 ‰): ${formatHours(hoursZero)}`;
+        }
+
+        window.removeDrink = function(idx) {
+            drinks.splice(idx, 1);
+            renderDrinksAndCalc();
+        };
+
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                drinks.push({
+                    name: btn.getAttribute('data-name'),
+                    vol: parseFloat(btn.getAttribute('data-vol')) || 0,
+                    abv: parseFloat(btn.getAttribute('data-abv')) || 0
+                });
+                renderDrinksAndCalc();
+            });
+        });
+
+        document.getElementById('addDrinkBtn').addEventListener('click', () => {
+            const name = (document.getElementById('drinkName').value || 'Напиток').trim();
+            const vol = Math.max(10, parseFloat(document.getElementById('drinkVol').value) || 0);
+            const abv = Math.max(0.5, parseFloat(document.getElementById('drinkAbv').value) || 0);
+            drinks.push({ name, vol, abv });
+            renderDrinksAndCalc();
+        });
+
+        document.getElementById('clearDrinksBtn').addEventListener('click', () => {
+            drinks = [];
+            renderDrinksAndCalc();
+        });
+
+        ['alcoGender', 'alcoWeight', 'alcoStomach'].forEach(id => {
+            document.getElementById(id).addEventListener('input', renderDrinksAndCalc);
+            document.getElementById(id).addEventListener('change', renderDrinksAndCalc);
+        });
+
+        document.getElementById('copyAlcoBtn').addEventListener('click', () => {
+            if (!lastSummary) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(lastSummary).then(() => alert('Расчёт скопирован в буфер обмена.'));
+            } else {
+                prompt('Скопируйте расчёт:', lastSummary);
+            }
+        });
+
+        window.addEventListener('load', renderDrinksAndCalc);
+    </script>
+</body>
+</html>
